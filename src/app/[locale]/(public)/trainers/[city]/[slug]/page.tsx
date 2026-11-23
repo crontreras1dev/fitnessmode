@@ -148,7 +148,7 @@ export default async function TrainerProfilePage({ params }: Props) {
   const socialLinks = ctas.filter((cta) => SOCIAL_TARGETS.has(cta.target));
   const contactCtas = ctas.filter((cta) => !SOCIAL_TARGETS.has(cta.target));
   const location = trainerLocationName(trainer, tc("online"));
-  const rate = formatRate(trainer.rateMin, trainer.rateMax, trainer.currency, locale);
+  const rate = formatRate(trainer.rateMin, trainer.rateMax, locale);
   const name = (kind: Parameters<typeof termName>[1], term: { slug: string; name: string }) =>
     termName(messages, kind, term);
   const localizedPath = (path: string) => getPathname({ href: path, locale: locale as Locale });

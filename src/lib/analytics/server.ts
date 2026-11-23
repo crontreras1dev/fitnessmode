@@ -73,9 +73,9 @@ export async function handleTrackRequest<
   const { error } = await supabase.rpc("record_profile_event", {
     p_profile_id: profileId,
     p_event_type: eventType,
-    p_target: eventType === "click" ? (target ?? null) : null,
-    p_referrer: referrerHost(request),
-    p_ip_hash: ip ? hashIp(ip, profileId) : null,
+    p_target: eventType === "click" ? (target ?? undefined) : undefined,
+    p_referrer: referrerHost(request) ?? undefined,
+    p_ip_hash: ip ? hashIp(ip, profileId) : undefined,
   });
   if (error) {
     return NextResponse.json({ error: "Could not record event" }, { status: 500 });

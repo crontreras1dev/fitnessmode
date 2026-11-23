@@ -13,6 +13,7 @@ export const searchParamsSchema = z.object({
   category: slugParam,
   modality: slugParam,
   specialty: slugParam,
+  sessionType: slugParam,
   min: intParam,
   max: intParam,
   q: z
@@ -22,6 +23,7 @@ export const searchParamsSchema = z.object({
     .optional()
     .catch(undefined)
     .transform((v) => v || undefined),
+  sort: z.enum(["relevance", "newest", "priceAsc", "priceDesc"]).optional().catch(undefined),
   page: z.coerce.number().int().min(1).max(500).optional().catch(undefined),
 });
 

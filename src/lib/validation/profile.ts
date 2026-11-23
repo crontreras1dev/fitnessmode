@@ -3,7 +3,7 @@ import { z } from "zod";
 /** Translator scoped to the "validation" message namespace. */
 export type ValidationT = (key: string, values?: Record<string, string | number>) => string;
 
-export const CURRENCIES = ["USD", "EUR", "GBP", "MXN", "COP", "ARS", "CLP", "PEN"] as const;
+export const CURRENCIES = ["USD"] as const;
 
 const idList = (t: ValidationT, message: string, max: number) =>
   z
@@ -228,7 +228,7 @@ export const SIGNUP_STEPS = [
   },
   {
     titleKey: "step2",
-    fields: ["categoryIds", "modalityIds", "specialtyIds", "rateMin", "rateMax", "currency"],
+    fields: ["categoryIds", "modalityIds", "specialtyIds", "rateMin", "rateMax"],
   },
   {
     titleKey: "step3",

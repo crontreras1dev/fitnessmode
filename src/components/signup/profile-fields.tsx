@@ -5,13 +5,9 @@ import { useState } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { termName } from "@/i18n/terms";
 import type { Taxonomy } from "@/lib/db/queries";
-import {
-  CURRENCIES,
-  type ProfileFormInput,
-  type ProfileFormValues,
-} from "@/lib/validation/profile";
+import type { ProfileFormInput, ProfileFormValues } from "@/lib/validation/profile";
 import { CityAutocomplete, type CitySuggestion } from "@/components/search/city-autocomplete";
-import { ChoiceChip, Field, FieldError, Input, Select, Textarea } from "@/components/ui/form";
+import { ChoiceChip, Field, FieldError, Input, Textarea } from "@/components/ui/form";
 import { termIcon } from "@/components/ui/term-icon";
 
 export type ProfileForm = UseFormReturn<ProfileFormInput, unknown, ProfileFormValues>;
@@ -183,7 +179,7 @@ export function ServicesFields({ form, taxonomy }: { form: ProfileForm; taxonomy
       />
       <fieldset className="flex flex-col gap-2">
         <legend className="text-sm font-medium">{t("rateLegend")}</legend>
-        <div className="mt-2 grid grid-cols-[1fr_1fr_7rem] gap-2">
+        <div className="mt-2 grid grid-cols-2 gap-2">
           <Input
             aria-label={t("minRate")}
             placeholder={t("min")}
@@ -198,11 +194,6 @@ export function ServicesFields({ form, taxonomy }: { form: ProfileForm; taxonomy
             aria-invalid={rateMax.invalid || undefined}
             {...form.register("rateMax")}
           />
-          <Select aria-label={t("currency")} {...form.register("currency")}>
-            {CURRENCIES.map((currency) => (
-              <option key={currency}>{currency}</option>
-            ))}
-          </Select>
         </div>
         <FieldError message={rateMin.error ?? rateMax.error} />
       </fieldset>
@@ -276,6 +267,6 @@ export function LinksFields({ form }: { form: ProfileForm }) {
 
 export const STEP_FIELDS = {
   basics: ["displayName", "cityId", "customLocation", "headline", "bio"],
-  services: ["categoryIds", "modalityIds", "specialtyIds", "rateMin", "rateMax", "currency"],
+  services: ["categoryIds", "modalityIds", "specialtyIds", "rateMin", "rateMax"],
   links: ["instagramUrl", "tiktokUrl", "websiteUrl", "whatsapp", "phone"],
 } as const satisfies Record<string, readonly (keyof ProfileFormInput)[]>;

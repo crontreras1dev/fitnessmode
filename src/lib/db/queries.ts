@@ -147,6 +147,32 @@ export async function getCities({ publishedOnly = false } = {}): Promise<City[]>
   return fetchCities(publishedOnly);
 }
 
+const fetchCitiesWithTrainers = unstable_cache(
+  async (): Promise<City[]> => {
+    const client = createPublicClient();
+    if (!client) return [];
+    const { data } = await client
+      .from("profiles")
+      .select(`city:cities(${CITY_COLUMNS})`)
+      .eq("status", "active")
+      .not("city_id", "is", null);
+    const byId = new Map<number, City>();
+    for (const row of data ?? []) {
+      const city = row.city as unknown as City | null;
+      if (city && !byId.has(city.id)) byId.set(city.id, city);
+    }
+    return [...byId.values()].sort((a, b) => a.name.localeCompare(b.name));
+  },
+  ["cities-with-trainers"],
+  { revalidate: 3600, tags: ["cities"] },
+);
+
+/** Cities that have at least one active trainer — what the search filter offers. */
+export async function getCitiesWithTrainers(): Promise<City[]> {
+  if (!isSupabaseConfigured) return [];
+  return fetchCitiesWithTrainers();
+}
+
 const fetchCityBySlug = unstable_cache(
   async (slug: string): Promise<City | null> => {
     const client = createPublicClient();
@@ -247,6 +273,8 @@ export async function searchTrainers(filters: SearchFilters) {
     p_query: filters.q,
     p_limit: PAGE_SIZE,
     p_offset: (page - 1) * PAGE_SIZE,
+    p_sort: filters.sort,
+    p_session_type: filters.sessionType,
   });
   if (error || !matches?.length) return { trainers: [] as Trainer[], total: 0, page };
 

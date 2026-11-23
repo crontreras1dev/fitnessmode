@@ -1,6 +1,11 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.18";
+  };
   public: {
     Tables: {
       amenities: {
@@ -105,6 +110,24 @@ export type Database = {
         };
         Relationships: [];
       };
+      pending_signups: {
+        Row: {
+          created_at: string;
+          email: string;
+          profile: Json;
+        };
+        Insert: {
+          created_at?: string;
+          email: string;
+          profile: Json;
+        };
+        Update: {
+          created_at?: string;
+          email?: string;
+          profile?: Json;
+        };
+        Relationships: [];
+      };
       profile_amenities: {
         Row: {
           amenity_id: number;
@@ -134,24 +157,6 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
-      };
-      pending_signups: {
-        Row: {
-          created_at: string;
-          email: string;
-          profile: Json;
-        };
-        Insert: {
-          created_at?: string;
-          email: string;
-          profile: Json;
-        };
-        Update: {
-          created_at?: string;
-          email?: string;
-          profile?: Json;
-        };
-        Relationships: [];
       };
       profile_categories: {
         Row: {
@@ -385,7 +390,7 @@ export type Database = {
           phone?: string | null;
           rate_max?: number | null;
           rate_min?: number | null;
-          search?: never;
+          search?: unknown;
           slug: string;
           status?: Database["public"]["Enums"]["profile_status"];
           tier?: Database["public"]["Enums"]["profile_tier"];
@@ -410,7 +415,7 @@ export type Database = {
           phone?: string | null;
           rate_max?: number | null;
           rate_min?: number | null;
-          search?: never;
+          search?: unknown;
           slug?: string;
           status?: Database["public"]["Enums"]["profile_status"];
           tier?: Database["public"]["Enums"]["profile_tier"];
@@ -500,14 +505,14 @@ export type Database = {
       };
       record_profile_event: {
         Args: {
-          p_profile_id: string;
-          p_event_type: Database["public"]["Enums"]["profile_event_type"];
-          p_target?: Database["public"]["Enums"]["profile_click_target"] | null;
-          p_referrer?: string | null;
-          p_ip_hash?: string | null;
           p_dedup_minutes?: number;
+          p_event_type: Database["public"]["Enums"]["profile_event_type"];
+          p_ip_hash?: string;
+          p_profile_id: string;
+          p_referrer?: string;
+          p_target?: Database["public"]["Enums"]["profile_click_target"];
         };
-        Returns: number | null;
+        Returns: number;
       };
       search_profiles: {
         Args: {
@@ -519,6 +524,8 @@ export type Database = {
           p_query?: string;
           p_rate_max?: number;
           p_rate_min?: number;
+          p_session_type?: string;
+          p_sort?: string;
           p_specialty?: string;
         };
         Returns: {
@@ -554,7 +561,9 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R;
@@ -577,7 +586,9 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I;
     }
@@ -599,7 +610,9 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U;
     }
@@ -621,7 +634,9 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
@@ -635,7 +650,9 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]

@@ -50,6 +50,16 @@ export default async function SignupPage({ params, searchParams }: Props) {
       <header>
         <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-text-muted mt-2">{t("subtitle")}</p>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {[t("benefit1"), t("benefit2"), t("benefit3")].map((benefit) => (
+            <li
+              key={benefit}
+              className="border-border bg-surface text-text-muted rounded-full border px-3 py-1 text-sm"
+            >
+              {benefit}
+            </li>
+          ))}
+        </ul>
       </header>
       {error === "oauth" ? (
         <p role="alert" className="bg-pro-soft text-danger rounded-xl px-4 py-3 text-sm">
