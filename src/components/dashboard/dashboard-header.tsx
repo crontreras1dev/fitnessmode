@@ -10,7 +10,7 @@ import { LanguageSwitcher } from "@/components/ui/language-switcher";
 const mobileLinkClass =
   "text-text-muted hover:text-text hover:bg-surface-muted rounded-lg px-3 py-3 text-base font-medium";
 
-export function DashboardHeader() {
+export function DashboardHeader({ isAdmin = false }: { isAdmin?: boolean }) {
   const t = useTranslations("dashboard");
   const th = useTranslations("header");
   const locale = useLocale();
@@ -21,6 +21,7 @@ export function DashboardHeader() {
     { href: "/dashboard", label: t("overview") },
     { href: "/dashboard/profile", label: t("profile") },
     { href: "/dashboard/stats", label: t("stats") },
+    ...(isAdmin ? [{ href: "/admin", label: t("admin") }] : []),
   ];
 
   useEffect(() => {

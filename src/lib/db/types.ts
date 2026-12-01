@@ -362,6 +362,7 @@ export type Database = {
           id: string;
           instagram_url: string | null;
           languages: string[];
+          moderation_note: string | null;
           phone: string | null;
           rate_max: number | null;
           rate_min: number | null;
@@ -387,6 +388,7 @@ export type Database = {
           id: string;
           instagram_url?: string | null;
           languages?: string[];
+          moderation_note?: string | null;
           phone?: string | null;
           rate_max?: number | null;
           rate_min?: number | null;
@@ -412,6 +414,7 @@ export type Database = {
           id?: string;
           instagram_url?: string | null;
           languages?: string[];
+          moderation_note?: string | null;
           phone?: string | null;
           rate_max?: number | null;
           rate_min?: number | null;

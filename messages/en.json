@@ -374,7 +374,21 @@
     },
     "editProfileTitle": "Edit profile",
     "statsMetaTitle": "Stats",
-    "profileMetaTitle": "Edit profile"
+    "profileMetaTitle": "Edit profile",
+    "admin": "Admin"
+  },
+  "admin": {
+    "metaTitle": "Admin",
+    "title": "Profile moderation",
+    "empty": "No profiles yet.",
+    "preview": "View public page",
+    "approve": "Approve",
+    "suspend": "Suspend",
+    "confirmSuspend": "Confirm suspend",
+    "cancel": "Cancel",
+    "backToPending": "Back to pending",
+    "noteLabel": "Internal note",
+    "notePlaceholder": "Why is this profile being suspended? (required)"
   },
   "stats": {
     "title": "Stats · last 30 days",
@@ -435,7 +449,11 @@
     "removeThatPhoto": "We couldn't remove that photo. Please try again.",
     "typeDelete": "Type DELETE to confirm profile deletion.",
     "deletePhoto": "We couldn't delete your profile photo. Please try again.",
-    "deleteProfile": "We couldn't delete your profile. Please try again."
+    "deleteProfile": "We couldn't delete your profile. Please try again.",
+    "notAuthorized": "You're not allowed to do that.",
+    "invalidStatus": "That's not a valid status.",
+    "noteRequired": "Add a note explaining why this profile is being suspended.",
+    "saveStatus": "We couldn't update the profile status. Please try again."
   },
   "metadata": {
     "siteTitle": "FitnessMode — Find a personal trainer near you",
