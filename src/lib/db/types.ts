@@ -8,6 +8,33 @@ export type Database = {
   };
   public: {
     Tables: {
+      admin_notifications: {
+        Row: {
+          id: number;
+          event_type: string;
+          profile_id: string;
+          trainer_name: string;
+          created_at: string;
+          read_at: string | null;
+        };
+        Insert: {
+          id?: never;
+          event_type: string;
+          profile_id: string;
+          trainer_name: string;
+          created_at?: string;
+          read_at?: string | null;
+        };
+        Update: {
+          id?: never;
+          event_type?: string;
+          profile_id?: string;
+          trainer_name?: string;
+          created_at?: string;
+          read_at?: string | null;
+        };
+        Relationships: [];
+      };
       amenities: {
         Row: {
           id: number;

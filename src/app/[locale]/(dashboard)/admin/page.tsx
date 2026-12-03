@@ -3,9 +3,17 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireAdmin } from "@/lib/admin";
 import type { Database } from "@/lib/db/types";
-import { ModerationList } from "@/components/admin/moderation-list";
+import { getAdminAnalytics } from "@/lib/analytics/admin";
+import { analyticsDays } from "@/lib/analytics/summary";
+import { AnalyticsPanel } from "@/components/admin/analytics-panel";
+import { Card } from "@/components/ui/card";
+import { Link } from "@/i18n/navigation";
+import { ModerationList, type AdminProfile } from "@/components/admin/moderation-list";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ days?: string | string[] }>;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -14,29 +22,80 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 type ProfileStatus = Database["public"]["Enums"]["profile_status"];
-const STATUS_ORDER: Record<ProfileStatus, number> = { pending: 0, suspended: 1, active: 2 };
 
-export default async function AdminPage({ params }: Props) {
+export default async function AdminPage({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("admin");
   const ctx = await requireAdmin();
   if (!ctx) notFound();
 
-  const { data } = await ctx.admin
-    .from("profiles")
-    .select(
-      "id, slug, display_name, headline, avatar_url, status, tier, moderation_note, created_at, city:cities(slug, name)",
-    )
-    .order("created_at", { ascending: false });
-
-  const profiles = (data ?? []).sort(
-    (a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status],
-  );
+  const ta = await getTranslations("adminAnalytics");
+  const td = await getTranslations("dashboard");
+  const tStatus = (status: ProfileStatus) => td(`status.${status}`);
+  const days = analyticsDays((await searchParams).days);
+  const stats = await getAdminAnalytics(days);
+  if (!stats) notFound();
+  const profiles: AdminProfile[] = [];
+  for (let offset = 0; ; offset += 1000) {
+    const { data, error } = await ctx.admin
+      .from("profiles")
+      .select(
+        "id, slug, display_name, headline, avatar_url, status, tier, moderation_note, created_at, city:cities(slug, name)",
+      )
+      .order("created_at", { ascending: false })
+      .order("id")
+      .range(offset, offset + 999);
+    if (error) throw new Error("Could not load profiles");
+    profiles.push(...data);
+    if (data.length < 1000) break;
+  }
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">{ta("overview")}</h1>
+      <AnalyticsPanel stats={stats} days={days} path="/admin" />
+      <div className="grid gap-4 sm:grid-cols-4">
+        {(["pending", "active", "suspended", "newProfiles"] as const).map((status) => (
+          <Card key={status}>
+            <p>{status === "newProfiles" ? ta(status) : tStatus(status)}</p>
+            <p className="text-2xl font-semibold">
+              {
+                profiles.filter((profile) =>
+                  status === "newProfiles"
+                    ? profile.created_at >= stats.since
+                    : profile.status === status,
+                ).length
+              }
+            </p>
+          </Card>
+        ))}
+      </div>
+      {([false, true] as const).map((noClicks) => (
+        <Card key={String(noClicks)}>
+          <h2 className="font-semibold">{ta(noClicks ? "noClicks" : "top")}</h2>
+          <p className="text-text-muted text-sm">{ta("rankingHint")}</p>
+          <ul className="mt-3 flex flex-col gap-2">
+            {stats.profiles
+              .filter((row) => row.views > 0 && (!noClicks || row.clicks === 0))
+              .slice(0, 10)
+              .map((row) => (
+                <li key={row.id}>
+                  <Link
+                    className="text-brand underline"
+                    href={`/admin/analytics/${row.id}?days=${days}`}
+                  >
+                    {profiles.find((profile) => profile.id === row.id)?.display_name ?? row.id}
+                  </Link>
+                  {" · "}
+                  {ta("ranking", { views: row.views, clicks: row.clicks })}
+                </li>
+              ))}
+          </ul>
+          {!stats.profiles.some((row) => row.views > 0 && (!noClicks || row.clicks === 0)) && (
+            <p>{ta("empty")}</p>
+          )}
+        </Card>
+      ))}
       <ModerationList profiles={profiles} />
     </div>
   );

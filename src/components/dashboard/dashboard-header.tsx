@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/components/ui/cn";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
+import { NotificationBell } from "@/components/admin/notification-bell";
 
 const mobileLinkClass =
   "text-text-muted hover:text-text hover:bg-surface-muted rounded-lg px-3 py-3 text-base font-medium";
@@ -115,6 +116,7 @@ export function DashboardHeader({ isAdmin = false }: { isAdmin?: boolean }) {
             {item.label}
           </Link>
         ))}
+        {isAdmin ? <NotificationBell /> : null}
       </nav>
       <nav
         id="dashboard-mobile-nav"
@@ -129,9 +131,12 @@ export function DashboardHeader({ isAdmin = false }: { isAdmin?: boolean }) {
       >
         <div className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-4 sm:px-6">
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className={mobileLinkClass}>
-              {item.label}
-            </Link>
+            <div key={item.href} className="flex items-center">
+              <Link href={item.href} className={mobileLinkClass}>
+                {item.label}
+              </Link>
+              {item.href === "/admin" ? <NotificationBell /> : null}
+            </div>
           ))}
           <div className="border-border my-1 border-t" />
           <form action={signOutAction} method="post">
