@@ -33,7 +33,11 @@ insert into public.specialties (slug, name, sort_order) values
   ('posture', 'Posture & corrective exercise', 17),
   ('nutrition', 'Nutrition coaching', 18),
   ('body-recomposition', 'Body recomposition', 19),
-  ('running', 'Running & endurance', 20)
+  ('running', 'Running & endurance', 20),
+  ('martial-arts', 'Martial arts', 21),
+  ('hypopressive', 'Hypopressive', 22),
+  ('triathlon', 'Triathlon', 23),
+  ('electrostimulation', 'Electrostimulation', 24)
 on conflict (slug) do nothing;
 
 insert into public.equipment (slug, name, sort_order) values
@@ -56,7 +60,13 @@ insert into public.equipment (slug, name, sort_order) values
   ('machines', 'Weight machines', 17),
   ('cardio-machines', 'Cardio machines', 18),
   ('yoga-props', 'Yoga mat, blocks & straps', 19),
-  ('reformer', 'Pilates Reformer', 20)
+  ('reformer', 'Pilates Reformer', 20),
+  ('rings', 'Gymnastic rings', 21),
+  ('parallettes', 'Parallettes / dip bars', 22),
+  ('wall-bars', 'Wall bars', 23),
+  ('ab-wheel', 'Ab wheel', 24),
+  ('boxing-gear', 'Boxing gloves & bag', 25),
+  ('cable-machine', 'Cable / pulley machine', 26)
 on conflict (slug) do nothing;
 
 insert into public.session_types (slug, name, sort_order) values
@@ -73,7 +83,13 @@ insert into public.amenities (slug, name, sort_order) values
   ('showers', 'Showers', 5),
   ('changing-room', 'Changing room', 6),
   ('equipment-included', 'Equipment included', 7),
-  ('water-station', 'Water station', 8)
+  ('water-station', 'Water station', 8),
+  ('towels', 'Towels', 9),
+  ('pool', 'Pool', 10),
+  ('spa', 'Spa', 11),
+  ('reception', 'Reception', 12),
+  ('bike-parking', 'Bike parking', 13),
+  ('card-payment', 'Card payment', 14)
 on conflict (slug) do nothing;
 
 insert into public.cities (slug, name, region, country_code, latitude, longitude, is_published) values

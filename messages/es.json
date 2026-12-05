@@ -541,7 +541,11 @@
       "posture": "Postura y ejercicio correctivo",
       "nutrition": "Asesoría nutricional",
       "body-recomposition": "Recomposición corporal",
-      "running": "Running y resistencia"
+      "running": "Running y resistencia",
+      "martial-arts": "Artes marciales",
+      "hypopressive": "Hipopresivos",
+      "triathlon": "Triatlón",
+      "electrostimulation": "Electroestimulación"
     },
     "sessionTypes": {
       "personal": "Personal (1 a 1)",
@@ -556,7 +560,13 @@
       "showers": "Duchas",
       "changing-room": "Vestuario",
       "equipment-included": "Material incluido",
-      "water-station": "Fuente de agua"
+      "water-station": "Fuente de agua",
+      "towels": "Toallas",
+      "pool": "Piscina",
+      "spa": "Spa",
+      "reception": "Recepción",
+      "bike-parking": "Aparcamiento para bicis",
+      "card-payment": "Pago con tarjeta"
     },
     "equipment": {
       "trx": "TRX / entrenamiento en suspensión",
@@ -578,7 +588,13 @@
       "machines": "Máquinas de peso",
       "cardio-machines": "Máquinas de cardio",
       "yoga-props": "Esterilla, bloques y correas de yoga",
-      "reformer": "Pilates Reformer"
+      "reformer": "Pilates Reformer",
+      "rings": "Anillas",
+      "parallettes": "Picas / barras de fondos",
+      "wall-bars": "Espalderas",
+      "ab-wheel": "Rueda de abdominales",
+      "boxing-gear": "Guantes y saco de boxeo",
+      "cable-machine": "Máquina de poleas"
     }
   },
   "legal": {
