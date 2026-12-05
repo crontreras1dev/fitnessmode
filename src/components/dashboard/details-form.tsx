@@ -32,10 +32,10 @@ function ChipGroup({
   kind,
 }: {
   form: DetailsForm;
-  name: "sessionTypeIds" | "amenityIds";
+  name: "sessionTypeIds" | "amenityIds" | "equipmentIds";
   legend: string;
   options: Taxonomy["categories"];
-  kind: "sessionTypes" | "amenities";
+  kind: "sessionTypes" | "amenities" | "equipment";
 }) {
   const messages = useMessages();
   const message = form.formState.errors[name]?.message;
@@ -237,6 +237,13 @@ export function DetailsForm({
             legend={t("amenities")}
             options={taxonomy.amenities}
             kind="amenities"
+          />
+          <ChipGroup
+            form={form}
+            name="equipmentIds"
+            legend={t("equipment")}
+            options={taxonomy.equipment}
+            kind="equipment"
           />
           <LanguagesField form={form} />
           <EducationFields form={form} />

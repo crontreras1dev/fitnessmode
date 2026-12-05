@@ -42,7 +42,11 @@ export default async function ForTrainersPage({ params }: Props) {
     tier: "free",
     instagramUrl: null,
     tiktokUrl: null,
+    facebookUrl: null,
+    youtubeUrl: null,
+    linkedinUrl: null,
     websiteUrl: null,
+    trialSession: false,
     updatedAt: "",
     city: { id: 0, slug: "example", name: t("exampleLocation") },
     customLocation: null,
@@ -59,6 +63,7 @@ export default async function ForTrainersPage({ params }: Props) {
     ],
     sessionTypes: [],
     amenities: [],
+    equipment: [],
     photos: [],
   };
 

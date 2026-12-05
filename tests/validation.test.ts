@@ -156,6 +156,7 @@ describe("buildDetailsSchema", () => {
     const parsed = buildDetailsSchema(t).safeParse({
       sessionTypeIds: ["1"],
       amenityIds: [],
+      equipmentIds: [],
       languages: ["English", " english ", "Español"],
       education: [{ degree: "BSc Sports Science", institution: "", year: "2018" }],
     });
@@ -167,6 +168,7 @@ describe("buildDetailsSchema", () => {
     const parsed = buildDetailsSchema(t).safeParse({
       sessionTypeIds: [],
       amenityIds: [],
+      equipmentIds: [],
       languages: [],
       education: [{ degree: "BSc", institution: "", year: "1899" }],
     });

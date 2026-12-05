@@ -80,6 +80,12 @@ async function buildCtas(trainer: Trainer, t: Translator): Promise<TrainerCta[]>
     ctas.push({ target: "instagram", href: trainer.instagramUrl, label: t("viewInstagram") });
   if (trainer.tiktokUrl)
     ctas.push({ target: "tiktok", href: trainer.tiktokUrl, label: t("viewTiktok") });
+  if (trainer.facebookUrl)
+    ctas.push({ target: "facebook", href: trainer.facebookUrl, label: t("viewFacebook") });
+  if (trainer.youtubeUrl)
+    ctas.push({ target: "youtube", href: trainer.youtubeUrl, label: t("viewYoutube") });
+  if (trainer.linkedinUrl)
+    ctas.push({ target: "linkedin", href: trainer.linkedinUrl, label: t("viewLinkedin") });
   if (trainer.websiteUrl)
     ctas.push({ target: "website", href: trainer.websiteUrl, label: t("visitWebsite") });
 
@@ -95,7 +101,14 @@ async function buildCtas(trainer: Trainer, t: Translator): Promise<TrainerCta[]>
   return ctas;
 }
 
-const SOCIAL_TARGETS: ReadonlySet<string> = new Set(["instagram", "tiktok", "website"]);
+const SOCIAL_TARGETS: ReadonlySet<string> = new Set([
+  "instagram",
+  "tiktok",
+  "facebook",
+  "youtube",
+  "linkedin",
+  "website",
+]);
 
 function BadgeSection({
   title,
@@ -159,7 +172,17 @@ export default async function TrainerProfilePage({ params }: Props) {
       <JsonLd
         data={[
           trainerPersonJsonLd(
-            { ...trainer, sameAs: [trainer.instagramUrl, trainer.tiktokUrl, trainer.websiteUrl] },
+            {
+              ...trainer,
+              sameAs: [
+                trainer.instagramUrl,
+                trainer.tiktokUrl,
+                trainer.facebookUrl,
+                trainer.youtubeUrl,
+                trainer.linkedinUrl,
+                trainer.websiteUrl,
+              ],
+            },
             tc("online"),
             localizedPath,
           ),
@@ -203,6 +226,11 @@ export default async function TrainerProfilePage({ params }: Props) {
               />
               <FavoriteButton slug={trainer.slug} className="absolute top-2 right-2 shadow-sm" />
             </div>
+            {trainer.trialSession ? (
+              <p className="bg-brand-soft text-brand-strong rounded-md px-3 py-2 text-center text-sm font-medium">
+                {t("trialSession")}
+              </p>
+            ) : null}
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-2xl font-semibold tracking-tight">{trainer.displayName}</h1>
@@ -265,21 +293,14 @@ export default async function TrainerProfilePage({ params }: Props) {
             </section>
           ) : null}
 
-          {trainer.education.length ? (
-            <section>
-              <h2 className="text-lg font-semibold">{t("academicBackground")}</h2>
-              <ul className="mt-3 flex flex-col gap-1.5">
-                {trainer.education.map((entry, index) => (
-                  <li key={index} className="text-text-muted text-sm">
-                    <span className="text-text font-medium">{entry.degree}</span>
-                    {entry.institution ? ` — ${entry.institution}` : ""}
-                    {entry.year ? `, ${entry.year}` : ""}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
+          <BadgeSection
+            title={t("specialties")}
+            terms={trainer.specialties.map((term) => ({
+              slug: term.slug,
+              name: name("specialties", term),
+            }))}
+            kind="specialties"
+          />
           <BadgeSection
             title={t("trains")}
             terms={trainer.modalities.map((term) => ({
@@ -299,17 +320,29 @@ export default async function TrainerProfilePage({ params }: Props) {
             kind="sessionTypes"
           />
           <BadgeSection
-            title={t("specialties")}
-            terms={trainer.specialties.map((term) => ({
+            title={t("equipment")}
+            terms={trainer.equipment.map((term) => ({
               slug: term.slug,
-              name: name("specialties", term),
+              name: name("equipment", term),
             }))}
-            kind="specialties"
+            kind="equipment"
           />
-          <BadgeSection
-            title={t("languages")}
-            terms={trainer.languages.map((language) => ({ slug: language, name: language }))}
-          />
+
+          {trainer.education.length ? (
+            <section>
+              <h2 className="text-lg font-semibold">{t("academicBackground")}</h2>
+              <ul className="mt-3 flex flex-col gap-1.5">
+                {trainer.education.map((entry, index) => (
+                  <li key={index} className="text-text-muted text-sm">
+                    <span className="text-text font-medium">{entry.degree}</span>
+                    {entry.institution ? ` — ${entry.institution}` : ""}
+                    {entry.year ? `, ${entry.year}` : ""}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
           <BadgeSection
             title={t("extras")}
             terms={trainer.amenities.map((term) => ({
@@ -317,6 +350,10 @@ export default async function TrainerProfilePage({ params }: Props) {
               name: name("amenities", term),
             }))}
             kind="amenities"
+          />
+          <BadgeSection
+            title={t("languages")}
+            terms={trainer.languages.map((language) => ({ slug: language, name: language }))}
           />
         </div>
       </div>

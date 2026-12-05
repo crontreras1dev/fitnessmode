@@ -43,7 +43,11 @@ export default async function DashboardProfilePage({ params }: Props) {
     currency: profile.currency as ProfileFormInput["currency"],
     instagramUrl: profile.instagram_url ?? "",
     tiktokUrl: profile.tiktok_url ?? "",
+    facebookUrl: profile.facebook_url ?? "",
+    youtubeUrl: profile.youtube_url ?? "",
+    linkedinUrl: profile.linkedin_url ?? "",
     websiteUrl: profile.website_url ?? "",
+    trialSession: profile.trial_session,
     whatsapp: ownContact?.whatsapp ?? "",
     phone: ownContact?.phone ?? "",
   };
@@ -51,6 +55,7 @@ export default async function DashboardProfilePage({ params }: Props) {
   const detailsDefaults: DetailsFormInput = {
     sessionTypeIds: profile.profile_session_types.map((item) => String(item.session_type_id)),
     amenityIds: profile.profile_amenities.map((item) => String(item.amenity_id)),
+    equipmentIds: profile.profile_equipment.map((item) => String(item.equipment_id)),
     languages: profile.languages,
     education: Array.isArray(profile.education)
       ? profile.education.flatMap((entry) =>

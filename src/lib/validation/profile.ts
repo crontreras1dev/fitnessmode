@@ -22,20 +22,27 @@ const optionalRate = (t: ValidationT) =>
 const SOCIAL_HOSTS = {
   instagram: "instagram.com",
   tiktok: "tiktok.com",
+  facebook: "facebook.com",
+  youtube: "youtube.com",
+  linkedin: "linkedin.com",
 } as const;
+
+/** Canonical URL for a bare @handle on each network. */
+const HANDLE_URLS: Record<keyof typeof SOCIAL_HOSTS, (handle: string) => string> = {
+  instagram: (handle) => `https://www.instagram.com/${handle}`,
+  tiktok: (handle) => `https://www.tiktok.com/@${handle}`,
+  facebook: (handle) => `https://www.facebook.com/${handle}`,
+  youtube: (handle) => `https://www.youtube.com/@${handle}`,
+  linkedin: (handle) => `https://www.linkedin.com/in/${handle}`,
+};
 
 /** Accepts a full URL, a bare domain URL or an @handle and returns a canonical https URL. */
 export function normalizeSocialUrl(network: keyof typeof SOCIAL_HOSTS, value: string) {
   const trimmed = value.trim();
   if (!trimmed) return null;
   const host = SOCIAL_HOSTS[network];
-  const handleMatch = trimmed.match(/^@?([A-Za-z0-9._]{1,30})$/);
-  if (handleMatch) {
-    const handle = handleMatch[1];
-    return network === "tiktok"
-      ? `https://www.tiktok.com/@${handle}`
-      : `https://www.instagram.com/${handle}`;
-  }
+  const handleMatch = trimmed.match(/^@?([A-Za-z0-9._-]{1,40})$/);
+  if (handleMatch) return HANDLE_URLS[network](handleMatch[1]);
   try {
     const url = new URL(trimmed.startsWith("http") ? trimmed : `https://${trimmed}`);
     if (!url.hostname.replace(/^www\./, "").endsWith(host)) return undefined;
@@ -106,11 +113,15 @@ const servicesShape = (t: ValidationT) => ({
   rateMin: optionalRate(t),
   rateMax: optionalRate(t),
   currency: z.enum(CURRENCIES),
+  trialSession: z.boolean().optional().default(false),
 });
 
 const linksShape = (t: ValidationT) => ({
   instagramUrl: socialField(t, "instagram"),
   tiktokUrl: socialField(t, "tiktok"),
+  facebookUrl: socialField(t, "facebook"),
+  youtubeUrl: socialField(t, "youtube"),
+  linkedinUrl: socialField(t, "linkedin"),
   websiteUrl: websiteField(t),
   whatsapp: optionalPhone(t),
   phone: optionalPhone(t),
@@ -123,7 +134,12 @@ type RefineInput = {
   rateMax: number | null;
   instagramUrl: string | null;
   tiktokUrl: string | null;
+  facebookUrl: string | null;
+  youtubeUrl: string | null;
+  linkedinUrl: string | null;
   websiteUrl: string | null;
+  whatsapp: string | null;
+  phone: string | null;
 };
 
 function refineProfile(t: ValidationT, data: RefineInput, ctx: z.RefinementCtx) {
@@ -137,7 +153,17 @@ function refineProfile(t: ValidationT, data: RefineInput, ctx: z.RefinementCtx) 
   if (data.rateMin !== null && data.rateMax !== null && data.rateMin > data.rateMax) {
     ctx.addIssue({ code: "custom", path: ["rateMax"], message: t("rateOrder") });
   }
-  if (!data.instagramUrl && !data.tiktokUrl && !data.websiteUrl) {
+  const hasContactChannel = [
+    data.instagramUrl,
+    data.tiktokUrl,
+    data.facebookUrl,
+    data.youtubeUrl,
+    data.linkedinUrl,
+    data.websiteUrl,
+    data.whatsapp,
+    data.phone,
+  ].some(Boolean);
+  if (!hasContactChannel) {
     ctx.addIssue({
       code: "custom",
       path: ["instagramUrl"],
@@ -189,6 +215,7 @@ export function buildDetailsSchema(t: ValidationT) {
   return z.object({
     sessionTypeIds: optionalIdList(t, 4),
     amenityIds: optionalIdList(t, 12),
+    equipmentIds: optionalIdList(t, 20),
     languages: z
       .array(z.string().trim().min(1).max(40, t("languageTooLong")))
       .max(10, t("tooManyLanguages"))
@@ -214,6 +241,7 @@ export type EducationEntry = z.output<ReturnType<typeof educationEntrySchema>>;
 export const emptyDetailsInput: DetailsFormInput = {
   sessionTypeIds: [],
   amenityIds: [],
+  equipmentIds: [],
   languages: [],
   education: [],
 };
@@ -228,11 +256,20 @@ export const SIGNUP_STEPS = [
   },
   {
     titleKey: "step2",
-    fields: ["categoryIds", "modalityIds", "specialtyIds", "rateMin", "rateMax"],
+    fields: ["categoryIds", "modalityIds", "specialtyIds", "rateMin", "rateMax", "trialSession"],
   },
   {
     titleKey: "step3",
-    fields: ["instagramUrl", "tiktokUrl", "websiteUrl", "whatsapp", "phone"],
+    fields: [
+      "instagramUrl",
+      "tiktokUrl",
+      "facebookUrl",
+      "youtubeUrl",
+      "linkedinUrl",
+      "websiteUrl",
+      "whatsapp",
+      "phone",
+    ],
   },
 ] as const satisfies readonly {
   titleKey: string;
@@ -251,8 +288,12 @@ export const emptyProfileInput: ProfileFormInput = {
   rateMin: "",
   rateMax: "",
   currency: "USD",
+  trialSession: false,
   instagramUrl: "",
   tiktokUrl: "",
+  facebookUrl: "",
+  youtubeUrl: "",
+  linkedinUrl: "",
   websiteUrl: "",
   whatsapp: "",
   phone: "",

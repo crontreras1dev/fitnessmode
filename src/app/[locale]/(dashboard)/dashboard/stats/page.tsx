@@ -7,6 +7,9 @@ import { getStats } from "../data";
 const TARGET_LABELS: Record<string, string> = {
   instagram: "Instagram",
   tiktok: "TikTok",
+  facebook: "Facebook",
+  youtube: "YouTube",
+  linkedin: "LinkedIn",
   website: "Website",
   whatsapp: "WhatsApp",
   phone: "Phone",

@@ -10,28 +10,29 @@ export type Database = {
     Tables: {
       admin_notifications: {
         Row: {
-          id: number;
-          event_type: string;
-          profile_id: string;
-          trainer_name: string;
           created_at: string;
-          read_at: string | null;
-        };
-        Insert: {
-          id?: never;
           event_type: string;
+          id: number;
           profile_id: string;
+          read_at: string | null;
           trainer_name: string;
+        };
+        ComputedFields: never;
+        Insert: {
           created_at?: string;
+          event_type: string;
+          id?: never;
+          profile_id: string;
           read_at?: string | null;
+          trainer_name: string;
         };
         Update: {
-          id?: never;
-          event_type?: string;
-          profile_id?: string;
-          trainer_name?: string;
           created_at?: string;
+          event_type?: string;
+          id?: never;
+          profile_id?: string;
           read_at?: string | null;
+          trainer_name?: string;
         };
         Relationships: [];
       };
@@ -42,6 +43,7 @@ export type Database = {
           slug: string;
           sort_order: number;
         };
+        ComputedFields: never;
         Insert: {
           id?: never;
           name: string;
@@ -64,6 +66,7 @@ export type Database = {
           slug: string;
           sort_order: number;
         };
+        ComputedFields: never;
         Insert: {
           description?: string | null;
           id?: never;
@@ -92,6 +95,7 @@ export type Database = {
           region: string | null;
           slug: string;
         };
+        ComputedFields: never;
         Insert: {
           country_code: string;
           created_at?: string;
@@ -116,6 +120,28 @@ export type Database = {
         };
         Relationships: [];
       };
+      equipment: {
+        Row: {
+          id: number;
+          name: string;
+          slug: string;
+          sort_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: never;
+          name: string;
+          slug: string;
+          sort_order?: number;
+        };
+        Update: {
+          id?: never;
+          name?: string;
+          slug?: string;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
       modalities: {
         Row: {
           id: number;
@@ -123,6 +149,7 @@ export type Database = {
           slug: string;
           sort_order: number;
         };
+        ComputedFields: never;
         Insert: {
           id?: never;
           name: string;
@@ -141,17 +168,18 @@ export type Database = {
         Row: {
           created_at: string;
           email: string;
-          profile: Json;
+          profile: NonNullable<Json>;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           email: string;
-          profile: Json;
+          profile: NonNullable<Json>;
         };
         Update: {
           created_at?: string;
           email?: string;
-          profile?: Json;
+          profile?: NonNullable<Json>;
         };
         Relationships: [];
       };
@@ -160,6 +188,7 @@ export type Database = {
           amenity_id: number;
           profile_id: string;
         };
+        ComputedFields: never;
         Insert: {
           amenity_id: number;
           profile_id: string;
@@ -190,6 +219,7 @@ export type Database = {
           category_id: number;
           profile_id: string;
         };
+        ComputedFields: never;
         Insert: {
           category_id: number;
           profile_id: string;
@@ -215,6 +245,37 @@ export type Database = {
           },
         ];
       };
+      profile_equipment: {
+        Row: {
+          equipment_id: number;
+          profile_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          equipment_id: number;
+          profile_id: string;
+        };
+        Update: {
+          equipment_id?: number;
+          profile_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "profile_equipment_equipment_id_fkey";
+            columns: ["equipment_id"];
+            isOneToOne: false;
+            referencedRelation: "equipment";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "profile_equipment_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profile_events: {
         Row: {
           created_at: string;
@@ -225,6 +286,7 @@ export type Database = {
           referrer: string | null;
           target: Database["public"]["Enums"]["profile_click_target"] | null;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           event_type: Database["public"]["Enums"]["profile_event_type"];
@@ -258,6 +320,7 @@ export type Database = {
           modality_id: number;
           profile_id: string;
         };
+        ComputedFields: never;
         Insert: {
           modality_id: number;
           profile_id: string;
@@ -291,6 +354,7 @@ export type Database = {
           profile_id: string;
           sort_order: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: never;
@@ -320,6 +384,7 @@ export type Database = {
           profile_id: string;
           session_type_id: number;
         };
+        ComputedFields: never;
         Insert: {
           profile_id: string;
           session_type_id: number;
@@ -350,6 +415,7 @@ export type Database = {
           profile_id: string;
           specialty_id: number;
         };
+        ComputedFields: never;
         Insert: {
           profile_id: string;
           specialty_id: number;
@@ -384,11 +450,13 @@ export type Database = {
           currency: string;
           custom_location: string | null;
           display_name: string;
-          education: Json;
+          education: NonNullable<Json>;
+          facebook_url: string | null;
           headline: string | null;
           id: string;
           instagram_url: string | null;
           languages: string[];
+          linkedin_url: string | null;
           moderation_note: string | null;
           phone: string | null;
           rate_max: number | null;
@@ -398,10 +466,13 @@ export type Database = {
           status: Database["public"]["Enums"]["profile_status"];
           tier: Database["public"]["Enums"]["profile_tier"];
           tiktok_url: string | null;
+          trial_session: boolean;
           updated_at: string;
           website_url: string | null;
           whatsapp: string | null;
+          youtube_url: string | null;
         };
+        ComputedFields: never;
         Insert: {
           avatar_url?: string | null;
           bio?: string | null;
@@ -410,23 +481,27 @@ export type Database = {
           currency?: string;
           custom_location?: string | null;
           display_name: string;
-          education?: Json;
+          education?: NonNullable<Json>;
+          facebook_url?: string | null;
           headline?: string | null;
           id: string;
           instagram_url?: string | null;
           languages?: string[];
+          linkedin_url?: string | null;
           moderation_note?: string | null;
           phone?: string | null;
           rate_max?: number | null;
           rate_min?: number | null;
-          search?: unknown;
+          search?: never;
           slug: string;
           status?: Database["public"]["Enums"]["profile_status"];
           tier?: Database["public"]["Enums"]["profile_tier"];
           tiktok_url?: string | null;
+          trial_session?: boolean;
           updated_at?: string;
           website_url?: string | null;
           whatsapp?: string | null;
+          youtube_url?: string | null;
         };
         Update: {
           avatar_url?: string | null;
@@ -436,23 +511,27 @@ export type Database = {
           currency?: string;
           custom_location?: string | null;
           display_name?: string;
-          education?: Json;
+          education?: NonNullable<Json>;
+          facebook_url?: string | null;
           headline?: string | null;
           id?: string;
           instagram_url?: string | null;
           languages?: string[];
+          linkedin_url?: string | null;
           moderation_note?: string | null;
           phone?: string | null;
           rate_max?: number | null;
           rate_min?: number | null;
-          search?: unknown;
+          search?: never;
           slug?: string;
           status?: Database["public"]["Enums"]["profile_status"];
           tier?: Database["public"]["Enums"]["profile_tier"];
           tiktok_url?: string | null;
+          trial_session?: boolean;
           updated_at?: string;
           website_url?: string | null;
           whatsapp?: string | null;
+          youtube_url?: string | null;
         };
         Relationships: [
           {
@@ -471,6 +550,7 @@ export type Database = {
           slug: string;
           sort_order: number;
         };
+        ComputedFields: never;
         Insert: {
           id?: never;
           name: string;
@@ -492,6 +572,7 @@ export type Database = {
           slug: string;
           sort_order: number;
         };
+        ComputedFields: never;
         Insert: {
           id?: never;
           name: string;
@@ -566,7 +647,15 @@ export type Database = {
       slugify: { Args: { value: string }; Returns: string };
     };
     Enums: {
-      profile_click_target: "instagram" | "tiktok" | "website" | "whatsapp" | "phone";
+      profile_click_target:
+        | "instagram"
+        | "tiktok"
+        | "website"
+        | "whatsapp"
+        | "phone"
+        | "facebook"
+        | "youtube"
+        | "linkedin";
       profile_event_type: "view" | "click";
       profile_status: "pending" | "active" | "suspended";
       profile_tier: "free" | "pro";
@@ -691,7 +780,16 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      profile_click_target: ["instagram", "tiktok", "website", "whatsapp", "phone"],
+      profile_click_target: [
+        "instagram",
+        "tiktok",
+        "website",
+        "whatsapp",
+        "phone",
+        "facebook",
+        "youtube",
+        "linkedin",
+      ],
       profile_event_type: ["view", "click"],
       profile_status: ["pending", "active", "suspended"],
       profile_tier: ["free", "pro"],

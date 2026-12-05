@@ -22,7 +22,41 @@ insert into public.specialties (slug, name, sort_order) values
   ('hiit', 'HIIT & conditioning', 6),
   ('sports-performance', 'Sports performance', 7),
   ('prenatal-postnatal', 'Prenatal & postnatal', 8),
-  ('senior-fitness', 'Senior fitness', 9)
+  ('senior-fitness', 'Senior fitness', 9),
+  ('functional', 'Functional training', 10),
+  ('crossfit', 'CrossFit', 11),
+  ('pilates', 'Pilates', 12),
+  ('pilates-reformer', 'Pilates Reformer', 13),
+  ('yoga', 'Yoga', 14),
+  ('barre', 'Barre', 15),
+  ('boxing', 'Boxing & kickboxing', 16),
+  ('posture', 'Posture & corrective exercise', 17),
+  ('nutrition', 'Nutrition coaching', 18),
+  ('body-recomposition', 'Body recomposition', 19),
+  ('running', 'Running & endurance', 20)
+on conflict (slug) do nothing;
+
+insert into public.equipment (slug, name, sort_order) values
+  ('trx', 'TRX / suspension trainer', 1),
+  ('dumbbells', 'Dumbbells', 2),
+  ('kettlebells', 'Kettlebells', 3),
+  ('barbell', 'Barbell & plates', 4),
+  ('resistance-bands', 'Resistance bands', 5),
+  ('fitball', 'Fitball / Swiss ball', 6),
+  ('bosu', 'Bosu', 7),
+  ('medicine-ball', 'Medicine ball', 8),
+  ('foam-roller', 'Foam roller', 9),
+  ('battle-ropes', 'Battle ropes', 10),
+  ('jump-rope', 'Jump rope', 11),
+  ('pull-up-bar', 'Pull-up bar', 12),
+  ('plyo-box', 'Plyo box / step', 13),
+  ('agility', 'Agility ladder & cones', 14),
+  ('weighted-vest', 'Weighted vest & ankle weights', 15),
+  ('sled', 'Push sled', 16),
+  ('machines', 'Weight machines', 17),
+  ('cardio-machines', 'Cardio machines', 18),
+  ('yoga-props', 'Yoga mat, blocks & straps', 19),
+  ('reformer', 'Pilates Reformer', 20)
 on conflict (slug) do nothing;
 
 insert into public.session_types (slug, name, sort_order) values

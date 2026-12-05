@@ -6,7 +6,10 @@ import type { ClickTarget } from "@/lib/validation/track";
 import { cn } from "@/components/ui/cn";
 import type { TrainerCta } from "./trainer-cta-buttons";
 
-type SocialTarget = Extract<ClickTarget, "instagram" | "tiktok" | "website">;
+type SocialTarget = Extract<
+  ClickTarget,
+  "instagram" | "tiktok" | "facebook" | "youtube" | "linkedin" | "website"
+>;
 
 const iconProps = {
   xmlns: "http://www.w3.org/2000/svg",
@@ -32,6 +35,24 @@ const icons: Record<SocialTarget, ReactNode> = {
     <svg {...iconProps}>
       <path d="M14.5 4v10.25a3.75 3.75 0 1 1-3.75-3.75" />
       <path d="M14.5 4c0 3.2 2.1 5 5.25 5" />
+    </svg>
+  ),
+  facebook: (
+    <svg {...iconProps}>
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  ),
+  youtube: (
+    <svg {...iconProps}>
+      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <path d="m10 15 5-3-5-3z" />
+    </svg>
+  ),
+  linkedin: (
+    <svg {...iconProps}>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
     </svg>
   ),
   website: (

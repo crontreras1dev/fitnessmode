@@ -197,6 +197,17 @@ export function ServicesFields({ form, taxonomy }: { form: ProfileForm; taxonomy
         </div>
         <FieldError message={rateMin.error ?? rateMax.error} />
       </fieldset>
+      <label className="flex items-start gap-3 text-sm font-medium">
+        <input
+          type="checkbox"
+          className="border-border accent-brand mt-0.5 size-4"
+          {...form.register("trialSession")}
+        />
+        <span>
+          {t("trialSession")}
+          <span className="text-text-muted block text-xs font-normal">{t("trialSessionHint")}</span>
+        </span>
+      </label>
     </div>
   );
 }
@@ -205,6 +216,9 @@ export function LinksFields({ form }: { form: ProfileForm }) {
   const t = useTranslations("profileForm");
   const instagram = errorProps(form, "instagramUrl");
   const tiktok = errorProps(form, "tiktokUrl");
+  const facebook = errorProps(form, "facebookUrl");
+  const youtube = errorProps(form, "youtubeUrl");
+  const linkedin = errorProps(form, "linkedinUrl");
   const website = errorProps(form, "websiteUrl");
   const whatsapp = errorProps(form, "whatsapp");
   const phone = errorProps(form, "phone");
@@ -230,6 +244,30 @@ export function LinksFields({ form }: { form: ProfileForm }) {
           placeholder={t("handlePlaceholder")}
           aria-invalid={tiktok.invalid || undefined}
           {...form.register("tiktokUrl")}
+        />
+      </Field>
+      <Field label="Facebook" htmlFor="facebookUrl" error={facebook.error} hint={t("handleHint")}>
+        <Input
+          id="facebookUrl"
+          placeholder={t("handlePlaceholder")}
+          aria-invalid={facebook.invalid || undefined}
+          {...form.register("facebookUrl")}
+        />
+      </Field>
+      <Field label="YouTube" htmlFor="youtubeUrl" error={youtube.error} hint={t("handleHint")}>
+        <Input
+          id="youtubeUrl"
+          placeholder={t("handlePlaceholder")}
+          aria-invalid={youtube.invalid || undefined}
+          {...form.register("youtubeUrl")}
+        />
+      </Field>
+      <Field label="LinkedIn" htmlFor="linkedinUrl" error={linkedin.error} hint={t("handleHint")}>
+        <Input
+          id="linkedinUrl"
+          placeholder={t("handlePlaceholder")}
+          aria-invalid={linkedin.invalid || undefined}
+          {...form.register("linkedinUrl")}
         />
       </Field>
       <Field label={t("website")} htmlFor="websiteUrl" error={website.error}>
@@ -267,6 +305,15 @@ export function LinksFields({ form }: { form: ProfileForm }) {
 
 export const STEP_FIELDS = {
   basics: ["displayName", "cityId", "customLocation", "headline", "bio"],
-  services: ["categoryIds", "modalityIds", "specialtyIds", "rateMin", "rateMax"],
-  links: ["instagramUrl", "tiktokUrl", "websiteUrl", "whatsapp", "phone"],
+  services: ["categoryIds", "modalityIds", "specialtyIds", "rateMin", "rateMax", "trialSession"],
+  links: [
+    "instagramUrl",
+    "tiktokUrl",
+    "facebookUrl",
+    "youtubeUrl",
+    "linkedinUrl",
+    "websiteUrl",
+    "whatsapp",
+    "phone",
+  ],
 } as const satisfies Record<string, readonly (keyof ProfileFormInput)[]>;
