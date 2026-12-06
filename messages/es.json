@@ -146,6 +146,8 @@
     "shareProfile": "Compartir perfil de entrenador",
     "linkCopied": "Enlace copiado",
     "reviewCount": "{count, plural, one {# reseña} other {# reseñas}}",
+    "newBadge": "Nuevo",
+    "noReviews": "Aún no tiene reseñas",
     "testimonials": "Testimonios de clientes"
   },
   "favorites": {

@@ -7,7 +7,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CopyProfileLink } from "@/components/dashboard/copy-profile-link";
 import { ReviewQr } from "@/components/dashboard/review-qr";
-import { Stars, TestimonialModeration } from "@/components/dashboard/testimonial-moderation";
+import { TestimonialModeration } from "@/components/dashboard/testimonial-moderation";
+import { Stars } from "@/components/reviews/rating-summary";
 import { requireOwnProfile } from "../data";
 import { getReviews } from "./actions";
 

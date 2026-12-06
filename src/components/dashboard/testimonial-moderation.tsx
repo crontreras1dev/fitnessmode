@@ -1,30 +1,13 @@
 "use client";
 
-import { Star } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import {
   setTestimonialStatus,
   type Review,
 } from "@/app/[locale]/(dashboard)/dashboard/reviews/actions";
+import { Stars } from "@/components/reviews/rating-summary";
 import { Button } from "@/components/ui/button";
-
-export function Stars({ rating, className }: { rating: number; className?: string }) {
-  return (
-    <span className={className} aria-hidden="true">
-      {Array.from({ length: 5 }, (_, index) => (
-        <Star
-          key={index}
-          className={
-            index < rating
-              ? "inline size-4 fill-amber-400 text-amber-500"
-              : "text-text-muted/40 inline size-4"
-          }
-        />
-      ))}
-    </span>
-  );
-}
 
 export function TestimonialModeration({ pending }: { pending: Review[] }) {
   const t = useTranslations("reviews");

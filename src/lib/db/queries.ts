@@ -21,7 +21,7 @@ export type ProfileTier = Database["public"]["Enums"]["profile_tier"];
 const CITY_COLUMNS = "id, slug, name, region, country_code, latitude, longitude, is_published";
 
 const TRAINER_SELECT =
-  "id, slug, display_name, headline, bio, avatar_url, rate_min, rate_max, currency, tier, trial_session, instagram_url, tiktok_url, facebook_url, youtube_url, linkedin_url, website_url, updated_at, custom_location, languages, education, city:cities(id, slug, name), profile_categories(categories(id, slug, name)), profile_modalities(modalities(id, slug, name)), profile_specialties(specialties(id, slug, name)), profile_session_types(session_types(id, slug, name)), profile_amenities(amenities(id, slug, name)), profile_equipment(equipment(id, slug, name)), profile_photos(id, path, sort_order)";
+  "id, slug, display_name, headline, bio, avatar_url, rate_min, rate_max, currency, tier, trial_session, instagram_url, tiktok_url, facebook_url, youtube_url, linkedin_url, website_url, updated_at, created_at, custom_location, languages, education, city:cities(id, slug, name), profile_categories(categories(id, slug, name)), profile_modalities(modalities(id, slug, name)), profile_specialties(specialties(id, slug, name)), profile_session_types(session_types(id, slug, name)), profile_amenities(amenities(id, slug, name)), profile_equipment(equipment(id, slug, name)), profile_photos(id, path, sort_order)";
 
 function parseEducation(value: Json): EducationEntry[] {
   if (!Array.isArray(value)) return [];
@@ -65,6 +65,9 @@ function mapTrainer(row: TrainerRow) {
     linkedinUrl: row.linkedin_url,
     websiteUrl: row.website_url,
     updatedAt: row.updated_at,
+    createdAt: row.created_at,
+    ratingAvg: null as number | null,
+    ratingCount: 0,
     city: row.city,
     customLocation: row.custom_location,
     languages: row.languages,
@@ -87,6 +90,26 @@ function trainerQuery(client: Client) {
 
 type TrainerRow = NonNullable<Awaited<ReturnType<typeof trainerQuery>>["data"]>[number];
 export type Trainer = ReturnType<typeof mapTrainer>;
+
+/** Fills ratingAvg/ratingCount on mapped trainers with one batched query to the
+ * trainer_rating_summary view — avoids a per-card N+1 in listing grids. */
+async function attachRatings(client: Client, trainers: Trainer[]): Promise<Trainer[]> {
+  if (!trainers.length) return trainers;
+  const { data } = await client
+    .from("trainer_rating_summary")
+    .select("profile_id, rating_avg, rating_count")
+    .in(
+      "profile_id",
+      trainers.map((trainer) => trainer.id),
+    );
+  const byId = new Map((data ?? []).map((row) => [row.profile_id, row]));
+  for (const trainer of trainers) {
+    const summary = byId.get(trainer.id);
+    trainer.ratingAvg = summary?.rating_avg ?? null;
+    trainer.ratingCount = summary?.rating_count ?? 0;
+  }
+  return trainers;
+}
 
 export type Taxonomy = {
   categories: Term[];
@@ -211,7 +234,7 @@ export async function getTrainersByCity(cityId: number, limit = 100) {
     .order("tier", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(limit);
-  return (data ?? []).map(mapTrainer);
+  return attachRatings(client, (data ?? []).map(mapTrainer));
 }
 
 export async function getFeaturedTrainers(limit = 24) {
@@ -221,14 +244,15 @@ export async function getFeaturedTrainers(limit = 24) {
     .order("tier", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(limit);
-  return (data ?? []).map(mapTrainer);
+  return attachRatings(client, (data ?? []).map(mapTrainer));
 }
 
 export async function getTrainersBySlugs(slugs: string[]) {
   const client = createPublicClient();
   if (!client || !slugs.length) return [];
   const { data } = await trainerQuery(client).in("slug", slugs);
-  const bySlug = new Map((data ?? []).map((row) => [row.slug, mapTrainer(row)]));
+  const trainers = await attachRatings(client, (data ?? []).map(mapTrainer));
+  const bySlug = new Map(trainers.map((trainer) => [trainer.slug, trainer]));
   return slugs.map((slug) => bySlug.get(slug)).filter(notNull);
 }
 
@@ -236,14 +260,14 @@ export const getTrainerBySlug = cache(async (slug: string) => {
   const client = createPublicClient();
   if (!client) return null;
   const { data } = await trainerQuery(client).eq("slug", slug).maybeSingle();
-  return data ? mapTrainer(data) : null;
+  return data ? (await attachRatings(client, [mapTrainer(data)]))[0] : null;
 });
 
 export const getTrainerById = cache(async (id: string) => {
   const client = createPublicClient();
   if (!client) return null;
   const { data } = await trainerQuery(client).eq("id", id).maybeSingle();
-  return data ? mapTrainer(data) : null;
+  return data ? (await attachRatings(client, [mapTrainer(data)]))[0] : null;
 });
 
 export type PublicReview = {
@@ -296,7 +320,8 @@ export async function getSuggestedTrainers(trainer: Trainer, limit = 6): Promise
       .order("created_at", { ascending: false })
       .limit(limit);
   };
-  const run = async (q: ReturnType<typeof query>) => ((await q).data ?? []).map(mapTrainer);
+  const run = async (q: ReturnType<typeof query>) =>
+    attachRatings(client, ((await q).data ?? []).map(mapTrainer));
 
   const sameArea = await run(query(trainer.city ? trainer.city.id : null));
   return sameArea.length ? sameArea : run(query());
@@ -331,7 +356,8 @@ export async function searchTrainers(filters: SearchFilters) {
 
   const ids = matches.map((match) => match.id);
   const { data } = await trainerQuery(client).in("id", ids);
-  const byId = new Map((data ?? []).map((row) => [row.id, mapTrainer(row)]));
+  const trainers = await attachRatings(client, (data ?? []).map(mapTrainer));
+  const byId = new Map(trainers.map((trainer) => [trainer.id, trainer]));
   return {
     trainers: ids.map((id) => byId.get(id)).filter(notNull),
     total: Number(matches[0].total_count),

@@ -32,7 +32,7 @@ import { TrainerAvatar } from "@/components/trainers/trainer-avatar";
 import { TrainerGrid } from "@/components/trainers/trainer-card";
 import { TrainerCtaButtons, type TrainerCta } from "@/components/trainers/trainer-cta-buttons";
 import { TrainerSocialLinks } from "@/components/trainers/trainer-social-links";
-import { Stars } from "@/components/dashboard/testimonial-moderation";
+import { RatingSummaryLine, Stars } from "@/components/reviews/rating-summary";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -187,8 +187,8 @@ export default async function TrainerProfilePage({ params }: Props) {
                 trainer.websiteUrl,
               ],
               rating:
-                reviewData.average !== null
-                  ? { value: reviewData.average, count: reviewData.count }
+                trainer.ratingAvg !== null
+                  ? { value: trainer.ratingAvg, count: trainer.ratingCount }
                   : null,
             },
             tc("online"),
@@ -259,15 +259,12 @@ export default async function TrainerProfilePage({ params }: Props) {
                   : location}
               </p>
               {trainer.headline ? <p className="mt-2">{trainer.headline}</p> : null}
-              {reviewData.average !== null ? (
-                <p className="mt-2 flex items-center gap-2 text-sm">
-                  <Stars rating={Math.round(reviewData.average)} />
-                  <span className="font-semibold">{reviewData.average.toFixed(1)}</span>
-                  <span className="text-text-muted">
-                    {t("reviewCount", { count: reviewData.count })}
-                  </span>
-                </p>
-              ) : null}
+              <RatingSummaryLine
+                avg={trainer.ratingAvg}
+                count={trainer.ratingCount}
+                createdAt={trainer.createdAt}
+                className="mt-2 justify-start"
+              />
             </div>
             <div className="flex items-center gap-1">
               <TrainerSocialLinks profileId={trainer.id} links={socialLinks} />

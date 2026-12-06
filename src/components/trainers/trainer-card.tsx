@@ -6,6 +6,7 @@ import { termName } from "@/i18n/terms";
 import type { Trainer } from "@/lib/db/queries";
 import { absoluteUrl, trainerLocationName, trainerProfilePath } from "@/lib/seo/site";
 import { ButtonLink } from "@/components/ui/button";
+import { RatingSummaryLine } from "@/components/reviews/rating-summary";
 import { FavoriteButton } from "./favorite-button";
 import { ShareButton } from "./share-button";
 import { TrainerAvatar } from "./trainer-avatar";
@@ -39,6 +40,12 @@ export function TrainerCard({
         <p className="text-text-muted text-sm">
           {showCity ? location : t("trainerIn", { location })}
         </p>
+        <RatingSummaryLine
+          avg={trainer.ratingAvg}
+          count={trainer.ratingCount}
+          createdAt={trainer.createdAt}
+          className="mt-0.5 justify-center"
+        />
       </div>
 
       <p className="text-text-muted min-h-[1.25rem] text-sm">

@@ -674,6 +674,22 @@ export type Database = {
       };
     };
     Views: {
+      trainer_rating_summary: {
+        Row: {
+          profile_id: string | null;
+          rating_avg: number | null;
+          rating_count: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "trainer_reviews_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       trainer_public_reviews: {
         Row: {
           created_at: string | null;

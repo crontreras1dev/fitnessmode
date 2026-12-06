@@ -146,6 +146,8 @@
     "shareProfile": "Share trainer profile",
     "linkCopied": "Link copied",
     "reviewCount": "{count, plural, one {# review} other {# reviews}}",
+    "newBadge": "New",
+    "noReviews": "No reviews yet",
     "testimonials": "Client testimonials"
   },
   "favorites": {
