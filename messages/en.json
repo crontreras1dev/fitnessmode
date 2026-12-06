@@ -476,14 +476,18 @@
     "approvedCount": "Published testimonials",
     "rejectedCount": "Rejected testimonials",
     "loadError": "Couldn't load your reviews. Please refresh.",
-    "pendingTitle": "Pending testimonials",
-    "pendingBody": "Only you decide which testimonials appear on your public page.",
-    "noPending": "Nothing waiting for review.",
+    "testimonialsTitle": "Testimonials",
+    "pendingBody": "Only you decide which testimonials appear on your public page. You can change your mind anytime.",
+    "noTestimonials": "No testimonials yet. Clients can add one when they rate you.",
     "approve": "Publish",
     "reject": "Reject",
+    "unpublish": "Unpublish",
+    "status": {
+      "pending": "Pending",
+      "approved": "Published",
+      "rejected": "Rejected"
+    },
     "moderationError": "Couldn't save your decision. Please try again.",
-    "approvedTitle": "Published testimonials",
-    "noApproved": "No published testimonials yet.",
     "anonymous": "Anonymous client"
   },
   "reviewsGuide": {

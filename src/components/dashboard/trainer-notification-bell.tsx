@@ -41,6 +41,12 @@ export function TrainerNotificationBell() {
           setData(result);
           setLoadedPage(page);
           setError(false);
+          // Opening the bell means the trainer saw the notifications — clear
+          // the unread badge automatically.
+          if (details.current?.open && result.unread > 0) {
+            const read = await markTrainerNotificationsRead({ before: result.snapshotAt });
+            if (active && read.ok) setVersion((value) => value + 1);
+          }
         } else setError(true);
       } catch {
         if (active) setError(true);

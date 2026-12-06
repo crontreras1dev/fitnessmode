@@ -29,8 +29,7 @@ export default async function ReviewsPage({ params }: Props) {
   const ratePath = `/rate/${profile.id}`;
   const rateUrl = absoluteUrl(getPathname({ href: ratePath, locale: locale as Locale }));
 
-  const pending = data.ok ? data.reviews.filter((r) => r.testimonial_status === "pending") : [];
-  const approved = data.ok ? data.reviews.filter((r) => r.testimonial_status === "approved") : [];
+  const testimonials = data.ok ? data.reviews.filter((r) => r.testimonial_text !== null) : [];
 
   return (
     <div className="flex flex-col gap-6">
@@ -84,27 +83,9 @@ export default async function ReviewsPage({ params }: Props) {
         </Card>
       </div>
       <section className="flex flex-col gap-3">
-        <h2 className="font-semibold">{t("pendingTitle")}</h2>
+        <h2 className="font-semibold">{t("testimonialsTitle")}</h2>
         <p className="text-text-muted text-sm">{t("pendingBody")}</p>
-        <TestimonialModeration pending={pending} />
-      </section>
-      <section className="flex flex-col gap-3">
-        <h2 className="font-semibold">{t("approvedTitle")}</h2>
-        {!approved.length ? (
-          <p className="text-text-muted text-sm">{t("noApproved")}</p>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {approved.map((review) => (
-              <li key={review.id} className="border-border bg-surface rounded-xl border p-4">
-                <Stars rating={review.rating} />
-                <p className="mt-2 text-sm whitespace-pre-wrap">{review.testimonial_text}</p>
-                <p className="text-text-muted mt-1 text-xs">
-                  {review.reviewer_name ?? t("anonymous")}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
+        <TestimonialModeration reviews={testimonials} />
       </section>
       <div>
         <ButtonLink href="/reviews-guide" variant="secondary">

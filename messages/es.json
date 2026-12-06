@@ -476,14 +476,18 @@
     "approvedCount": "Testimonios publicados",
     "rejectedCount": "Testimonios rechazados",
     "loadError": "No se pudieron cargar tus reseñas. Actualiza la página.",
-    "pendingTitle": "Testimonios pendientes",
-    "pendingBody": "Solo tú decides qué testimonios aparecen en tu página pública.",
-    "noPending": "Nada pendiente de revisión.",
+    "testimonialsTitle": "Testimonios",
+    "pendingBody": "Solo tú decides qué testimonios aparecen en tu página pública. Puedes cambiar de opinión cuando quieras.",
+    "noTestimonials": "Aún no hay testimonios. Los clientes pueden añadir uno al calificarte.",
     "approve": "Publicar",
     "reject": "Rechazar",
+    "unpublish": "Despublicar",
+    "status": {
+      "pending": "Pendiente",
+      "approved": "Publicado",
+      "rejected": "Rechazado"
+    },
     "moderationError": "No se pudo guardar tu decisión. Inténtalo de nuevo.",
-    "approvedTitle": "Testimonios publicados",
-    "noApproved": "Aún no hay testimonios publicados.",
     "anonymous": "Cliente anónimo"
   },
   "reviewsGuide": {
