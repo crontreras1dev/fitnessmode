@@ -28,9 +28,7 @@ export default async function DashboardPage({ params, searchParams }: Props) {
   const { profile } = await requireOwnProfile();
   const stats = await getStats(30);
   const publicPath = trainerProfilePath(profile);
-  const publicUrl = absoluteUrl(
-    getPathname({ href: publicPath, locale: locale as Locale }),
-  );
+  const publicUrl = absoluteUrl(getPathname({ href: publicPath, locale: locale as Locale }));
 
   return (
     <div className="flex flex-col gap-6">

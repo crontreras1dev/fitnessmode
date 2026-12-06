@@ -7,6 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/components/ui/cn";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { NotificationBell } from "@/components/admin/notification-bell";
+import { TrainerNotificationBell } from "@/components/dashboard/trainer-notification-bell";
 
 const mobileLinkClass =
   "text-text-muted hover:text-text hover:bg-surface-muted rounded-lg px-3 py-3 text-base font-medium";
@@ -22,6 +23,7 @@ export function DashboardHeader({ isAdmin = false }: { isAdmin?: boolean }) {
     { href: "/dashboard", label: t("overview") },
     { href: "/dashboard/profile", label: t("profile") },
     { href: "/dashboard/stats", label: t("stats") },
+    { href: "/dashboard/reviews", label: t("reviews") },
     ...(isAdmin ? [{ href: "/admin", label: t("admin") }] : []),
   ];
 
@@ -116,6 +118,7 @@ export function DashboardHeader({ isAdmin = false }: { isAdmin?: boolean }) {
             {item.label}
           </Link>
         ))}
+        <TrainerNotificationBell />
         {isAdmin ? <NotificationBell /> : null}
       </nav>
       <nav
@@ -135,6 +138,7 @@ export function DashboardHeader({ isAdmin = false }: { isAdmin?: boolean }) {
               <Link href={item.href} className={mobileLinkClass}>
                 {item.label}
               </Link>
+              {item.href === "/dashboard/reviews" ? <TrainerNotificationBell /> : null}
               {item.href === "/admin" ? <NotificationBell /> : null}
             </div>
           ))}

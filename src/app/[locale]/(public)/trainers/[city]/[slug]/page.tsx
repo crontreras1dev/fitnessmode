@@ -9,6 +9,7 @@ import {
   getSuggestedTrainers,
   getTrainerBySlug,
   getTrainerContact,
+  getTrainerReviews,
   type Trainer,
 } from "@/lib/db/queries";
 import { formatRate } from "@/lib/format";
@@ -31,6 +32,7 @@ import { TrainerAvatar } from "@/components/trainers/trainer-avatar";
 import { TrainerGrid } from "@/components/trainers/trainer-card";
 import { TrainerCtaButtons, type TrainerCta } from "@/components/trainers/trainer-cta-buttons";
 import { TrainerSocialLinks } from "@/components/trainers/trainer-social-links";
+import { Stars } from "@/components/dashboard/testimonial-moderation";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -154,10 +156,12 @@ export default async function TrainerProfilePage({ params }: Props) {
   if (expectedCity !== citySlug)
     permanentRedirect({ href: trainerProfilePath(trainer), locale: locale as Locale });
 
-  const [ctas, suggestions] = await Promise.all([
+  const [ctas, suggestions, reviewData] = await Promise.all([
     buildCtas(trainer, t),
     getSuggestedTrainers(trainer, 3),
+    getTrainerReviews(trainer.id),
   ]);
+  const testimonials = reviewData.reviews.filter((review) => review.testimonial);
   const socialLinks = ctas.filter((cta) => SOCIAL_TARGETS.has(cta.target));
   const contactCtas = ctas.filter((cta) => !SOCIAL_TARGETS.has(cta.target));
   const location = trainerLocationName(trainer, tc("online"));
@@ -182,6 +186,10 @@ export default async function TrainerProfilePage({ params }: Props) {
                 trainer.linkedinUrl,
                 trainer.websiteUrl,
               ],
+              rating:
+                reviewData.average !== null
+                  ? { value: reviewData.average, count: reviewData.count }
+                  : null,
             },
             tc("online"),
             localizedPath,
@@ -251,6 +259,15 @@ export default async function TrainerProfilePage({ params }: Props) {
                   : location}
               </p>
               {trainer.headline ? <p className="mt-2">{trainer.headline}</p> : null}
+              {reviewData.average !== null ? (
+                <p className="mt-2 flex items-center gap-2 text-sm">
+                  <Stars rating={Math.round(reviewData.average)} />
+                  <span className="font-semibold">{reviewData.average.toFixed(1)}</span>
+                  <span className="text-text-muted">
+                    {t("reviewCount", { count: reviewData.count })}
+                  </span>
+                </p>
+              ) : null}
             </div>
             <div className="flex items-center gap-1">
               <TrainerSocialLinks profileId={trainer.id} links={socialLinks} />
@@ -266,6 +283,12 @@ export default async function TrainerProfilePage({ params }: Props) {
               </div>
             ) : null}
             <TrainerCtaButtons profileId={trainer.id} ctas={contactCtas} />
+            <Link
+              href={`/rate/${trainer.id}`}
+              className="text-brand text-center text-sm font-medium underline"
+            >
+              {t("leaveReview")}
+            </Link>
           </Card>
         </aside>
 
@@ -355,6 +378,32 @@ export default async function TrainerProfilePage({ params }: Props) {
             title={t("languages")}
             terms={trainer.languages.map((language) => ({ slug: language, name: language }))}
           />
+
+          {testimonials.length ? (
+            <section>
+              <h2 className="text-lg font-semibold">{t("testimonials")}</h2>
+              <ul className="mt-3 flex flex-col gap-3">
+                {testimonials.map((review) => (
+                  <li key={review.id} className="border-border bg-surface rounded-xl border p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <Stars rating={review.rating} />
+                      <time dateTime={review.createdAt} className="text-text-muted text-xs">
+                        {new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
+                          new Date(review.createdAt),
+                        )}
+                      </time>
+                    </div>
+                    <p className="text-text-muted mt-2 text-sm whitespace-pre-wrap">
+                      {review.testimonial}
+                    </p>
+                    {review.reviewerName ? (
+                      <p className="mt-1 text-xs font-medium">{review.reviewerName}</p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </div>
       </div>
 
