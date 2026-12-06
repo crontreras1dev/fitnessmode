@@ -239,6 +239,47 @@ export const getTrainerBySlug = cache(async (slug: string) => {
   return data ? mapTrainer(data) : null;
 });
 
+export const getTrainerById = cache(async (id: string) => {
+  const client = createPublicClient();
+  if (!client) return null;
+  const { data } = await trainerQuery(client).eq("id", id).maybeSingle();
+  return data ? mapTrainer(data) : null;
+});
+
+export type PublicReview = {
+  id: number;
+  rating: number;
+  reviewerName: string | null;
+  testimonial: string | null;
+  createdAt: string;
+};
+
+/** Every rating counts immediately; testimonial text is null until the trainer
+ * approves it (enforced by the trainer_public_reviews view). */
+export async function getTrainerReviews(profileId: string) {
+  const client = createPublicClient();
+  if (!client) return { reviews: [] as PublicReview[], average: null as number | null, count: 0 };
+  const { data } = await client
+    .from("trainer_public_reviews")
+    .select("id, rating, reviewer_name, testimonial_text, created_at")
+    .eq("profile_id", profileId)
+    .order("created_at", { ascending: false })
+    .limit(50);
+  const rows = data ?? [];
+  const reviews = rows
+    .filter((row) => row.id !== null && row.rating !== null && row.created_at !== null)
+    .map((row) => ({
+      id: row.id!,
+      rating: row.rating!,
+      reviewerName: row.reviewer_name,
+      testimonial: row.testimonial_text,
+      createdAt: row.created_at!,
+    }));
+  const count = reviews.length;
+  const average = count ? reviews.reduce((sum, r) => sum + r.rating, 0) / count : null;
+  return { reviews, average, count };
+}
+
 /** Trainers to suggest below a profile: same city first (or other remote
  * profiles for remote trainers), falling back to any active profiles. */
 export async function getSuggestedTrainers(trainer: Trainer, limit = 6): Promise<Trainer[]> {

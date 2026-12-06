@@ -12,6 +12,7 @@ type TrainerRef = {
   customLocation?: string | null;
   sameAs?: (string | null | undefined)[];
   categories?: { name: string }[];
+  rating?: { value: number; count: number } | null;
 };
 
 export function trainerItemListJsonLd(
@@ -53,6 +54,15 @@ export function trainerPersonJsonLd(
       addressLocality: trainerLocationName(trainer, onlineLabel),
     },
     sameAs: sameAs.length ? sameAs : undefined,
+    aggregateRating: trainer.rating?.count
+      ? {
+          "@type": "AggregateRating",
+          ratingValue: trainer.rating.value,
+          reviewCount: trainer.rating.count,
+          bestRating: 5,
+          worstRating: 1,
+        }
+      : undefined,
   };
 }
 

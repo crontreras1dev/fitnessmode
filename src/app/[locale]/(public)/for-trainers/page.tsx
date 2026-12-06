@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ButtonLink } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/components/ui/cn";
 import { TrainerCard } from "@/components/trainers/trainer-card";
 import { TrainerPlans } from "@/components/trainers/trainer-plans";
@@ -85,6 +86,9 @@ export default async function ForTrainersPage({ params }: Props) {
           <ButtonLink href="/signup" size="lg">
             {tc("createFreeProfile")}
           </ButtonLink>
+          <Link href="/reviews-guide" className="text-brand text-sm font-medium underline">
+            {t("reviewsGuideLink")}
+          </Link>
         </div>
       </section>
 

@@ -1,8 +1,8 @@
 import "server-only";
-import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import type { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { hashIp } from "@/lib/hash-ip";
 import type { Database } from "@/lib/db/types";
 
 type EventType = Database["public"]["Enums"]["profile_event_type"];
@@ -27,12 +27,6 @@ function clientIp(request: NextRequest) {
     if (first) return first;
   }
   return request.headers.get("x-real-ip");
-}
-
-/** Salted, per-profile IP hash: dedups repeat events without storing raw IPs or correlating a visitor across profiles. */
-function hashIp(ip: string, profileId: string) {
-  const salt = process.env.TRACK_IP_SALT ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
-  return createHash("sha256").update(`${salt}:${profileId}:${ip}`).digest("hex");
 }
 
 /**

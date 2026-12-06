@@ -100,7 +100,10 @@ export default async function SearchPage({ params, searchParams }: Props) {
         </div>
         <div className="mt-6">
           {trainers.length ? (
-            <TrainerGrid trainers={trainers} showCity={!filters.city || filters.city === "online"} />
+            <TrainerGrid
+              trainers={trainers}
+              showCity={!filters.city || filters.city === "online"}
+            />
           ) : (
             <p className="rounded-card border-border text-text-muted border border-dashed p-8">
               {t("empty")}

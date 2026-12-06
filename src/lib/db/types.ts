@@ -587,9 +587,112 @@ export type Database = {
         };
         Relationships: [];
       };
+      trainer_notifications: {
+        Row: {
+          created_at: string;
+          event_type: string;
+          id: number;
+          profile_id: string;
+          read_at: string | null;
+          review_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          event_type: string;
+          id?: never;
+          profile_id: string;
+          read_at?: string | null;
+          review_id: number;
+        };
+        Update: {
+          created_at?: string;
+          event_type?: string;
+          id?: never;
+          profile_id?: string;
+          read_at?: string | null;
+          review_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "trainer_notifications_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "trainer_notifications_review_id_fkey";
+            columns: ["review_id"];
+            isOneToOne: false;
+            referencedRelation: "trainer_reviews";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      trainer_reviews: {
+        Row: {
+          created_at: string;
+          id: number;
+          profile_id: string;
+          rating: number;
+          reviewer_hash: string;
+          reviewer_name: string | null;
+          testimonial_status: Database["public"]["Enums"]["testimonial_status"];
+          testimonial_text: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: never;
+          profile_id: string;
+          rating: number;
+          reviewer_hash: string;
+          reviewer_name?: string | null;
+          testimonial_status?: Database["public"]["Enums"]["testimonial_status"];
+          testimonial_text?: string | null;
+        };
+        Update: {
+          created_at?: string;
+          id?: never;
+          profile_id?: string;
+          rating?: number;
+          reviewer_hash?: string;
+          reviewer_name?: string | null;
+          testimonial_status?: Database["public"]["Enums"]["testimonial_status"];
+          testimonial_text?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "trainer_reviews_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
-      [_ in never]: never;
+      trainer_public_reviews: {
+        Row: {
+          created_at: string | null;
+          id: number | null;
+          profile_id: string | null;
+          rating: number | null;
+          reviewer_name: string | null;
+          testimonial_text: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "trainer_reviews_profile_id_fkey";
+            columns: ["profile_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Functions: {
       get_profile_click_breakdown: {
@@ -644,7 +747,24 @@ export type Database = {
           total_count: number;
         }[];
       };
+      set_testimonial_status: {
+        Args: {
+          p_review_id: number;
+          p_status: Database["public"]["Enums"]["testimonial_status"];
+        };
+        Returns: boolean;
+      };
       slugify: { Args: { value: string }; Returns: string };
+      submit_trainer_review: {
+        Args: {
+          p_ip_hash?: string;
+          p_name?: string;
+          p_profile_id: string;
+          p_rating: number;
+          p_testimonial?: string;
+        };
+        Returns: string;
+      };
     };
     Enums: {
       profile_click_target:
@@ -659,6 +779,7 @@ export type Database = {
       profile_event_type: "view" | "click";
       profile_status: "pending" | "active" | "suspended";
       profile_tier: "free" | "pro";
+      testimonial_status: "none" | "pending" | "approved" | "rejected";
     };
     CompositeTypes: {
       [_ in never]: never;
