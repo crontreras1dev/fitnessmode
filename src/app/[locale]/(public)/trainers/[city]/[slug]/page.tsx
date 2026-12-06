@@ -283,12 +283,6 @@ export default async function TrainerProfilePage({ params }: Props) {
               </div>
             ) : null}
             <TrainerCtaButtons profileId={trainer.id} ctas={contactCtas} />
-            <Link
-              href={`/rate/${trainer.id}`}
-              className="text-brand text-center text-sm font-medium underline"
-            >
-              {t("leaveReview")}
-            </Link>
           </Card>
         </aside>
 

@@ -146,7 +146,6 @@
     "shareProfile": "Compartir perfil de entrenador",
     "linkCopied": "Enlace copiado",
     "reviewCount": "{count, plural, one {# reseña} other {# reseñas}}",
-    "leaveReview": "Califica a este entrenador",
     "testimonials": "Testimonios de clientes"
   },
   "favorites": {

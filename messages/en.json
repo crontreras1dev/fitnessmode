@@ -146,7 +146,6 @@
     "shareProfile": "Share trainer profile",
     "linkCopied": "Link copied",
     "reviewCount": "{count, plural, one {# review} other {# reviews}}",
-    "leaveReview": "Rate this trainer",
     "testimonials": "Client testimonials"
   },
   "favorites": {
