@@ -44,7 +44,8 @@ export function TrainerCard({
           avg={trainer.ratingAvg}
           count={trainer.ratingCount}
           createdAt={trainer.createdAt}
-          className="mt-0.5 justify-center"
+          starsOnly
+          className="mt-0.5"
         />
       </div>
 

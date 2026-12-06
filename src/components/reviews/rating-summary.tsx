@@ -31,15 +31,20 @@ export function RatingSummaryLine({
   avg,
   count,
   createdAt,
+  starsOnly = false,
   className,
 }: {
   avg: number | null;
   count: number;
   createdAt: string;
+  starsOnly?: boolean;
   className?: string;
 }) {
   const t = useTranslations("trainer");
   if (avg !== null && count > 0) {
+    if (starsOnly) {
+      return <Stars rating={Math.round(avg)} className={className} />;
+    }
     return (
       <p className={cn("flex items-center gap-1.5 text-sm", className)}>
         <Stars rating={Math.round(avg)} />
