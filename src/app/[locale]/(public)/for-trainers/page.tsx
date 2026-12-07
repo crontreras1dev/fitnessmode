@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -80,24 +81,27 @@ export default async function ForTrainersPage({ params }: Props) {
 
   return (
     <>
-      <section className="border-border from-brand-soft/60 to-bg border-b bg-gradient-to-b">
-        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-4 py-16 text-center sm:px-6 sm:py-24">
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+      <section className="border-border border-b">
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-4 py-20 text-center sm:px-6 sm:py-28">
+          <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">
             {t("heroTitle")}
           </h1>
           <p className="text-text-muted max-w-xl text-lg text-pretty">{t("heroSubtitle")}</p>
-          <ButtonLink href="/signup" size="lg">
+          <ButtonLink href="/signup" size="lg" className="rounded-full">
             {tc("createFreeProfile")}
           </ButtonLink>
-          <Link href="/reviews-guide" className="text-brand text-sm font-medium underline">
+          <Link
+            href="/reviews-guide"
+            className="text-text-muted hover:text-text text-sm font-medium underline underline-offset-4"
+          >
             {t("reviewsGuideLink")}
           </Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight">{t("howItWorks")}</h2>
-        <ol className="mt-10 flex flex-col gap-12 sm:mt-12 sm:gap-16">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("howItWorks")}</h2>
+        <ol className="mt-10 flex flex-col gap-12 sm:mt-14 sm:gap-20">
           {steps.map((step, index) => (
             <li key={step.title} className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
               <Image
@@ -120,10 +124,10 @@ export default async function ForTrainersPage({ params }: Props) {
       </section>
 
       <section className="border-border bg-surface-muted/40 border-y">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-14 text-center sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-16 text-center sm:px-6 sm:py-20">
           <div className="max-w-xl">
-            <h2 className="text-2xl font-semibold tracking-tight">{t("exampleTitle")}</h2>
-            <p className="text-text-muted mt-2">{t("exampleSubtitle")}</p>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("exampleTitle")}</h2>
+            <p className="text-text-muted mt-3">{t("exampleSubtitle")}</p>
           </div>
           <div className="w-full max-w-sm">
             <div aria-hidden="true" className="pointer-events-none select-none">
@@ -138,28 +142,38 @@ export default async function ForTrainersPage({ params }: Props) {
 
       <TrainerPlans className="pb-14" />
 
-      <section className="mx-auto max-w-3xl px-4 pb-14 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight">{t("faqTitle")}</h2>
-        <div className="mt-6 flex flex-col gap-3">
+      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("faqTitle")}</h2>
+        <div className="border-border divide-border mt-8 divide-y border-y">
           {faqs.map((faq) => (
-            <details
-              key={faq.q}
-              className="group rounded-card border-border bg-surface border px-5 py-4"
-            >
-              <summary className="cursor-pointer font-medium">{faq.q}</summary>
-              <p className="text-text-muted mt-2 text-pretty">{faq.a}</p>
+            <details key={faq.q} className="group border-border py-5">
+              <summary className="flex cursor-pointer items-center justify-between gap-4 font-medium">
+                {faq.q}
+                <ChevronDown
+                  className="text-text-muted size-4 shrink-0 transition-transform group-open:rotate-180"
+                  aria-hidden
+                />
+              </summary>
+              <p className="text-text-muted mt-3 leading-relaxed text-pretty">{faq.a}</p>
             </details>
           ))}
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-        <div className="rounded-card bg-text text-bg flex flex-col items-center gap-6 p-8 text-center sm:p-10">
+        <div className="bg-text text-bg flex flex-col items-center gap-7 rounded-3xl p-10 text-center sm:p-14">
+          <Image
+            src="/images/for-trainers/more-clients.png"
+            alt={t("ctaImageAlt")}
+            width={1264}
+            height={848}
+            className="w-full max-w-md"
+          />
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight">{t("ctaTitle")}</h2>
-            <p className="text-bg/70 mt-2 max-w-xl">{t("ctaBody")}</p>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("ctaTitle")}</h2>
+            <p className="text-bg/70 mt-3 max-w-xl leading-relaxed">{t("ctaBody")}</p>
           </div>
-          <ButtonLink href="/signup" size="lg">
+          <ButtonLink href="/signup" size="lg" className="rounded-full">
             {tc("createFreeProfile")}
           </ButtonLink>
         </div>
