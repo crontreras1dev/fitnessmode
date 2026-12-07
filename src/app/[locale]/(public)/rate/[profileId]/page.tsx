@@ -35,7 +35,7 @@ export default async function RateTrainerPage({ params }: Props) {
       </div>
       <ReviewForm profileId={trainer.id} />
       <p className="text-center text-sm">
-        <Link href={profilePath} className="text-brand font-medium underline">
+        <Link href={profilePath} className="text-brand font-medium underline underline-offset-4">
           {t("viewProfile")}
         </Link>
       </p>

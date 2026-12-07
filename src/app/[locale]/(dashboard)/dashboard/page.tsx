@@ -33,7 +33,7 @@ export default async function DashboardPage({ params, searchParams }: Props) {
   return (
     <div className="flex flex-col gap-6">
       {welcome ? (
-        <p role="status" className="rounded-card bg-brand-soft text-brand-strong px-5 py-4 text-sm">
+        <p role="status" className="bg-brand-soft text-brand-strong rounded-2xl px-5 py-4 text-sm">
           {t("welcome", { name: profile.display_name })}
         </p>
       ) : null}
@@ -75,7 +75,7 @@ export default async function DashboardPage({ params, searchParams }: Props) {
         {profile.status === "active" ? (
           <p className="text-sm">
             {t("publicPage")}{" "}
-            <Link href={publicPath} className="text-brand font-medium underline">
+            <Link href={publicPath} className="text-brand font-medium underline underline-offset-4">
               {publicPath}
             </Link>
           </p>

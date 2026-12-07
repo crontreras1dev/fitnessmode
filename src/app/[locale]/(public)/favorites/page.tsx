@@ -30,7 +30,7 @@ export default async function FavoritesPage({ params }: Props) {
         / <span className="text-text">{t("title")}</span>
       </nav>
       <header className="mt-4 flex flex-col gap-3">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("title")}</h1>
         <p className="text-text-muted max-w-2xl">{t("subtitle")}</p>
       </header>
 

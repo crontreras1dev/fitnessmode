@@ -235,7 +235,7 @@ export default async function TrainerProfilePage({ params }: Props) {
               <FavoriteButton slug={trainer.slug} className="absolute top-2 right-2 shadow-sm" />
             </div>
             {trainer.trialSession ? (
-              <p className="bg-brand-soft text-brand-strong rounded-md px-3 py-2 text-center text-sm font-medium">
+              <p className="bg-brand-soft text-brand-strong rounded-full px-4 py-2.5 text-center text-sm font-medium">
                 {t("trialSession")}
               </p>
             ) : null}
@@ -300,7 +300,7 @@ export default async function TrainerProfilePage({ params }: Props) {
                     src={photo.url}
                     alt={t("galleryPhotoAlt", { name: trainer.displayName })}
                     loading="lazy"
-                    className="border-border aspect-square w-full rounded-xl border object-cover"
+                    className="aspect-square w-full rounded-xl object-cover"
                   />
                 ))}
               </div>
@@ -375,7 +375,7 @@ export default async function TrainerProfilePage({ params }: Props) {
               <h2 className="text-lg font-semibold">{t("testimonials")}</h2>
               <ul className="mt-3 flex flex-col gap-3">
                 {testimonials.map((review) => (
-                  <li key={review.id} className="border-border bg-surface rounded-xl border p-4">
+                  <li key={review.id} className="border-border bg-surface rounded-2xl border p-5">
                     <div className="flex items-center justify-between gap-2">
                       <Stars rating={review.rating} />
                       <time dateTime={review.createdAt} className="text-text-muted text-xs">

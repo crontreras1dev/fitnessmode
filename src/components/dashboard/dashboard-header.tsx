@@ -72,7 +72,7 @@ export function DashboardHeader({ isAdmin = false }: { isAdmin?: boolean }) {
           <form action={signOutAction} method="post">
             <button
               type="submit"
-              className="text-text-muted hover:text-text rounded-full px-3 py-2 text-sm whitespace-nowrap"
+              className="text-text-muted hover:text-text hover:bg-surface-muted rounded-full px-3.5 py-2 text-sm whitespace-nowrap transition-colors"
             >
               {th("signOut")}
             </button>
@@ -113,7 +113,7 @@ export function DashboardHeader({ isAdmin = false }: { isAdmin?: boolean }) {
           <Link
             key={item.href}
             href={item.href}
-            className="text-text-muted hover:text-text rounded-t-lg px-3 py-2 text-sm"
+            className="text-text-muted hover:text-text hover:bg-surface-muted rounded-full px-3.5 py-2 text-sm transition-colors"
           >
             {item.label}
           </Link>

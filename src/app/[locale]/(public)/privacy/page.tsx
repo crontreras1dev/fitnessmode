@@ -37,7 +37,7 @@ export default async function PrivacyPage({ params }: Props) {
         / <span className="text-text">{t("privacy.title")}</span>
       </nav>
       <header className="mt-4">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("privacy.title")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("privacy.title")}</h1>
         <p className="text-text-muted mt-2 text-sm">{t("lastUpdated", { date: effectiveDate })}</p>
       </header>
       <LegalDocumentView doc={doc} contentsLabel={t("contents")} />

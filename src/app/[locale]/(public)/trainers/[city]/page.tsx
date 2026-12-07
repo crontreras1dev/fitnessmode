@@ -72,7 +72,7 @@ export default async function CityPage({ params }: Props) {
         / <span className="text-text">{city.name}</span>
       </nav>
       <header className="mt-4 flex flex-col gap-3">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           {t("title", { city: city.name })}
         </h1>
         <p className="text-text-muted max-w-2xl">
@@ -87,7 +87,7 @@ export default async function CityPage({ params }: Props) {
               <li key={modality.slug}>
                 <Link
                   href={`/search?city=${city.slug}&modality=${modality.slug}`}
-                  className="border-border bg-surface hover:border-brand inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm"
+                  className="border-border bg-surface hover:bg-surface-muted inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm transition-colors"
                 >
                   <Icon className="size-4" aria-hidden />
                   {termName(messages, "modalities", modality)}
@@ -102,7 +102,7 @@ export default async function CityPage({ params }: Props) {
         {trainers.length ? (
           <TrainerGrid trainers={trainers} />
         ) : (
-          <div className="rounded-card border-border flex flex-col items-start gap-4 border border-dashed p-8">
+          <div className="border-border flex flex-col items-start gap-4 rounded-2xl border border-dashed p-8">
             <h2 className="text-lg font-semibold">{t("emptyTitle", { city: city.name })}</h2>
             <p className="text-text-muted">{t("emptyBody", { city: city.name })}</p>
             <ButtonLink href="/signup">{tc("listYourselfFree")}</ButtonLink>

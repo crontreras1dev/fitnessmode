@@ -77,7 +77,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
                 ▾
               </span>
             </summary>
-            <ul className="border-border bg-surface rounded-card absolute right-0 z-10 mt-1 w-44 border py-1 shadow-md">
+            <ul className="border-border bg-surface absolute right-0 z-10 mt-2 w-44 overflow-hidden rounded-2xl border p-1.5 shadow-lg">
               {SORT_OPTIONS.map((option) => {
                 const active = (filters.sort ?? "relevance") === option;
                 return (
@@ -86,8 +86,8 @@ export default async function SearchPage({ params, searchParams }: Props) {
                       href={pageHref({ ...filters, sort: option }, 1)}
                       className={
                         active
-                          ? "text-brand block px-4 py-2 text-sm font-medium"
-                          : "text-text hover:bg-surface-muted block px-4 py-2 text-sm"
+                          ? "text-brand block rounded-xl px-3 py-2.5 text-sm font-semibold"
+                          : "text-text-muted hover:bg-surface-muted block rounded-xl px-3 py-2.5 text-sm"
                       }
                     >
                       {t(`sort${capitalize(option)}`)}
@@ -105,7 +105,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
               showCity={!filters.city || filters.city === "online"}
             />
           ) : (
-            <p className="rounded-card border-border text-text-muted border border-dashed p-8">
+            <p className="border-border text-text-muted rounded-2xl border border-dashed p-10 text-center">
               {t("empty")}
             </p>
           )}

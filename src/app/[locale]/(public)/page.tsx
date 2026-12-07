@@ -49,11 +49,11 @@ export default async function HomePage({ params }: Props) {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:gap-16">
           <div className="flex-1">
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               {t("whatIsTitle")}
             </h2>
-            <p className="text-text-muted mt-5 leading-relaxed sm:text-lg">{t("whatIsBody1")}</p>
-            <p className="text-text-muted mt-4 leading-relaxed sm:text-lg">{t("whatIsBody2")}</p>
+            <p className="text-text-muted mt-5 leading-relaxed">{t("whatIsBody1")}</p>
+            <p className="text-text-muted mt-4 leading-relaxed">{t("whatIsBody2")}</p>
           </div>
           <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 md:w-5/12">
             <Image
@@ -73,8 +73,8 @@ export default async function HomePage({ params }: Props) {
 
       {featuredTrainers.length ? (
         <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("featuredTitle")}</h2>
-          <p className="text-text-muted mt-3 sm:text-lg">{t("featuredSubtitle")}</p>
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("featuredTitle")}</h2>
+          <p className="text-text-muted mt-3">{t("featuredSubtitle")}</p>
           <div className="mt-6">
             <TrainerCarousel pool={featuredTrainers} count={5} />
           </div>
@@ -83,7 +83,7 @@ export default async function HomePage({ params }: Props) {
 
       {cities.length ? (
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             {t("popularCities")}
           </h2>
           <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
@@ -93,7 +93,7 @@ export default async function HomePage({ params }: Props) {
                   href={cityPath(city.slug)}
                   className="hover:bg-surface-muted group flex flex-col rounded-xl px-4 py-3 transition-colors"
                 >
-                  <span className="font-medium sm:text-lg">{city.name}</span>
+                  <span className="font-medium">{city.name}</span>
                   <span className="text-text-muted text-sm">
                     {[city.region, city.country_code].filter(Boolean).join(", ")}
                   </span>
@@ -105,7 +105,7 @@ export default async function HomePage({ params }: Props) {
       ) : null}
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("howItWorks")}</h2>
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("howItWorks")}</h2>
         <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
           {steps.map((step, index) => {
             const Icon = stepIcons[index];
@@ -120,7 +120,7 @@ export default async function HomePage({ params }: Props) {
                   </span>
                   {step.title}
                 </h3>
-                <p className="text-text-muted mt-2 leading-relaxed sm:text-lg">{step.body}</p>
+                <p className="text-text-muted mt-2 leading-relaxed">{step.body}</p>
               </li>
             );
           })}
@@ -131,8 +131,8 @@ export default async function HomePage({ params }: Props) {
         <div className="bg-text text-bg flex flex-col gap-10 rounded-3xl p-10 text-center sm:p-14 md:flex-row md:items-center md:gap-14 md:text-left">
           <div className="flex flex-1 flex-col items-center gap-7 md:items-start">
             <div>
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t("ctaTitle")}</h2>
-              <p className="text-bg/70 mt-3 max-w-lg leading-relaxed sm:text-lg">{t("ctaBody")}</p>
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("ctaTitle")}</h2>
+              <p className="text-bg/70 mt-3 max-w-lg leading-relaxed">{t("ctaBody")}</p>
             </div>
             <div className="flex flex-col items-center gap-4 sm:flex-row">
               <ButtonLink href="/signup" size="lg" className="shrink-0 rounded-full">

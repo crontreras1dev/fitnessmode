@@ -24,11 +24,11 @@ export default async function LoginPage({ params, searchParams }: Props) {
   return (
     <div className="mx-auto flex max-w-md flex-col gap-6">
       <header>
-        <h1 className="text-3xl font-semibold tracking-tight">{t("loginTitle")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("loginTitle")}</h1>
         <p className="text-text-muted mt-2">{t("loginSubtitle")}</p>
       </header>
       {error ? (
-        <p role="alert" className="bg-pro-soft text-danger rounded-xl px-4 py-3 text-sm">
+        <p role="alert" className="bg-pro-soft text-danger rounded-2xl px-4 py-3 text-sm">
           {error === "oauth" ? t("oauthError") : t("linkError")}
         </p>
       ) : null}
@@ -37,7 +37,7 @@ export default async function LoginPage({ params, searchParams }: Props) {
       <LoginForm next={next} />
       <p className="text-text-muted text-sm">
         {t("notListed")}{" "}
-        <Link href="/signup" className="text-brand font-medium underline">
+        <Link href="/signup" className="text-brand font-medium underline underline-offset-4">
           {tc("createFreeProfile")}
         </Link>
       </p>

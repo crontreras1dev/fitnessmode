@@ -2,7 +2,8 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/lib/seo/site";
 
-const linkClass = "text-text-muted hover:text-text hover:underline underline-offset-4 text-sm";
+const linkClass =
+  "text-text-muted hover:text-text hover:underline underline-offset-4 text-sm";
 
 export function SiteFooter() {
   const t = useTranslations("footer");
