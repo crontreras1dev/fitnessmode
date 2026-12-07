@@ -1,6 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
-import { SiteFooter } from "@/components/ui/site-footer";
-import { SiteHeader } from "@/components/ui/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 
 export default async function PublicLayout({
   children,

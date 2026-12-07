@@ -1,5 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
-import { SiteHeader } from "@/components/ui/site-header";
+import { SiteHeader } from "@/components/layout/site-header";
 
 export default async function AuthLayout({
   children,

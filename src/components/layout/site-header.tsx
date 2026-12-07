@@ -5,9 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { ButtonLink } from "./button";
-import { cn } from "./cn";
-import { LanguageSwitcher } from "./language-switcher";
+import { ButtonLink } from "@/components/ui/button";
+import { cn } from "@/components/ui/cn";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 
 const mobileLinkClass =
   "text-text-muted hover:text-text hover:bg-surface-muted rounded-lg px-3 py-3 text-base font-medium";
@@ -48,7 +48,7 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 640px)");
+    const mq = window.matchMedia("(min-width: 768px)");
     const onChange = () => {
       if (mq.matches) setMenuOpen(false);
     };
@@ -72,19 +72,7 @@ export function SiteHeader() {
             priority
           />
         </Link>
-        <nav className="hidden items-center gap-1 sm:flex sm:gap-2">
-          <Link
-            href="/search"
-            className="text-text-muted hover:text-text hidden rounded-full px-3 py-2 text-sm sm:inline-flex"
-          >
-            {t("header.findTrainer")}
-          </Link>
-          <Link
-            href="/favorites"
-            className="text-text-muted hover:text-text hidden rounded-full px-3 py-2 text-sm sm:inline-flex"
-          >
-            {t("header.favorites")}
-          </Link>
+        <nav className="hidden items-center gap-1 md:flex md:gap-2">
           {isAuthenticated === true ? (
             <>
               <form action={signOutAction} method="post">
@@ -95,7 +83,7 @@ export function SiteHeader() {
                   {t("header.signOut")}
                 </button>
               </form>
-              <ButtonLink href="/dashboard" size="sm">
+              <ButtonLink href="/dashboard" size="sm" className="rounded-full">
                 {t("header.dashboard")}
               </ButtonLink>
             </>
@@ -103,16 +91,16 @@ export function SiteHeader() {
             <>
               <Link
                 href="/login"
-                className="text-text-muted hover:text-text rounded-full px-3 py-2 text-sm"
+                className="text-text hover:bg-surface-muted rounded-full px-3.5 py-2 text-sm font-medium transition-colors"
               >
                 {t("header.logIn")}
               </Link>
               {isForTrainers ? (
-                <ButtonLink href="/signup" size="sm">
+                <ButtonLink href="/signup" size="sm" className="rounded-full">
                   {t("common.createFreeAccount")}
                 </ButtonLink>
               ) : (
-                <ButtonLink href="/for-trainers" size="sm">
+                <ButtonLink href="/for-trainers" size="sm" className="rounded-full">
                   {t("common.areYouTrainer")}
                 </ButtonLink>
               )}
@@ -120,7 +108,7 @@ export function SiteHeader() {
           ) : null}
           <LanguageSwitcher />
         </nav>
-        <div className="-mr-2 flex items-center gap-1 sm:hidden">
+        <div className="-mr-2 flex items-center gap-1 md:hidden">
           <button
             type="button"
             className="text-text hover:bg-surface-muted flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2"
@@ -150,20 +138,13 @@ export function SiteHeader() {
         id="mobile-nav"
         aria-hidden={!menuOpen}
         className={cn(
-          "bg-bg absolute inset-x-0 top-full z-40 h-[calc(100dvh-4rem)] overflow-y-auto transition-all duration-200 ease-out sm:hidden",
+          "bg-bg absolute inset-x-0 top-full z-40 h-[calc(100dvh-4rem)] overflow-y-auto transition-all duration-200 ease-out md:hidden",
           menuOpen
             ? "visible translate-y-0 opacity-100"
             : "pointer-events-none invisible -translate-y-2 opacity-0",
         )}
       >
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
-          <Link href="/search" className={mobileLinkClass}>
-            {t("header.findTrainer")}
-          </Link>
-          <Link href="/favorites" className={mobileLinkClass}>
-            {t("header.favorites")}
-          </Link>
-          <div className="border-border my-1 border-t" />
           {isAuthenticated === true ? (
             <>
               <Link href="/dashboard" className={mobileLinkClass}>
@@ -181,11 +162,11 @@ export function SiteHeader() {
                 {t("header.logIn")}
               </Link>
               {isForTrainers ? (
-                <ButtonLink href="/signup" className="mt-1 w-full">
+                <ButtonLink href="/signup" className="mt-1 w-full rounded-full">
                   {t("common.createFreeAccount")}
                 </ButtonLink>
               ) : (
-                <ButtonLink href="/for-trainers" className="mt-1 w-full">
+                <ButtonLink href="/for-trainers" className="mt-1 w-full rounded-full">
                   {t("common.areYouTrainer")}
                 </ButtonLink>
               )}

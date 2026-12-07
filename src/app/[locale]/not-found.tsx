@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { SiteHeader } from "@/components/ui/site-header";
+import { SiteHeader } from "@/components/layout/site-header";
 
 export default function NotFound() {
   const t = useTranslations("notFound");

@@ -1,11 +1,11 @@
 "use client";
 
+import { Gift } from "lucide-react";
 import { useMessages, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { termName } from "@/i18n/terms";
 import type { Trainer } from "@/lib/db/queries";
 import { absoluteUrl, trainerLocationName, trainerProfilePath } from "@/lib/seo/site";
-import { ButtonLink } from "@/components/ui/button";
 import { RatingSummaryLine } from "@/components/reviews/rating-summary";
 import { FavoriteButton } from "./favorite-button";
 import { ShareButton } from "./share-button";
@@ -26,7 +26,17 @@ export function TrainerCard({
   const url = absoluteUrl(path);
 
   return (
-    <article className="group rounded-card border-border bg-surface flex h-full flex-col items-center gap-4 border p-5 text-center transition-shadow hover:shadow-md">
+    <article className="group rounded-card border-border bg-surface relative flex h-full flex-col items-center gap-4 border px-5 pb-5 pt-14 text-center transition-shadow hover:shadow-md">
+      {trainer.trialSession ? (
+        <span
+          role="img"
+          aria-label={t("trialSession")}
+          title={t("trialSession")}
+          className="border-border bg-surface/90 text-brand-strong absolute top-3 right-3 inline-flex size-9 items-center justify-center rounded-full border shadow-sm backdrop-blur-sm"
+        >
+          <Gift className="size-4.5" aria-hidden />
+        </span>
+      ) : null}
       <Link href={path}>
         <TrainerAvatar name={trainer.displayName} avatarUrl={trainer.avatarUrl} size="xl" />
       </Link>
@@ -37,7 +47,7 @@ export function TrainerCard({
             {trainer.displayName}
           </Link>
         </h3>
-        <p className="text-text-muted text-sm">
+        <p className="text-text-muted text-xs">
           {showCity ? location : t("trainerIn", { location })}
         </p>
         <RatingSummaryLine
@@ -49,7 +59,7 @@ export function TrainerCard({
         />
       </div>
 
-      <p className="text-text-muted min-h-[1.25rem] text-sm">
+      <p className="text-text-muted min-h-[1.25rem] text-xs uppercase tracking-wide">
         {trainer.modalities.length
           ? trainer.modalities
               .map((modality) => termName(messages, "modalities", modality))
@@ -57,7 +67,7 @@ export function TrainerCard({
           : "\u00A0"}
       </p>
 
-      <p className="text-text-muted line-clamp-3 min-h-[3.75rem] text-sm">
+      <p className="text-text line-clamp-3 min-h-[1.5rem] text-sm leading-relaxed">
         {trainer.headline || trainer.bio ? trainer.headline || trainer.bio : "\u00A0"}
       </p>
 
@@ -66,9 +76,12 @@ export function TrainerCard({
           <ShareButton url={url} title={trainer.displayName} />
           <FavoriteButton slug={trainer.slug} />
         </div>
-        <ButtonLink href={path} variant="secondary" size="sm">
+        <Link
+          href={path}
+          className="text-text hover:bg-surface-muted rounded-full px-3.5 py-2 text-sm font-medium transition-colors"
+        >
           {t("seeProfile")}
-        </ButtonLink>
+        </Link>
       </div>
     </article>
   );

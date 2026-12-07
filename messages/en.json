@@ -24,9 +24,13 @@
   },
   "footer": {
     "tagline": "© {year} {site}. Free listings, zero commission.",
+    "explore": "Explore",
+    "trainers": "Trainers",
+    "legal": "Legal",
     "findTrainer": "Find a trainer",
     "favorites": "Favorites",
     "forTrainers": "For trainers",
+    "signUp": "Create free profile",
     "privacy": "Privacy",
     "terms": "Terms",
     "cookies": "Cookies"

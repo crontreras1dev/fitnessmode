@@ -44,7 +44,7 @@ export function ShareButton({
       onClick={onClick}
       aria-label={copied ? t("linkCopied") : t("shareProfile")}
       className={cn(
-        "border-border bg-surface text-text hover:bg-surface-muted inline-flex size-9 items-center justify-center rounded-xl border transition-colors",
+        "border-border bg-surface text-text hover:bg-surface-muted inline-flex size-9 items-center justify-center rounded-full border transition-colors",
         className,
       )}
     >

@@ -61,5 +61,5 @@ export function RatingSummaryLine({
       </Badge>
     );
   }
-  return <p className={cn("text-text-muted text-sm", className)}>{t("noReviews")}</p>;
+  return <p className={cn("min-h-5 text-sm", className)} aria-hidden="true" />;
 }

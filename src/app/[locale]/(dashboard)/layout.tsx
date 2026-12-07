@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/routing";
 import { isAdminUser } from "@/lib/admin";
 import { createClient } from "@/lib/supabase/server";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { SiteFooter } from "@/components/ui/site-footer";
+import { SiteFooter } from "@/components/layout/site-footer";
 
 export const dynamic = "force-dynamic";
 
