@@ -1,4 +1,4 @@
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Gift } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -29,7 +29,7 @@ import { FavoriteButton } from "@/components/trainers/favorite-button";
 import { ShareButton } from "@/components/trainers/share-button";
 import { TrackView } from "@/components/trainers/track-view";
 import { TrainerAvatar } from "@/components/trainers/trainer-avatar";
-import { TrainerGrid } from "@/components/trainers/trainer-card";
+import { NEW_PROFILE_DAYS, TrainerGrid } from "@/components/trainers/trainer-card";
 import { TrainerCtaButtons, type TrainerCta } from "@/components/trainers/trainer-cta-buttons";
 import { TrainerSocialLinks } from "@/components/trainers/trainer-social-links";
 import { RatingSummaryLine, Stars } from "@/components/reviews/rating-summary";
@@ -166,6 +166,9 @@ export default async function TrainerProfilePage({ params }: Props) {
   const contactCtas = ctas.filter((cta) => !SOCIAL_TARGETS.has(cta.target));
   const location = trainerLocationName(trainer, tc("online"));
   const rate = formatRate(trainer.rateMin, trainer.rateMax, locale);
+  const isNew =
+    Date.now() - new Date(trainer.createdAt).getTime() < NEW_PROFILE_DAYS * 86_400_000;
+  const hasReviews = trainer.ratingAvg !== null && trainer.ratingCount > 0;
   const name = (kind: Parameters<typeof termName>[1], term: { slug: string; name: string }) =>
     termName(messages, kind, term);
   const localizedPath = (path: string) => getPathname({ href: path, locale: locale as Locale });
@@ -224,21 +227,20 @@ export default async function TrainerProfilePage({ params }: Props) {
 
       <div className="mt-8 grid gap-6 md:grid-cols-[2fr_1fr]">
         <aside className="md:order-2">
+          <div className="mb-3 flex items-center justify-end gap-2">
+            <ShareButton
+              url={absoluteUrl(localizedPath(trainerProfilePath(trainer)))}
+              title={trainer.displayName}
+            />
+            <FavoriteButton slug={trainer.slug} />
+          </div>
           <Card className="flex flex-col gap-5 md:sticky md:top-20">
-            <div className="relative">
-              <TrainerAvatar
-                name={trainer.displayName}
-                avatarUrl={trainer.avatarUrl}
-                size="fluid"
-                shape="square"
-              />
-              <FavoriteButton slug={trainer.slug} className="absolute top-2 right-2 shadow-sm" />
-            </div>
-            {trainer.trialSession ? (
-              <p className="bg-brand-soft text-brand-strong rounded-full px-4 py-2.5 text-center text-sm font-medium">
-                {t("trialSession")}
-              </p>
-            ) : null}
+            <TrainerAvatar
+              name={trainer.displayName}
+              avatarUrl={trainer.avatarUrl}
+              size="fluid"
+              shape="square"
+            />
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-2xl font-semibold tracking-tight">{trainer.displayName}</h1>
@@ -258,20 +260,9 @@ export default async function TrainerProfilePage({ params }: Props) {
                     })
                   : location}
               </p>
-              {trainer.headline ? <p className="mt-2">{trainer.headline}</p> : null}
-              <RatingSummaryLine
-                avg={trainer.ratingAvg}
-                count={trainer.ratingCount}
-                createdAt={trainer.createdAt}
-                className="mt-2 justify-start"
-              />
             </div>
             <div className="flex items-center gap-1">
               <TrainerSocialLinks profileId={trainer.id} links={socialLinks} />
-              <ShareButton
-                url={absoluteUrl(localizedPath(trainerProfilePath(trainer)))}
-                title={trainer.displayName}
-              />
             </div>
             {rate ? (
               <div>
@@ -284,15 +275,35 @@ export default async function TrainerProfilePage({ params }: Props) {
         </aside>
 
         <div className="flex min-w-0 flex-col gap-10 md:order-1">
-          <section>
-            <h2 className="text-lg font-semibold">{t("about")}</h2>
-            <p className="text-text-muted mt-3 whitespace-pre-line">{trainer.bio}</p>
-          </section>
-
+          {trainer.headline ? (
+            <p className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              {trainer.headline}
+            </p>
+          ) : null}
+          {trainer.trialSession || isNew || hasReviews ? (
+            <div className="flex items-center gap-3">
+              {trainer.trialSession ? (
+                <Badge tone="brand" size="lg" icon={Gift}>
+                  {t("trialSession")}
+                </Badge>
+              ) : null}
+              {isNew ? (
+                <Badge tone="neutral" size="lg">
+                  {t("newBadge")}
+                </Badge>
+              ) : null}
+              <RatingSummaryLine
+                avg={trainer.ratingAvg}
+                count={trainer.ratingCount}
+                createdAt={trainer.createdAt}
+                showNewBadge={false}
+                countHref="#testimonials"
+              />
+            </div>
+          ) : null}
           {trainer.photos.length ? (
             <section>
-              <h2 className="text-lg font-semibold">{t("gallery")}</h2>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {trainer.photos.map((photo) => (
                   // eslint-disable-next-line @next/next/no-img-element -- arbitrary trainer-provided hosts
                   <img
@@ -306,6 +317,11 @@ export default async function TrainerProfilePage({ params }: Props) {
               </div>
             </section>
           ) : null}
+
+          <section>
+            <h2 className="text-lg font-semibold">{t("about")}</h2>
+            <p className="text-text-muted mt-3 whitespace-pre-line">{trainer.bio}</p>
+          </section>
 
           <BadgeSection
             title={t("specialties")}
@@ -371,7 +387,7 @@ export default async function TrainerProfilePage({ params }: Props) {
           />
 
           {testimonials.length ? (
-            <section>
+            <section id="testimonials" className="scroll-mt-24">
               <h2 className="text-lg font-semibold">{t("testimonials")}</h2>
               <ul className="mt-3 flex flex-col gap-3">
                 {testimonials.map((review) => (

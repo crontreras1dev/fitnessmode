@@ -8,10 +8,12 @@ import { FAVORITES_CHANGED_EVENT, isFavorite, toggleFavorite } from "@/lib/favor
 export function FavoriteButton({
   slug,
   label,
+  showLabel = false,
   className,
 }: {
   slug: string;
   label?: string;
+  showLabel?: boolean;
   className?: string;
 }) {
   const t = useTranslations("trainer");
@@ -45,8 +47,11 @@ export function FavoriteButton({
       aria-label={saved ? t("trainerSaved") : resolvedLabel}
       aria-pressed={saved}
       className={cn(
-        "border-border bg-surface text-text hover:bg-surface-muted inline-flex size-9 items-center justify-center rounded-full border transition-colors",
-        saved && "border-danger/30 bg-danger-soft text-danger",
+        "text-text inline-flex items-center transition-colors",
+        showLabel
+          ? "hover:text-text-muted gap-1.5 text-sm font-medium"
+          : "border-border bg-surface hover:bg-surface-muted size-9 justify-center rounded-full border",
+        saved && (showLabel ? "text-danger" : "border-danger/30 bg-danger-soft text-danger"),
         className,
       )}
     >
@@ -56,7 +61,7 @@ export function FavoriteButton({
         fill={mounted && saved ? "currentColor" : "none"}
         stroke="currentColor"
         strokeWidth={2}
-        className="size-5 transition-colors"
+        className={cn("transition-colors", showLabel ? "size-4" : "size-5")}
         aria-hidden="true"
       >
         <path
@@ -65,6 +70,11 @@ export function FavoriteButton({
           d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
         />
       </svg>
+      {showLabel ? (
+        <span className="underline underline-offset-2">
+          {saved ? t("trainerSaved") : resolvedLabel}
+        </span>
+      ) : null}
     </button>
   );
 }

@@ -7,10 +7,12 @@ import { cn } from "@/components/ui/cn";
 export function ShareButton({
   url,
   title,
+  showLabel = false,
   className,
 }: {
   url: string;
   title?: string;
+  showLabel?: boolean;
   className?: string;
 }) {
   const t = useTranslations("trainer");
@@ -44,7 +46,10 @@ export function ShareButton({
       onClick={onClick}
       aria-label={copied ? t("linkCopied") : t("shareProfile")}
       className={cn(
-        "border-border bg-surface text-text hover:bg-surface-muted inline-flex size-9 items-center justify-center rounded-full border transition-colors",
+        "text-text inline-flex items-center transition-colors",
+        showLabel
+          ? "hover:text-text-muted gap-1.5 text-sm font-medium"
+          : "border-border bg-surface hover:bg-surface-muted size-9 justify-center rounded-full border",
         className,
       )}
     >
@@ -55,7 +60,7 @@ export function ShareButton({
           fill="none"
           stroke="currentColor"
           strokeWidth={2}
-          className="size-5"
+          className={showLabel ? "size-4" : "size-5"}
           aria-hidden="true"
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
@@ -67,7 +72,7 @@ export function ShareButton({
           fill="none"
           stroke="currentColor"
           strokeWidth={2}
-          className="size-5"
+          className={showLabel ? "size-4" : "size-5"}
           aria-hidden="true"
         >
           <path
@@ -92,6 +97,7 @@ export function ShareButton({
           />
         </svg>
       )}
+      {showLabel ? <span className="underline underline-offset-2">{copied ? t("linkCopied") : t("shareProfile")}</span> : null}
     </button>
   );
 }

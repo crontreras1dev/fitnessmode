@@ -32,12 +32,16 @@ export function RatingSummaryLine({
   count,
   createdAt,
   starsOnly = false,
+  showNewBadge = true,
+  countHref,
   className,
 }: {
   avg: number | null;
   count: number;
   createdAt: string;
   starsOnly?: boolean;
+  showNewBadge?: boolean;
+  countHref?: string;
   className?: string;
 }) {
   const t = useTranslations("trainer");
@@ -49,12 +53,18 @@ export function RatingSummaryLine({
       <p className={cn("flex items-center gap-1.5 text-sm", className)}>
         <Stars rating={Math.round(avg)} />
         <span className="font-semibold">{avg.toFixed(1)}</span>
-        <span className="text-text-muted">{t("reviewCount", { count })}</span>
+        {countHref ? (
+          <a href={countHref} className="text-text-muted hover:text-text underline underline-offset-2">
+            {t("reviewCount", { count })}
+          </a>
+        ) : (
+          <span className="text-text-muted">{t("reviewCount", { count })}</span>
+        )}
       </p>
     );
   }
   const isNew = Date.now() - new Date(createdAt).getTime() < NEW_PROFILE_DAYS * 86_400_000;
-  if (isNew) {
+  if (isNew && showNewBadge) {
     return (
       <Badge tone="neutral" className={className}>
         {t("newBadge")}

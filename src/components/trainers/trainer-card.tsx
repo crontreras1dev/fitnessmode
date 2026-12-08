@@ -11,7 +11,7 @@ import { FavoriteButton } from "./favorite-button";
 import { ShareButton } from "./share-button";
 import { TrainerAvatar } from "./trainer-avatar";
 
-const NEW_PROFILE_DAYS = 30;
+export const NEW_PROFILE_DAYS = 30;
 
 export function TrainerCard({
   trainer,
