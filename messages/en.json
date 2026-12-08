@@ -387,6 +387,10 @@
       "active": "Your profile is live and visible in search.",
       "suspended": "Your profile is hidden. Contact support if you think this is a mistake."
     },
+    "statusGate": {
+      "pending": "This section unlocks once your profile is approved. It is currently in review.",
+      "suspended": "This section is unavailable while your profile is suspended. Contact support if you think this is a mistake."
+    },
     "tier": {
       "free": "free",
       "pro": "pro"

@@ -10,6 +10,7 @@ import { ReviewQr } from "@/components/dashboard/review-qr";
 import { TestimonialModeration } from "@/components/dashboard/testimonial-moderation";
 import { Stars } from "@/components/reviews/rating-summary";
 import { requireOwnProfile } from "../data";
+import { StatusGate } from "../status-gate";
 import { getReviews } from "./actions";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -25,6 +26,14 @@ export default async function ReviewsPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("reviews");
   const { profile } = await requireOwnProfile();
+  if (profile.status !== "active") {
+    return (
+      <div className="flex flex-col gap-6">
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <StatusGate status={profile.status} />
+      </div>
+    );
+  }
   const data = await getReviews();
   const ratePath = `/rate/${profile.id}`;
   const rateUrl = absoluteUrl(getPathname({ href: ratePath, locale: locale as Locale }));

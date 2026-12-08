@@ -21,7 +21,10 @@ export const requireOwnProfile = cache(async () => {
 });
 
 export async function getStats(days = 30) {
-  const { supabase } = await requireOwnProfile();
+  const { supabase, profile } = await requireOwnProfile();
+  if (profile.status !== "active") {
+    return { daily: [], breakdown: [], totalViews: 0, totalClicks: 0 };
+  }
   const [daily, breakdown] = await Promise.all([
     supabase.rpc("get_profile_stats", { p_days: days }),
     supabase.rpc("get_profile_click_breakdown", { p_days: days }),

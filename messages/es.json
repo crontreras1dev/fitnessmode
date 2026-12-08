@@ -387,6 +387,10 @@
       "active": "Tu perfil está activo y visible en las búsquedas.",
       "suspended": "Tu perfil está oculto. Contacta con soporte si crees que es un error."
     },
+    "statusGate": {
+      "pending": "Esta sección se activará cuando tu perfil sea aprobado. Actualmente está en revisión.",
+      "suspended": "Esta sección no está disponible mientras tu perfil esté suspendido. Contacta con soporte si crees que es un error."
+    },
     "tier": {
       "free": "free",
       "pro": "pro"

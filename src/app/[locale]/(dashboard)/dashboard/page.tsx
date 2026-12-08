@@ -81,23 +81,27 @@ export default async function DashboardPage({ params, searchParams }: Props) {
           </p>
         ) : null}
       </Card>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Card>
-          <p className="text-text-muted text-sm">{t("views30d")}</p>
-          <p className="mt-1 text-3xl font-semibold">{stats.totalViews}</p>
-        </Card>
-        <Card>
-          <p className="text-text-muted text-sm">{t("clicks30d")}</p>
-          <p className="mt-1 text-3xl font-semibold">{stats.totalClicks}</p>
-        </Card>
-      </div>
+      {profile.status === "active" ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Card>
+            <p className="text-text-muted text-sm">{t("views30d")}</p>
+            <p className="mt-1 text-3xl font-semibold">{stats.totalViews}</p>
+          </Card>
+          <Card>
+            <p className="text-text-muted text-sm">{t("clicks30d")}</p>
+            <p className="mt-1 text-3xl font-semibold">{stats.totalClicks}</p>
+          </Card>
+        </div>
+      ) : null}
       <div className="flex flex-wrap gap-2">
         <ButtonLink href="/dashboard/profile" variant="secondary">
           {t("editProfile")}
         </ButtonLink>
-        <ButtonLink href="/dashboard/stats" variant="secondary">
-          {t("viewStats")}
-        </ButtonLink>
+        {profile.status === "active" ? (
+          <ButtonLink href="/dashboard/stats" variant="secondary">
+            {t("viewStats")}
+          </ButtonLink>
+        ) : null}
         {profile.status === "active" ? <CopyProfileLink url={publicUrl} /> : null}
       </div>
     </div>

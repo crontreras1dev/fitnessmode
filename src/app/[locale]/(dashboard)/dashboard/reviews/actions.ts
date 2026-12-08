@@ -27,6 +27,7 @@ export type ReviewsData =
 
 export async function getReviews(): Promise<ReviewsData> {
   const { supabase, profile } = await requireOwnProfile();
+  if (profile.status !== "active") return { ok: false, error: "unavailable" };
   const { data, error } = await supabase
     .from("trainer_reviews")
     .select("id, rating, testimonial_text, reviewer_name, testimonial_status, created_at")
@@ -57,6 +58,7 @@ const statusSchema = z
 
 export async function setTestimonialStatus(input: unknown): Promise<{ ok: true } | Failure> {
   const { supabase, profile } = await requireOwnProfile();
+  if (profile.status !== "active") return { ok: false, error: "unavailable" };
   const parsed = statusSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
   const { data, error } = await supabase.rpc("set_testimonial_status", {

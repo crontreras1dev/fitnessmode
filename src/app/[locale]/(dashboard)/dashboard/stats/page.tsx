@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Card } from "@/components/ui/card";
 import { DailyViewsChart } from "@/components/dashboard/daily-views-chart";
-import { getStats } from "../data";
+import { getStats, requireOwnProfile } from "../data";
+import { StatusGate } from "../status-gate";
 
 const TARGET_LABELS: Record<string, string> = {
   instagram: "Instagram",
@@ -27,6 +28,15 @@ export default async function DashboardStatsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("stats");
+  const { profile } = await requireOwnProfile();
+  if (profile.status !== "active") {
+    return (
+      <div className="flex flex-col gap-6">
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+        <StatusGate status={profile.status} />
+      </div>
+    );
+  }
   const stats = await getStats(30);
 
   return (
