@@ -315,6 +315,64 @@ export type Database = {
           },
         ];
       };
+      profile_invites: {
+        Row: {
+          avatar_path: string | null;
+          claimed_at: string | null;
+          claimed_by: string | null;
+          created_at: string;
+          email: string | null;
+          expires_at: string;
+          invited_by: string;
+          photo_paths: string[];
+          profile: NonNullable<Json>;
+          tier: Database["public"]["Enums"]["profile_tier"];
+          token: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          avatar_path?: string | null;
+          claimed_at?: string | null;
+          claimed_by?: string | null;
+          created_at?: string;
+          email?: string | null;
+          expires_at?: string;
+          invited_by: string;
+          photo_paths?: string[];
+          profile?: NonNullable<Json>;
+          tier?: Database["public"]["Enums"]["profile_tier"];
+          token?: string;
+        };
+        Update: {
+          avatar_path?: string | null;
+          claimed_at?: string | null;
+          claimed_by?: string | null;
+          created_at?: string;
+          email?: string | null;
+          expires_at?: string;
+          invited_by?: string;
+          photo_paths?: string[];
+          profile?: NonNullable<Json>;
+          tier?: Database["public"]["Enums"]["profile_tier"];
+          token?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "profile_invites_claimed_by_fkey";
+            columns: ["claimed_by"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "profile_invites_invited_by_fkey";
+            columns: ["invited_by"];
+            isOneToOne: false;
+            referencedRelation: "users";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profile_modalities: {
         Row: {
           modality_id: number;

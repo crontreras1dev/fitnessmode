@@ -618,7 +618,8 @@
     "notAuthorized": "No tienes permiso para hacer eso.",
     "invalidStatus": "Ese no es un estado válido.",
     "noteRequired": "Añade una nota explicando por qué se suspende este perfil.",
-    "saveStatus": "No pudimos actualizar el estado del perfil. Inténtalo de nuevo."
+    "saveStatus": "No pudimos actualizar el estado del perfil. Inténtalo de nuevo.",
+    "profileAlreadyExists": "Tu cuenta ya tiene un perfil."
   },
   "metadata": {
     "siteTitle": "FitnessMode — Encuentra un entrenador personal cerca de ti",
@@ -741,5 +742,50 @@
     "body": "Ocurrió un error inesperado. Puedes intentarlo de nuevo o volver al inicio.",
     "tryAgain": "Intentar de nuevo",
     "backHome": "Volver al inicio"
+  },
+  "adminInvites": {
+    "title": "Invitar a un entrenador",
+    "subtitle": "Regala un perfil ya creado. Rellena lo que tengas — todo es opcional — y comparte el enlace de activación.",
+    "emailLabel": "Correo del entrenador (opcional)",
+    "emailHint": "Rellena el paso de acceso cuando abran el enlace.",
+    "optionalHint": "Opcional — el entrenador puede escribirlo después.",
+    "tierLabel": "Plan",
+    "tierHint": "El plan con el que se publica el perfil al activarlo.",
+    "createInvite": "Crear enlace de invitación",
+    "creating": "Creando…",
+    "created": "Invitación creada — comparte el enlace de abajo.",
+    "claimLinkLabel": "Enlace de activación",
+    "copyLink": "Copiar enlace",
+    "copied": "¡Copiado!",
+    "uploadAvatar": "Subir foto",
+    "gallery": "Galería",
+    "addPhotos": "+ Añadir fotos",
+    "uploading": "Subiendo…",
+    "remove": "Quitar",
+    "photoSaved": "Foto guardada.",
+    "invitesTitle": "Invitaciones",
+    "untitled": "Borrador sin nombre",
+    "empty": "Aún no hay invitaciones.",
+    "deleteInvite": "Eliminar",
+    "status": {
+      "pending": "Pendiente",
+      "claimed": "Activada",
+      "expired": "Caducada"
+    }
+  },
+  "claim": {
+    "metaTitle": "Activa tu perfil",
+    "title": "Tu perfil está listo",
+    "subtitle": "FitnessMode creó este perfil para ti. Actívalo para hacerlo tuyo y empezar a conseguir clientes.",
+    "activate": "Activar mi perfil",
+    "activating": "Activando…",
+    "emailLabel": "Tu correo",
+    "sendLink": "Enviarme el enlace de acceso",
+    "checkInbox": "Revisa tu correo",
+    "sentTo": "Enviamos un enlace de acceso a {email}. Ábrelo para activar tu perfil.",
+    "missingInfo": "Solo nos faltan un par de datos:",
+    "alreadyHaveProfile": "Esta cuenta ya tiene un perfil — gestiónalo desde tu panel.",
+    "invalidTitle": "Este enlace de invitación no es válido",
+    "invalidBody": "Puede que haya caducado o que ya se haya activado. Pide uno nuevo a tu contacto de FitnessMode."
   }
 }

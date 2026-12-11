@@ -618,7 +618,8 @@
     "notAuthorized": "You're not allowed to do that.",
     "invalidStatus": "That's not a valid status.",
     "noteRequired": "Add a note explaining why this profile is being suspended.",
-    "saveStatus": "We couldn't update the profile status. Please try again."
+    "saveStatus": "We couldn't update the profile status. Please try again.",
+    "profileAlreadyExists": "Your account already has a profile."
   },
   "metadata": {
     "siteTitle": "FitnessMode — Find a personal trainer near you",
@@ -741,5 +742,50 @@
     "body": "We hit an unexpected error. You can try again or head back home.",
     "tryAgain": "Try again",
     "backHome": "Back to home"
+  },
+  "adminInvites": {
+    "title": "Invite a trainer",
+    "subtitle": "Gift a trainer a ready-made profile. Fill in what you have — everything is optional — then share the claim link.",
+    "emailLabel": "Trainer email (optional)",
+    "emailHint": "Prefills the sign-in step when they open the link.",
+    "optionalHint": "Optional — the trainer can write it later.",
+    "tierLabel": "Plan",
+    "tierHint": "The tier the profile is published with when claimed.",
+    "createInvite": "Create invite link",
+    "creating": "Creating…",
+    "created": "Invite created — share the link below.",
+    "claimLinkLabel": "Claim link",
+    "copyLink": "Copy link",
+    "copied": "Copied!",
+    "uploadAvatar": "Upload photo",
+    "gallery": "Gallery",
+    "addPhotos": "+ Add photos",
+    "uploading": "Uploading…",
+    "remove": "Remove",
+    "photoSaved": "Photo saved.",
+    "invitesTitle": "Invites",
+    "untitled": "Untitled draft",
+    "empty": "No invites yet.",
+    "deleteInvite": "Delete",
+    "status": {
+      "pending": "Pending",
+      "claimed": "Claimed",
+      "expired": "Expired"
+    }
+  },
+  "claim": {
+    "metaTitle": "Activate your profile",
+    "title": "Your profile is ready",
+    "subtitle": "FitnessMode built this profile for you. Activate it to make it yours and start getting clients.",
+    "activate": "Activate my profile",
+    "activating": "Activating…",
+    "emailLabel": "Your email",
+    "sendLink": "Send me the sign-in link",
+    "checkInbox": "Check your inbox",
+    "sentTo": "We sent a sign-in link to {email}. Open it to activate your profile.",
+    "missingInfo": "We just need a couple of details to finish:",
+    "alreadyHaveProfile": "This account already has a profile — manage it from your dashboard.",
+    "invalidTitle": "This invite link is not valid",
+    "invalidBody": "It may have expired or already been claimed. Ask your FitnessMode contact for a new one."
   }
 }

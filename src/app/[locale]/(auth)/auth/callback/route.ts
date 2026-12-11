@@ -44,9 +44,12 @@ export async function GET(request: NextRequest) {
   try {
     const result = await finalizePendingProfile(supabase);
     if (result === "missing") {
-      // Verified but no profile and nothing pending — the normal landing for a
-      // first OAuth sign-in. The wizard handles a signed-in user; it's not an error.
-      return NextResponse.redirect(new URL("/signup", origin));
+      // Claim links land back on /claim/<token>: the profile doesn't exist
+      // yet by design — it's materialized when the trainer activates the
+      // invite. Everywhere else, a verified user with nothing pending goes to
+      // the wizard (the normal first-OAuth-sign-in landing).
+      const fallback = next.includes("/claim/") ? next : "/signup";
+      return NextResponse.redirect(new URL(fallback, origin));
     }
     if (result === "invalid") {
       return NextResponse.redirect(new URL("/signup?error=profile", origin));

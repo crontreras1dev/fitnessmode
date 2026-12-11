@@ -3,9 +3,12 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireAdmin } from "@/lib/admin";
 import type { Database } from "@/lib/db/types";
+import { getTaxonomy } from "@/lib/db/queries";
+import { absoluteUrl } from "@/lib/seo/site";
 import { getAdminAnalytics } from "@/lib/analytics/admin";
 import { analyticsDays } from "@/lib/analytics/summary";
 import { AnalyticsPanel } from "@/components/admin/analytics-panel";
+import { InviteManager, type InviteSummary } from "@/components/admin/invite-manager";
 import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { ModerationList, type AdminProfile } from "@/components/admin/moderation-list";
@@ -49,6 +52,32 @@ export default async function AdminPage({ params, searchParams }: Props) {
     profiles.push(...data);
     if (data.length < 1000) break;
   }
+
+  const [taxonomy, { data: inviteRows }] = await Promise.all([
+    getTaxonomy(),
+    ctx.admin
+      .from("profile_invites")
+      .select("token, email, tier, profile, claimed_at, expires_at, created_at")
+      .order("created_at", { ascending: false })
+      .limit(100),
+  ]);
+  const now = Date.now();
+  const invites: InviteSummary[] = (inviteRows ?? []).map((row) => {
+    const draft = row.profile as { displayName?: string };
+    return {
+      token: row.token,
+      email: row.email,
+      displayName: draft.displayName || row.email || "—",
+      tier: row.tier,
+      claimUrl: absoluteUrl(`/claim/${row.token}`),
+      status: row.claimed_at
+        ? "claimed"
+        : new Date(row.expires_at).getTime() < now
+          ? "expired"
+          : "pending",
+      createdAt: row.created_at,
+    };
+  });
 
   return (
     <div className="flex flex-col gap-6">
@@ -96,6 +125,7 @@ export default async function AdminPage({ params, searchParams }: Props) {
           )}
         </Card>
       ))}
+      <InviteManager taxonomy={taxonomy} invites={invites} />
       <ModerationList profiles={profiles} />
     </div>
   );

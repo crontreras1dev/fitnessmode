@@ -298,3 +298,104 @@ export const emptyProfileInput: ProfileFormInput = {
   whatsapp: "",
   phone: "",
 };
+
+// ---------------------------------------------------------------------------
+// Admin invite drafts — every field optional
+// ---------------------------------------------------------------------------
+//
+// The admin gifts trainers a pre-filled profile. Any field may be left blank;
+// whatever is missing is collected on the claim screen (name + location are
+// the only hard requirements to materialize a profile).
+
+export function buildInviteSchema(t: ValidationT) {
+  return z
+    .object({
+      displayName: z.string().trim().max(80).optional().default(""),
+      cityId: z.number().int().nonnegative().optional().default(0),
+      customLocation: z.string().trim().max(120).optional().default(""),
+      headline: z.string().trim().max(120).optional().default(""),
+      bio: z.string().trim().max(1500).optional().default(""),
+      categoryIds: optionalIdList(t, 3).optional().default([]),
+      modalityIds: optionalIdList(t, 4).optional().default([]),
+      specialtyIds: optionalIdList(t, 5).optional().default([]),
+      sessionTypeIds: optionalIdList(t, 4).optional().default([]),
+      amenityIds: optionalIdList(t, 12).optional().default([]),
+      equipmentIds: optionalIdList(t, 20).optional().default([]),
+      rateMin: optionalRate(t),
+      rateMax: optionalRate(t),
+      currency: z.enum(CURRENCIES).optional().default("USD"),
+      trialSession: z.boolean().optional().default(false),
+      ...linksShape(t),
+      languages: z
+        .array(z.string().trim().min(1).max(40, t("languageTooLong")))
+        .max(10, t("tooManyLanguages"))
+        .optional()
+        .default([]),
+      education: z
+        .array(educationEntrySchema(t))
+        .max(12, t("tooManyEducation"))
+        .optional()
+        .default([]),
+    })
+    .superRefine((data, ctx) => {
+      if (data.rateMin !== null && data.rateMax !== null && data.rateMin > data.rateMax) {
+        ctx.addIssue({ code: "custom", path: ["rateMax"], message: t("rateOrder") });
+      }
+    });
+}
+
+export type InviteFormInput = z.input<ReturnType<typeof buildInviteSchema>>;
+export type InviteFormValues = z.output<ReturnType<typeof buildInviteSchema>>;
+
+export const emptyInviteInput: InviteFormInput = {
+  displayName: "",
+  cityId: 0,
+  customLocation: "",
+  headline: "",
+  bio: "",
+  categoryIds: [],
+  modalityIds: [],
+  specialtyIds: [],
+  sessionTypeIds: [],
+  amenityIds: [],
+  equipmentIds: [],
+  rateMin: "",
+  rateMax: "",
+  currency: "USD",
+  trialSession: false,
+  instagramUrl: "",
+  tiktokUrl: "",
+  facebookUrl: "",
+  youtubeUrl: "",
+  linkedinUrl: "",
+  websiteUrl: "",
+  whatsapp: "",
+  phone: "",
+  languages: [],
+  education: [],
+};
+
+// ---------------------------------------------------------------------------
+// Claim screen — only the fields a draft can't be materialized without
+// ---------------------------------------------------------------------------
+
+export function buildClaimSchema(t: ValidationT) {
+  return z
+    .object({
+      displayName: z.string().trim().min(2, t("enterName")).max(80),
+      cityId: z.number().int().nonnegative().default(0),
+      customLocation: z.string().trim().max(120).optional().default(""),
+    })
+    .superRefine((data, ctx) => {
+      if (data.cityId <= 0 && data.customLocation.length < 2) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["cityId"],
+          message: t("chooseCityOrCustom"),
+        });
+      }
+    });
+}
+
+export type ClaimFormInput = z.input<ReturnType<typeof buildClaimSchema>>;
+export type ClaimFormValues = z.output<ReturnType<typeof buildClaimSchema>>;
