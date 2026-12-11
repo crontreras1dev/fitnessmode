@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: {
       allowedOrigins: process.env.NODE_ENV === "development" ? ["127.0.0.*"] : [],
+      // Invite photo uploads travel through server actions as FormData;
+      // the 1 MB default rejects anything larger with a 500.
+      bodySizeLimit: "10mb",
     },
   },
 };

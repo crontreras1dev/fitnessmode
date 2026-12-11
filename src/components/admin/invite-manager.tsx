@@ -33,6 +33,8 @@ export type InviteSummary = {
 
 const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_PHOTOS = 8;
+const MAX_AVATAR_SIZE = 5 * 1024 * 1024;
+const MAX_PHOTO_SIZE = 8 * 1024 * 1024;
 
 function ChipGroup({
   legend,
@@ -143,7 +145,7 @@ export function InviteManager({
 
   function pickAvatar(file?: File) {
     if (!file || !created) return;
-    if (!PHOTO_TYPES.includes(file.type)) {
+    if (!PHOTO_TYPES.includes(file.type) || file.size > MAX_AVATAR_SIZE) {
       setMessage({ ok: false, text: te("savePhoto") });
       return;
     }
@@ -165,7 +167,13 @@ export function InviteManager({
     if (!files?.length || !created) return;
     startTransition(async () => {
       for (const file of Array.from(files)) {
-        if (photoPaths.length >= MAX_PHOTOS || !PHOTO_TYPES.includes(file.type)) continue;
+        if (
+          photoPaths.length >= MAX_PHOTOS ||
+          !PHOTO_TYPES.includes(file.type) ||
+          file.size > MAX_PHOTO_SIZE
+        ) {
+          continue;
+        }
         const data = new FormData();
         data.append("file", file);
         const result = await uploadInvitePhoto(created.token, data);
