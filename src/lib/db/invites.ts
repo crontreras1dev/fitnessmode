@@ -1,11 +1,12 @@
 import "server-only";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import { getTranslations } from "next-intl/server";
-import { routing } from "@/i18n/routing";
-import type { ClaimFormValues, InviteFormValues } from "@/lib/validation/profile";
-import { buildInviteSchema } from "@/lib/validation/profile";
+import type {
+  ClaimFormValues,
+  EducationEntry,
+  InviteFormValues,
+} from "@/lib/validation/profile";
 import { slugify } from "@/lib/seo/slug";
-import type { Database } from "./types";
+import type { Database, Json } from "./types";
 
 type Client = SupabaseClient<Database>;
 
@@ -26,6 +27,73 @@ export function isInviteToken(value: string) {
   return UUID_RE.test(value);
 }
 
+// ---------------------------------------------------------------------------
+// Stored draft parsing
+// ---------------------------------------------------------------------------
+// The invite row stores the invite schema's *output*: empty links are null,
+// rates are number|null, id lists are numbers. buildInviteSchema expects the
+// raw form input (strings everywhere), so re-parsing the stored draft with it
+// rejects every partially-filled invite. This mapper reads the stored shape
+// defensively — anything missing or malformed degrades to a blank field.
+
+const str = (v: unknown) => (typeof v === "string" ? v : "");
+const strOrNull = (v: unknown) => (typeof v === "string" && v ? v : null);
+const numOrNull = (v: unknown) => (typeof v === "number" && v >= 0 ? v : null);
+const idList = (v: unknown) =>
+  Array.isArray(v) ? v.filter((id): id is number => Number.isInteger(id) && id > 0) : [];
+const strList = (v: unknown) =>
+  Array.isArray(v) ? v.filter((item): item is string => typeof item === "string") : [];
+
+function parseEducation(value: unknown): EducationEntry[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry) => {
+    if (!entry || typeof entry !== "object") return [];
+    const { degree, institution, year } = entry as Record<string, unknown>;
+    if (typeof degree !== "string" || degree.length < 2) return [];
+    return [
+      {
+        degree,
+        institution: typeof institution === "string" ? institution : "",
+        year: typeof year === "number" && Number.isInteger(year) ? year : null,
+      },
+    ];
+  });
+}
+
+export function parseInviteDraft(value: Json): InviteFormValues {
+  const raw = (value && typeof value === "object" && !Array.isArray(value) ? value : {}) as Record<
+    string,
+    unknown
+  >;
+  return {
+    displayName: str(raw.displayName),
+    cityId: typeof raw.cityId === "number" && raw.cityId > 0 ? raw.cityId : 0,
+    customLocation: str(raw.customLocation),
+    headline: str(raw.headline),
+    bio: str(raw.bio),
+    categoryIds: idList(raw.categoryIds),
+    modalityIds: idList(raw.modalityIds),
+    specialtyIds: idList(raw.specialtyIds),
+    sessionTypeIds: idList(raw.sessionTypeIds),
+    amenityIds: idList(raw.amenityIds),
+    equipmentIds: idList(raw.equipmentIds),
+    rateMin: numOrNull(raw.rateMin),
+    rateMax: numOrNull(raw.rateMax),
+    currency: "USD",
+    trialSession: raw.trialSession === true,
+    instagramUrl: strOrNull(raw.instagramUrl),
+    tiktokUrl: strOrNull(raw.tiktokUrl),
+    facebookUrl: strOrNull(raw.facebookUrl),
+    youtubeUrl: strOrNull(raw.youtubeUrl),
+    linkedinUrl: strOrNull(raw.linkedinUrl),
+    websiteUrl: strOrNull(raw.websiteUrl),
+    whatsapp: strOrNull(raw.whatsapp),
+    phone: strOrNull(raw.phone),
+    languages: strList(raw.languages).slice(0, 10),
+    education: parseEducation(raw.education).slice(0, 12),
+  };
+}
+
 /** Reads an unclaimed, unexpired invite. Anything else (bad token, claimed,
  * expired, unparseable draft, missing row) returns null — callers render the
  * same "invalid" state so tokens aren't enumerable. */
@@ -41,17 +109,11 @@ export async function getClaimableInvite(
     .maybeSingle();
   if (!data || data.claimed_at || new Date(data.expires_at).getTime() < Date.now()) return null;
 
-  // The draft shape is validated at write time; re-parse defensively so old or
-  // hand-edited rows degrade to an empty draft instead of crashing the claim.
-  const tv = await getTranslations({ locale: routing.defaultLocale, namespace: "validation" });
-  const parsed = buildInviteSchema(tv).safeParse(data.profile);
-  if (!parsed.success) return null;
-
   return {
     token: data.token,
     email: data.email,
     tier: data.tier,
-    draft: parsed.data,
+    draft: parseInviteDraft(data.profile),
     avatarPath: data.avatar_path,
     photoPaths: data.photo_paths ?? [],
   };
@@ -193,4 +255,3 @@ export async function claimInvite(
     .is("claimed_at", null);
   if (claimError) throw claimError;
 }
-export type { ClaimFormValues };
