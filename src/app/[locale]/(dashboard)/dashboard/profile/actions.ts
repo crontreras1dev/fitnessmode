@@ -1,8 +1,8 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
+import { revalidateLocalizedPath } from "@/i18n/revalidate";
 import type { Locale } from "@/i18n/routing";
 import {
   getOwnProfile,
@@ -21,10 +21,8 @@ import {
 } from "@/lib/validation/profile";
 
 function revalidateProfilePages(profile: OwnProfile) {
-  revalidatePath(trainerProfilePath(profile));
-  if (profile.city) revalidatePath(`/trainers/${profile.city.slug}`);
-  revalidatePath(`/es${trainerProfilePath(profile)}`);
-  if (profile.city) revalidatePath(`/es/trainers/${profile.city.slug}`);
+  revalidateLocalizedPath(trainerProfilePath(profile));
+  if (profile.city) revalidateLocalizedPath(`/trainers/${profile.city.slug}`);
 }
 
 export async function saveProfile(

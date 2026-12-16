@@ -1,7 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { revalidateLocalizedPath } from "@/i18n/revalidate";
 import { requireOwnProfile } from "@/app/[locale]/(dashboard)/dashboard/data";
 import { trainerProfilePath } from "@/lib/seo/site";
 import type { Database } from "@/lib/db/types";
@@ -78,9 +78,7 @@ export async function setTestimonialStatus(input: unknown): Promise<{ ok: true }
 
   // The public profile page is ISR-cached — flush it so approve/reject takes
   // effect immediately instead of serving the stale testimonial for an hour.
-  const path = trainerProfilePath(profile);
-  revalidatePath(path);
-  revalidatePath(`/es${path}`);
+  revalidateLocalizedPath(trainerProfilePath(profile));
 
   return { ok: true };
 }
