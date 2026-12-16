@@ -10,16 +10,17 @@ describe("revalidateLocalizedPath", () => {
     revalidatePathMock.mockReset();
   });
 
-  it("revalidates every locale with its internal /[locale] prefix", () => {
+  it("revalidates the unprefixed path and every internal /[locale] prefix", () => {
     revalidateLocalizedPath("/trainers/bogota/cristian");
     expect(revalidatePathMock.mock.calls).toEqual([
+      ["/trainers/bogota/cristian"],
       ["/en/trainers/bogota/cristian"],
       ["/es/trainers/bogota/cristian"],
     ]);
   });
 
-  it("maps the root path to /en and /es without a trailing slash", () => {
+  it("maps the root path to /, /en, and /es without a trailing slash", () => {
     revalidateLocalizedPath("/");
-    expect(revalidatePathMock.mock.calls).toEqual([["/en"], ["/es"]]);
+    expect(revalidatePathMock.mock.calls).toEqual([["/"], ["/en"], ["/es"]]);
   });
 });
