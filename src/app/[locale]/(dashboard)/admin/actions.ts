@@ -1,7 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
+import { revalidateLocalizedPath } from "@/i18n/revalidate";
 import { requireAdmin } from "@/lib/admin";
 import type { Database } from "@/lib/db/types";
 import { trainerProfilePath } from "@/lib/seo/site";
@@ -41,14 +41,9 @@ export async function setProfileStatus(
     .eq("id", profileId);
   if (error) return { ok: false, error: t("saveStatus") };
 
-  const path = trainerProfilePath(profile);
-  revalidatePath(path);
-  revalidatePath(`/es${path}`);
-  if (profile.city) {
-    revalidatePath(`/trainers/${profile.city.slug}`);
-    revalidatePath(`/es/trainers/${profile.city.slug}`);
-  }
-  revalidatePath("/");
-  revalidatePath("/admin");
+  revalidateLocalizedPath(trainerProfilePath(profile));
+  if (profile.city) revalidateLocalizedPath(`/trainers/${profile.city.slug}`);
+  revalidateLocalizedPath("/");
+  revalidateLocalizedPath("/admin");
   return { ok: true };
 }
