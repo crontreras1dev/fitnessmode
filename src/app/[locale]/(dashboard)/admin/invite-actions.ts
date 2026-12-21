@@ -1,7 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
+import { revalidateLocalizedPath } from "@/i18n/revalidate";
 import { requireAdmin } from "@/lib/admin";
 import { isInviteToken } from "@/lib/db/invites";
 import type { Database } from "@/lib/db/types";
@@ -54,7 +54,7 @@ export async function saveInvite(
       .eq("token", token)
       .is("claimed_at", null);
     if (error) return { ok: false, error: t("saveProfile") };
-    revalidatePath("/admin");
+    revalidateLocalizedPath("/admin");
     return { ok: true, token, claimUrl: absoluteUrl(`/claim/${token}`) };
   }
 
@@ -65,7 +65,7 @@ export async function saveInvite(
     .single();
   if (error || !data) return { ok: false, error: t("saveProfile") };
 
-  revalidatePath("/admin");
+  revalidateLocalizedPath("/admin");
   return { ok: true, token: data.token, claimUrl: absoluteUrl(`/claim/${data.token}`) };
 }
 
@@ -183,6 +183,6 @@ export async function deleteInvite(token: string) {
     }
     await ctx.admin.from("profile_invites").delete().eq("token", token);
   }
-  revalidatePath("/admin");
+  revalidateLocalizedPath("/admin");
   return { ok: true as const };
 }

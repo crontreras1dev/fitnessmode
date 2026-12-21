@@ -1,7 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
+import { revalidateLocalizedPath } from "@/i18n/revalidate";
 import { requireAdmin } from "@/lib/admin";
 import { sendEmail } from "@/lib/email/send";
 import { statusEmail } from "@/lib/email/templates";
@@ -52,14 +52,9 @@ export async function setProfileStatus(
     await sendEmail({ to: authData.user.email, locale, ...mail });
   }
 
-  const path = trainerProfilePath(profile);
-  revalidatePath(path);
-  revalidatePath(`/es${path}`);
-  if (profile.city) {
-    revalidatePath(`/trainers/${profile.city.slug}`);
-    revalidatePath(`/es/trainers/${profile.city.slug}`);
-  }
-  revalidatePath("/");
-  revalidatePath("/admin");
+  revalidateLocalizedPath(trainerProfilePath(profile));
+  if (profile.city) revalidateLocalizedPath(`/trainers/${profile.city.slug}`);
+  revalidateLocalizedPath("/");
+  revalidateLocalizedPath("/admin");
   return { ok: true };
 }
