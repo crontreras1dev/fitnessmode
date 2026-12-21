@@ -354,6 +354,13 @@
     "updated": "Profile photo updated.",
     "removed": "Profile photo removed."
   },
+  "emailPrefs": {
+    "title": "Email preferences",
+    "body": "Occasionally I email trainers about new features and updates. Account emails (welcome, status changes, deletion) always send.",
+    "receive": "Send me update emails",
+    "saving": "Saving…",
+    "saved": "Preference saved."
+  },
   "deleteProfile": {
     "title": "Danger zone",
     "body": "Permanently delete your trainer profile, public listing, and analytics. Your login account will remain available, but this profile cannot be recovered.",
@@ -782,7 +789,7 @@
     "bodyHint": "Sent as-is, signed by Cris. Line breaks are kept.",
     "send": "Send to all trainers",
     "sending": "Sending…",
-    "sent": "Done — {sent} sent, {failed} failed."
+    "sent": "Done — {sent} sent, {failed} failed, {skipped} opted out."
   },
   "claim": {
     "metaTitle": "Activate your profile",
@@ -829,7 +836,8 @@
       "body": "Hi {name},\n\nDone — your trainer profile, public listing and photos have been permanently deleted.\n\nSorry to see you go! If you ever want to come back, creating a new profile only takes a few minutes.\n\n— Cris\nFitnessMode"
     },
     "announcement": {
-      "greeting": "Hi {name},"
+      "greeting": "Hi {name},",
+      "unsubscribe": "Don't want updates like this? Unsubscribe: {url}"
     }
   }
 }

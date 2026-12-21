@@ -19,7 +19,9 @@ export function AnnouncementForm() {
     startTransition(async () => {
       const result = await sendAnnouncement({ subject, body });
       if (result.ok) {
-        setMessage(t("sent", { sent: result.sent, failed: result.failed }));
+        setMessage(
+          t("sent", { sent: result.sent, failed: result.failed, skipped: result.skipped }),
+        );
         setSubject("");
         setBody("");
       } else {

@@ -198,7 +198,7 @@ export async function getOwnProfile(client: Client, userId: string) {
   const { data, error } = await client
     .from("profiles")
     .select(
-      "id, slug, display_name, headline, bio, city_id, custom_location, avatar_url, instagram_url, tiktok_url, facebook_url, youtube_url, linkedin_url, website_url, rate_min, rate_max, currency, tier, status, trial_session, languages, education, city:cities(id, slug, name, region, country_code, is_published), profile_categories(category_id), profile_modalities(modality_id), profile_specialties(specialty_id), profile_session_types(session_type_id), profile_amenities(amenity_id), profile_equipment(equipment_id), profile_photos(id, path, sort_order)",
+      "id, slug, display_name, headline, bio, city_id, custom_location, avatar_url, instagram_url, tiktok_url, facebook_url, youtube_url, linkedin_url, website_url, rate_min, rate_max, currency, tier, status, trial_session, languages, education, email_opt_out_at, city:cities(id, slug, name, region, country_code, is_published), profile_categories(category_id), profile_modalities(modality_id), profile_specialties(specialty_id), profile_session_types(session_type_id), profile_amenities(amenity_id), profile_equipment(equipment_id), profile_photos(id, path, sort_order)",
     )
     .eq("id", userId)
     .maybeSingle();

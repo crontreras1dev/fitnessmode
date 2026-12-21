@@ -65,7 +65,9 @@ export const privacyDoc: LegalDocument = {
         <p>
           We use the data above to operate the directory, display trainer profiles publicly,
           authenticate trainer accounts, produce each trainer&apos;s stats dashboard, prevent abuse
-          and spam, and operate, maintain and improve the service.
+          and spam, send service-related emails to trainers (welcome messages, gift claim
+          confirmations, profile status updates, account deletion notices and occasional
+          announcements), and operate, maintain and improve the service.
         </p>
       ),
     },
@@ -94,7 +96,11 @@ export const privacyDoc: LegalDocument = {
             <li>
               Mapbox — optional city search geocoding, which receives the search text you type
             </li>
-            <li>Email delivery provider — sends sign-in magic links</li>
+            <li>
+              Resend — email delivery provider that sends sign-in magic links and transactional
+              emails to trainers (welcome, gift claim, profile status, deletion and announcement
+              emails), which receives the recipient&apos;s email address and name
+            </li>
           </ul>
           <p>
             We do not sell personal data, and we do not share it with advertisers or data brokers.

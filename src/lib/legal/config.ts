@@ -4,7 +4,7 @@
 // legal person rather than only a trade name.
 export const legalConfig = {
   operatorName: "FitnessMode",
-  contactEmail: "crontreras1dev@gmail.com",
+  contactEmail: "contact.fitnessmode@gmail.com",
   governingLaw: "the Republic of Colombia",
   effectiveDate: {
     en: "November 1, 2026",

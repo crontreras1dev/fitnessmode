@@ -197,6 +197,24 @@ export async function removeGalleryPhoto(
   return { ok: true };
 }
 
+export async function setEmailOptOut(
+  optOut: boolean,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const t = await getTranslations("errors");
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: t("sessionExpired") };
+
+  const { error } = await supabase
+    .from("profiles")
+    .update({ email_opt_out_at: optOut ? new Date().toISOString() : null })
+    .eq("id", user.id);
+  if (error) return { ok: false, error: t("saveProfile") };
+  return { ok: true };
+}
+
 export async function deleteProfile(confirmation: string): Promise<{ ok: false; error: string }> {
   const t = await getTranslations("errors");
   if (confirmation !== "DELETE") {

@@ -354,6 +354,13 @@
     "updated": "Foto de perfil actualizada.",
     "removed": "Foto de perfil eliminada."
   },
+  "emailPrefs": {
+    "title": "Preferencias de correo",
+    "body": "De vez en cuando envío a los entrenadores novedades y nuevas funciones. Los correos de tu cuenta (bienvenida, cambios de estado, eliminación) siempre se envían.",
+    "receive": "Enviarme correos de novedades",
+    "saving": "Guardando…",
+    "saved": "Preferencia guardada."
+  },
   "deleteProfile": {
     "title": "Zona de peligro",
     "body": "Elimina permanentemente tu perfil de entrenador, tu anuncio público y tus estadísticas. Tu cuenta de acceso seguirá disponible, pero este perfil no se puede recuperar.",
@@ -782,7 +789,7 @@
     "bodyHint": "Se envía tal cual, firmado por Cris. Se conservan los saltos de línea.",
     "send": "Enviar a todos los entrenadores",
     "sending": "Enviando…",
-    "sent": "Listo — {sent} enviados, {failed} fallidos."
+    "sent": "Listo — {sent} enviados, {failed} fallidos, {skipped} dados de baja."
   },
   "claim": {
     "metaTitle": "Activa tu perfil",
@@ -829,7 +836,8 @@
       "body": "Hola {name},\n\nListo — tu perfil de entrenador, tu página pública y tus fotos han sido eliminados permanentemente.\n\n¡Te echaremos de menos! Si algún día quieres volver, crear un perfil nuevo solo lleva unos minutos.\n\n— Cris\nFitnessMode"
     },
     "announcement": {
-      "greeting": "Hola {name},"
+      "greeting": "Hola {name},",
+      "unsubscribe": "¿No quieres recibir novedades? Date de baja: {url}"
     }
   }
 }

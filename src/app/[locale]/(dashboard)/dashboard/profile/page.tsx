@@ -4,6 +4,7 @@ import { getTaxonomy } from "@/lib/db/queries";
 import { galleryPhotoUrl } from "@/lib/gallery";
 import type { DetailsFormInput, ProfileFormInput } from "@/lib/validation/profile";
 import { DetailsForm } from "@/components/dashboard/details-form";
+import { EmailPreferences } from "@/components/dashboard/email-preferences";
 import { GalleryUpload } from "@/components/dashboard/gallery-upload";
 import { AvatarUpload } from "@/components/signup/avatar-upload";
 import DeleteProfileForm from "@/components/signup/delete-profile-form";
@@ -88,6 +89,7 @@ export default async function DashboardProfilePage({ params }: Props) {
           url: galleryPhotoUrl(photo.path),
         }))}
       />
+      <EmailPreferences optedOut={profile.email_opt_out_at !== null} />
       <DeleteProfileForm />
     </div>
   );

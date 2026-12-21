@@ -69,7 +69,10 @@ export const privacyDoc: LegalDocument = {
         <p>
           Usamos los datos anteriores para operar el directorio, mostrar públicamente los perfiles
           de los entrenadores, autenticar las cuentas, generar el panel de estadísticas de cada
-          entrenador, prevenir abusos y spam, y operar, mantener y mejorar el servicio.
+          entrenador, prevenir abusos y spam, enviar correos electrónicos relacionados con el
+          servicio a los entrenadores (mensajes de bienvenida, confirmaciones de regalo
+          reclamado, actualizaciones de estado del perfil, avisos de eliminación de cuenta y
+          anuncios ocasionales), y operar, mantener y mejorar el servicio.
         </p>
       ),
     },
@@ -100,7 +103,12 @@ export const privacyDoc: LegalDocument = {
               Mapbox — búsqueda opcional de ciudades mediante geocodificación, que recibe el texto
               de búsqueda que escribes
             </li>
-            <li>Proveedor de correo electrónico — envía los enlaces mágicos de inicio de sesión</li>
+            <li>
+              Resend — proveedor de correo electrónico que envía los enlaces mágicos de inicio de
+              sesión y correos transaccionales a los entrenadores (bienvenida, regalo reclamado,
+              estado del perfil, eliminación y anuncios), que recibe la dirección de correo y el
+              nombre del destinatario
+            </li>
           </ul>
           <p>
             No vendemos datos personales ni los compartimos con anunciantes o intermediarios de

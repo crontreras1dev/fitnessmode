@@ -509,6 +509,7 @@ export type Database = {
           custom_location: string | null;
           display_name: string;
           education: NonNullable<Json>;
+          email_opt_out_at: string | null;
           facebook_url: string | null;
           headline: string | null;
           id: string;
@@ -540,6 +541,7 @@ export type Database = {
           custom_location?: string | null;
           display_name: string;
           education?: NonNullable<Json>;
+          email_opt_out_at?: string | null;
           facebook_url?: string | null;
           headline?: string | null;
           id: string;
@@ -570,6 +572,7 @@ export type Database = {
           custom_location?: string | null;
           display_name?: string;
           education?: NonNullable<Json>;
+          email_opt_out_at?: string | null;
           facebook_url?: string | null;
           headline?: string | null;
           id?: string;

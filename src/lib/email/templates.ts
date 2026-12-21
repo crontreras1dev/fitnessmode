@@ -41,9 +41,12 @@ export function announcementEmail(
   name: string,
   subject: string,
   body: string,
+  unsubscribeUrl?: string,
 ): EmailTemplate {
   return {
     subject: subject.trim(),
-    text: `${t("announcement.greeting", { name })}\n\n${body.trim()}\n\n${t("signoff")}`,
+    text:
+      `${t("announcement.greeting", { name })}\n\n${body.trim()}\n\n${t("signoff")}` +
+      (unsubscribeUrl ? `\n\n${t("announcement.unsubscribe", { url: unsubscribeUrl })}` : ""),
   };
 }

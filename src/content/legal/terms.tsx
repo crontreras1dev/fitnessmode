@@ -38,7 +38,9 @@ export const termsDoc: LegalDocument = {
         <p>
           Trainers sign in with an email magic link or their Google account. You are responsible for
           everything that happens under your account and for keeping your profile accurate and up to
-          date.
+          date. By creating an account you agree to receive service-related emails from us, such as
+          welcome messages, profile status updates, account deletion notices and occasional
+          announcements.
         </p>
       ),
     },

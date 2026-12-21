@@ -39,7 +39,9 @@ export const termsDoc: LegalDocument = {
         <p>
           Los entrenadores inician sesión mediante un enlace mágico enviado por correo o mediante su
           cuenta de Google. Eres responsable de todo lo que ocurra bajo tu cuenta y de mantener tu
-          perfil exacto y actualizado.
+          perfil exacto y actualizado. Al crear una cuenta aceptas recibir correos electrónicos
+          relacionados con el servicio, como mensajes de bienvenida, actualizaciones de estado del
+          perfil, avisos de eliminación de cuenta y anuncios ocasionales.
         </p>
       ),
     },
