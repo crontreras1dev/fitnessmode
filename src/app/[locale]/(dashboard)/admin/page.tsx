@@ -8,6 +8,7 @@ import { absoluteUrl } from "@/lib/seo/site";
 import { getAdminAnalytics } from "@/lib/analytics/admin";
 import { analyticsDays } from "@/lib/analytics/summary";
 import { AnalyticsPanel } from "@/components/admin/analytics-panel";
+import { AnnouncementForm } from "@/components/admin/announcement-form";
 import { InviteManager, type InviteSummary } from "@/components/admin/invite-manager";
 import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
@@ -126,6 +127,7 @@ export default async function AdminPage({ params, searchParams }: Props) {
         </Card>
       ))}
       <InviteManager taxonomy={taxonomy} invites={invites} />
+      <AnnouncementForm />
       <ModerationList profiles={profiles} />
     </div>
   );

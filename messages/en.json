@@ -619,6 +619,7 @@
     "invalidStatus": "That's not a valid status.",
     "noteRequired": "Add a note explaining why this profile is being suspended.",
     "saveStatus": "We couldn't update the profile status. Please try again.",
+    "sendAnnouncement": "We couldn't send the announcement. Please try again.",
     "profileAlreadyExists": "Your account already has a profile."
   },
   "metadata": {
@@ -773,6 +774,16 @@
       "expired": "Expired"
     }
   },
+  "adminAnnouncements": {
+    "title": "Announce something",
+    "hint": "Plain-text email sent to every trainer. Write it in one language or both — it goes out exactly as typed.",
+    "subjectLabel": "Subject",
+    "bodyLabel": "Message",
+    "bodyHint": "Sent as-is, signed by Cris. Line breaks are kept.",
+    "send": "Send to all trainers",
+    "sending": "Sending…",
+    "sent": "Done — {sent} sent, {failed} failed."
+  },
   "claim": {
     "metaTitle": "Activate your profile",
     "title": "Your profile is ready",
@@ -787,5 +798,38 @@
     "alreadyHaveProfile": "This account already has a profile — manage it from your dashboard.",
     "invalidTitle": "This invite link is not valid",
     "invalidBody": "It may have expired or already been claimed. Ask your FitnessMode contact for a new one."
+  },
+  "emails": {
+    "signoff": "— Cris\nFitnessMode",
+    "welcome": {
+      "subject": "Welcome to FitnessMode, {name}!",
+      "body": "Hi {name},\n\nYour trainer profile is in! We're reviewing it now to keep the directory spam-free — most profiles go live within 24 hours, and I'll email you as soon as yours is published.\n\nIn the meantime you can add photos, rates and details from your dashboard.\n\n— Cris\nFitnessMode"
+    },
+    "giftClaimed": {
+      "subject": "Your gifted profile is live, {name}!",
+      "body": "Hi {name},\n\nYou just activated the profile we built for you — it's already live on FitnessMode. Welcome aboard!\n\nMake it yours anytime from your dashboard: photos, bio, rates and links are all editable.\n\n— Cris\nFitnessMode"
+    },
+    "status": {
+      "pending": {
+        "subject": "Your FitnessMode profile is back in review",
+        "body": "Hi {name},\n\nYour profile is currently in review and temporarily hidden from search. This is usually quick — I'll let you know as soon as it's live again.\n\n— Cris\nFitnessMode"
+      },
+      "active": {
+        "subject": "Your FitnessMode profile is live, {name}!",
+        "body": "Hi {name},\n\nGood news — your profile is now live on FitnessMode and visible in search. Clients can find you and reach you on your channels right away.\n\nTip: share your profile link in your Instagram or TikTok bio so followers can find you too.\n\n— Cris\nFitnessMode"
+      },
+      "suspended": {
+        "subject": "Your FitnessMode profile has been suspended",
+        "body": "Hi {name},\n\nYour profile has been suspended and is hidden from search for now. If you think this is a mistake or you'd like to fix whatever triggered it, just reply to this email and I'll help you sort it out.\n\n— Cris\nFitnessMode"
+      },
+      "note": "\n\nNote from our team: {note}"
+    },
+    "deleted": {
+      "subject": "Your FitnessMode profile was deleted",
+      "body": "Hi {name},\n\nDone — your trainer profile, public listing and photos have been permanently deleted.\n\nSorry to see you go! If you ever want to come back, creating a new profile only takes a few minutes.\n\n— Cris\nFitnessMode"
+    },
+    "announcement": {
+      "greeting": "Hi {name},"
+    }
   }
 }

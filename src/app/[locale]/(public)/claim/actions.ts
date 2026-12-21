@@ -4,6 +4,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getPathname, redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { claimInvite, getClaimableInvite, isInviteToken } from "@/lib/db/invites";
+import { sendEmail } from "@/lib/email/send";
+import { giftClaimedEmail } from "@/lib/email/templates";
 import { absoluteUrl } from "@/lib/seo/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -82,6 +84,12 @@ export async function claimInviteAction(
   } catch (e) {
     console.error("claimInvite failed", { token, userId: user.id, error: e });
     return { ok: false, error: t("saveProfile") };
+  }
+
+  if (user.email) {
+    const te = await getTranslations({ locale, namespace: "emails" });
+    const mail = giftClaimedEmail(te, parsed.data.displayName);
+    await sendEmail({ to: user.email, locale, ...mail });
   }
 
   return redirect({ href: "/dashboard?welcome=1", locale: locale as Locale });

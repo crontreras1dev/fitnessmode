@@ -4,6 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import type { DetailsFormValues, ProfileFormValues } from "@/lib/validation/profile";
 import { buildProfileSchema } from "@/lib/validation/profile";
+import { sendEmail } from "@/lib/email/send";
+import { welcomeEmail } from "@/lib/email/templates";
 import { slugify } from "@/lib/seo/slug";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Database } from "./types";
@@ -176,6 +178,11 @@ export async function finalizePendingProfile(client: Client) {
     if (parsed.success) {
       await createProfile(client, user.id, parsed.data);
       result = "created";
+      if (user.email) {
+        const te = await getTranslations({ locale: routing.defaultLocale, namespace: "emails" });
+        const mail = welcomeEmail(te, parsed.data.displayName);
+        await sendEmail({ to: user.email, locale: routing.defaultLocale, ...mail });
+      }
     } else {
       console.error("pending profile failed validation", parsed.error.flatten());
       result = "invalid";

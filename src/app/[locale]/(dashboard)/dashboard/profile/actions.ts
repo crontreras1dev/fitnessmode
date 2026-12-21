@@ -10,6 +10,8 @@ import {
   updateProfileDetails,
   type OwnProfile,
 } from "@/lib/db/profile-mutations";
+import { sendEmail } from "@/lib/email/send";
+import { accountDeletedEmail } from "@/lib/email/templates";
 import { trainerProfilePath } from "@/lib/seo/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -230,6 +232,14 @@ export async function deleteProfile(confirmation: string): Promise<{ ok: false; 
 
   const { error } = await supabase.from("profiles").delete().eq("id", user.id);
   if (error) return { ok: false, error: t("deleteProfile") };
+
+  // Goodbye email is best-effort; send it before the auth user is removed.
+  if (user.email) {
+    const locale = (await getLocale()) as Locale;
+    const te = await getTranslations({ locale, namespace: "emails" });
+    const mail = accountDeletedEmail(te, profile.display_name);
+    await sendEmail({ to: user.email, locale, ...mail });
+  }
 
   // The auth.users row must go too: otherwise a returning user's login OTP
   // verifies fine but /auth/callback finds no profile and no pending signup.

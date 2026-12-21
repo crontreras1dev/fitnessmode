@@ -619,6 +619,7 @@
     "invalidStatus": "Ese no es un estado válido.",
     "noteRequired": "Añade una nota explicando por qué se suspende este perfil.",
     "saveStatus": "No pudimos actualizar el estado del perfil. Inténtalo de nuevo.",
+    "sendAnnouncement": "No pudimos enviar el anuncio. Inténtalo de nuevo.",
     "profileAlreadyExists": "Tu cuenta ya tiene un perfil."
   },
   "metadata": {
@@ -773,6 +774,16 @@
       "expired": "Caducada"
     }
   },
+  "adminAnnouncements": {
+    "title": "Anunciar algo",
+    "hint": "Correo de texto plano enviado a todos los entrenadores. Escríbelo en un idioma o en ambos — se envía tal cual.",
+    "subjectLabel": "Asunto",
+    "bodyLabel": "Mensaje",
+    "bodyHint": "Se envía tal cual, firmado por Cris. Se conservan los saltos de línea.",
+    "send": "Enviar a todos los entrenadores",
+    "sending": "Enviando…",
+    "sent": "Listo — {sent} enviados, {failed} fallidos."
+  },
   "claim": {
     "metaTitle": "Activa tu perfil",
     "title": "Tu perfil está listo",
@@ -787,5 +798,38 @@
     "alreadyHaveProfile": "Esta cuenta ya tiene un perfil — gestiónalo desde tu panel.",
     "invalidTitle": "Este enlace de invitación no es válido",
     "invalidBody": "Puede que haya caducado o que ya se haya activado. Pide uno nuevo a tu contacto de FitnessMode."
+  },
+  "emails": {
+    "signoff": "— Cris\nFitnessMode",
+    "welcome": {
+      "subject": "¡Bienvenido a FitnessMode, {name}!",
+      "body": "Hola {name},\n\n¡Tu perfil de entrenador ya está aquí! Lo estamos revisando para mantener el directorio libre de spam — la mayoría de los perfiles se publican en menos de 24 horas y te avisaré en cuanto el tuyo esté en línea.\n\nMientras tanto puedes añadir fotos, tarifas y detalles desde tu panel.\n\n— Cris\nFitnessMode"
+    },
+    "giftClaimed": {
+      "subject": "Tu perfil de regalo ya está en línea, {name}",
+      "body": "Hola {name},\n\nAcabas de activar el perfil que creamos para ti — ya está en línea en FitnessMode. ¡Bienvenido!\n\nHazlo tuyo cuando quieras desde tu panel: fotos, bio, tarifas y enlaces son editables.\n\n— Cris\nFitnessMode"
+    },
+    "status": {
+      "pending": {
+        "subject": "Tu perfil de FitnessMode está de nuevo en revisión",
+        "body": "Hola {name},\n\nTu perfil está en revisión y temporalmente oculto en las búsquedas. Suele ser rápido — te avisaré en cuanto vuelva a estar en línea.\n\n— Cris\nFitnessMode"
+      },
+      "active": {
+        "subject": "Tu perfil de FitnessMode ya está en línea, {name}",
+        "body": "Hola {name},\n\nBuenas noticias — tu perfil ya está en línea en FitnessMode y visible en las búsquedas. Los clientes pueden encontrarte y contactarte por tus canales desde ahora mismo.\n\nConsejo: comparte el enlace de tu perfil en tu bio de Instagram o TikTok para que tus seguidores también te encuentren.\n\n— Cris\nFitnessMode"
+      },
+      "suspended": {
+        "subject": "Tu perfil de FitnessMode ha sido suspendido",
+        "body": "Hola {name},\n\nTu perfil ha sido suspendido y está oculto en las búsquedas por ahora. Si crees que es un error o quieres arreglar lo que lo causó, responde a este correo y te ayudo a resolverlo.\n\n— Cris\nFitnessMode"
+      },
+      "note": "\n\nNota de nuestro equipo: {note}"
+    },
+    "deleted": {
+      "subject": "Tu perfil de FitnessMode ha sido eliminado",
+      "body": "Hola {name},\n\nListo — tu perfil de entrenador, tu página pública y tus fotos han sido eliminados permanentemente.\n\n¡Te echaremos de menos! Si algún día quieres volver, crear un perfil nuevo solo lleva unos minutos.\n\n— Cris\nFitnessMode"
+    },
+    "announcement": {
+      "greeting": "Hola {name},"
+    }
   }
 }

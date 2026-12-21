@@ -1,8 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { requireAdmin } from "@/lib/admin";
+import { sendEmail } from "@/lib/email/send";
+import { statusEmail } from "@/lib/email/templates";
 import type { Database } from "@/lib/db/types";
 import { trainerProfilePath } from "@/lib/seo/site";
 
@@ -27,7 +29,7 @@ export async function setProfileStatus(
   const { admin } = ctx;
   const { data: profile } = await admin
     .from("profiles")
-    .select("id, slug, city:cities(slug)")
+    .select("id, slug, display_name, city:cities(slug)")
     .eq("id", profileId)
     .single();
   if (!profile) return { ok: false, error: t("profileNotFound") };
@@ -40,6 +42,15 @@ export async function setProfileStatus(
     })
     .eq("id", profileId);
   if (error) return { ok: false, error: t("saveStatus") };
+
+  // Email is best-effort: a missing auth user or Resend error never fails the action.
+  const { data: authData } = await admin.auth.admin.getUserById(profileId);
+  if (authData.user?.email) {
+    const locale = await getLocale();
+    const te = await getTranslations({ locale, namespace: "emails" });
+    const mail = statusEmail(te, profile.display_name, status, trimmed);
+    await sendEmail({ to: authData.user.email, locale, ...mail });
+  }
 
   const path = trainerProfilePath(profile);
   revalidatePath(path);
