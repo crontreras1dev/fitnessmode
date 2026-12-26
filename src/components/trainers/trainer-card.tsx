@@ -28,8 +28,7 @@ export function TrainerCard({
   const location = trainerLocationName(trainer, tc("online"));
   const url = absoluteUrl(path);
   const rate = formatRate(trainer.rateMin, trainer.rateMax, locale);
-  const isNew =
-    Date.now() - new Date(trainer.createdAt).getTime() < NEW_PROFILE_DAYS * 86_400_000;
+  const isNew = Date.now() - new Date(trainer.createdAt).getTime() < NEW_PROFILE_DAYS * 86_400_000;
   const hasBadges = trainer.trialSession || trainer.tier === "pro" || isNew;
 
   return (
@@ -82,11 +81,11 @@ export function TrainerCard({
           <ShareButton
             url={url}
             title={trainer.displayName}
-            className="bg-surface/90 size-8 border-0 shadow-sm backdrop-blur-sm hover:bg-surface"
+            className="bg-surface/90 hover:bg-surface size-8 border-0 shadow-sm backdrop-blur-sm"
           />
           <FavoriteButton
             slug={trainer.slug}
-            className="bg-surface/90 size-8 border-0 shadow-sm backdrop-blur-sm hover:bg-surface"
+            className="bg-surface/90 hover:bg-surface size-8 border-0 shadow-sm backdrop-blur-sm"
           />
         </div>
       </div>
@@ -111,11 +110,7 @@ export function TrainerCard({
           {rate ? ` · ${rate}` : ""}
         </p>
         <p className="text-text-muted min-h-[1.25rem] truncate text-sm">
-          {trainer.modalities.length
-            ? trainer.modalities
-                .map((modality) => termName(messages, "modalities", modality))
-                .join(" · ")
-            : " "}
+          {trainer.category ? termName(messages, "categories", trainer.category) : " "}
         </p>
         {trainer.headline || trainer.bio ? (
           <p className="text-text-muted mt-0.5 line-clamp-2 text-sm">
