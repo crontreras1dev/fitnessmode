@@ -13,17 +13,17 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "forTrainers" });
+  const t = await getTranslations({ locale, namespace: "forPros" });
   return {
     title: t("metaTitle"),
     description: t("metaDescription"),
   };
 }
 
-export default async function ForTrainersPage({ params }: Props) {
+export default async function ForProsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("forTrainers");
+  const t = await getTranslations("forPros");
   const tc = await getTranslations("common");
 
   const faqs = [1, 2, 3, 4, 5].map((n) => ({
@@ -55,9 +55,10 @@ export default async function ForTrainersPage({ params }: Props) {
     ratingCount: 0,
     city: { id: 0, slug: "example", name: t("exampleLocation") },
     customLocation: null,
+    openingHours: null,
     languages: [],
     education: [],
-    categories: [{ id: 0, slug: "personal-trainer", name: "personal-trainer" }],
+    category: { id: 0, slug: "personal-trainer", name: "personal-trainer" },
     modalities: [
       { id: 0, slug: "gym", name: "gym" },
       { id: 1, slug: "online", name: "online" },
@@ -72,11 +73,16 @@ export default async function ForTrainersPage({ params }: Props) {
     photos: [],
   };
 
+  const stepDims: Record<number, { width: number; height: number }> = {
+    1: { width: 864, height: 1152 },
+  };
+
   const steps = [1, 2, 3, 4].map((n) => ({
     title: t(`step${n}Title`),
     body: t(`step${n}Body`),
-    image: `/images/for-trainers/step-${n}.png`,
+    image: `/images/for-pros/step-${n}.png`,
     alt: t(`step${n}ImageAlt`),
+    ...(stepDims[n] ?? { width: 1254, height: 1254 }),
   }));
 
   return (
@@ -99,6 +105,23 @@ export default async function ForTrainersPage({ params }: Props) {
         </div>
       </section>
 
+      <section className="border-border border-b">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="max-w-xl">
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("kindsTitle")}</h2>
+            <p className="text-text-muted mt-3">{t("kindsSubtitle")}</p>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            {(["trainer", "gym"] as const).map((kind) => (
+              <div key={kind} className="border-border rounded-3xl border p-8">
+                <h3 className="text-xl font-semibold">{t(`${kind}KindTitle`)}</h3>
+                <p className="text-text-muted mt-2 text-pretty">{t(`${kind}KindBody`)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("howItWorks")}</h2>
         <ol className="mt-10 flex flex-col gap-12 sm:mt-14 sm:gap-20">
@@ -107,8 +130,8 @@ export default async function ForTrainersPage({ params }: Props) {
               <Image
                 src={step.image}
                 alt={step.alt}
-                width={1254}
-                height={1254}
+                width={step.width}
+                height={step.height}
                 className={cn("mx-auto w-full max-w-sm", index % 2 === 1 && "md:order-2")}
               />
               <div className={cn("text-center md:text-left", index % 2 === 1 && "md:order-1")}>
@@ -126,7 +149,9 @@ export default async function ForTrainersPage({ params }: Props) {
       <section className="border-border bg-surface-muted/40 border-y">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-16 text-center sm:px-6 sm:py-20">
           <div className="max-w-xl">
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("exampleTitle")}</h2>
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+              {t("exampleTitle")}
+            </h2>
             <p className="text-text-muted mt-3">{t("exampleSubtitle")}</p>
           </div>
           <div className="w-full max-w-sm">
@@ -163,7 +188,7 @@ export default async function ForTrainersPage({ params }: Props) {
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <div className="bg-text text-bg flex flex-col items-center gap-7 rounded-3xl p-10 text-center sm:p-14">
           <Image
-            src="/images/for-trainers/more-clients.png"
+            src="/images/for-pros/more-clients.png"
             alt={t("ctaImageAlt")}
             width={1264}
             height={848}
