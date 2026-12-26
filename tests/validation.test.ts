@@ -15,14 +15,27 @@ const t: ValidationT = (key) => key;
 
 const validProfile: ProfileFormInput = {
   ...emptyProfileInput,
+  kind: "personal-trainer",
+  categoryId: 1,
   displayName: "Ana García",
   cityId: 3,
   bio: "Certified personal trainer with 8 years of experience in strength training.",
-  categoryIds: ["1", "2"],
   modalityIds: ["4"],
   instagramUrl: "@ana.fits",
   rateMin: "30",
   rateMax: "80",
+};
+
+const validGym: ProfileFormInput = {
+  ...emptyProfileInput,
+  kind: "gym",
+  categoryId: 2,
+  displayName: "Iron House Gym",
+  cityId: 3,
+  customLocation: "Calle Gran Vía 12",
+  bio: "Boutique strength gym in the city center with 24/7 member access.",
+  websiteUrl: "ironhouse.example.com",
+  openingHours: "Mon–Fri 7–22",
 };
 
 describe("buildProfileSchema", () => {
@@ -30,7 +43,7 @@ describe("buildProfileSchema", () => {
     const parsed = buildProfileSchema(t).safeParse(validProfile);
     expect(parsed.success).toBe(true);
     if (!parsed.success) return;
-    expect(parsed.data.categoryIds).toEqual([1, 2]);
+    expect(parsed.data.categoryId).toBe(1);
     expect(parsed.data.modalityIds).toEqual([4]);
     expect(parsed.data.instagramUrl).toBe("https://www.instagram.com/ana.fits");
     expect(parsed.data.rateMin).toBe(30);
@@ -87,14 +100,35 @@ describe("buildProfileSchema", () => {
   it("drops invalid taxonomy ids instead of failing", () => {
     const parsed = buildProfileSchema(t).safeParse({
       ...validProfile,
-      categoryIds: ["1", "abc", "-2"],
+      modalityIds: ["4", "abc", "-2"],
       specialtyIds: ["9", "0", "nope"],
     });
     expect(parsed.success).toBe(true);
     if (parsed.success) {
-      expect(parsed.data.categoryIds).toEqual([1]);
+      expect(parsed.data.modalityIds).toEqual([4]);
       expect(parsed.data.specialtyIds).toEqual([9]);
     }
+  });
+
+  it("requires at least one modality for trainers", () => {
+    expect(buildProfileSchema(t).safeParse({ ...validProfile, modalityIds: [] }).success).toBe(
+      false,
+    );
+  });
+
+  it("accepts a gym with a city and street address, no modalities needed", () => {
+    const parsed = buildProfileSchema(t).safeParse(validGym);
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.openingHours).toBe("Mon–Fri 7–22");
+    }
+  });
+
+  it("requires a street address for gyms", () => {
+    const parsed = buildProfileSchema(t).safeParse({ ...validGym, customLocation: "" });
+    expect(parsed.success).toBe(false);
+    if (parsed.success) return;
+    expect(parsed.error.issues.some((i) => i.path[0] === "customLocation")).toBe(true);
   });
 
   it("normalizes phone numbers by stripping spaces, parens and dashes", () => {

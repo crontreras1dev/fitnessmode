@@ -24,16 +24,13 @@ import {
 
 function revalidateProfilePages(profile: OwnProfile) {
   revalidateLocalizedPath(trainerProfilePath(profile));
-  if (profile.city) revalidateLocalizedPath(`/trainers/${profile.city.slug}`);
+  if (profile.city) revalidateLocalizedPath(`/directory/${profile.city.slug}`);
 }
 
 export async function saveProfile(
   input: ProfileFormInput,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const [t, tv] = await Promise.all([getTranslations("errors"), getTranslations("validation")]);
-  const parsed = buildProfileSchema(tv).safeParse(input);
-  if (!parsed.success) return { ok: false, error: t("reviewFields") };
-
   const supabase = await createClient();
   const {
     data: { user },
@@ -41,6 +38,16 @@ export async function saveProfile(
   if (!user) return { ok: false, error: t("sessionExpired") };
 
   const before = await getOwnProfile(supabase, user.id);
+  // The kind is locked at signup and drives which fields persist — take it
+  // from the stored profile, never from client input.
+  if (before) {
+    input.kind = before.category?.slug === "gym" ? "gym" : "personal-trainer";
+    input.categoryId = before.category_id;
+  }
+
+  const parsed = buildProfileSchema(tv).safeParse(input);
+  if (!parsed.success) return { ok: false, error: t("reviewFields") };
+
   try {
     await updateProfile(supabase, user.id, parsed.data);
   } catch {

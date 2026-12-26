@@ -53,7 +53,7 @@ export async function setProfileStatus(
   }
 
   revalidateLocalizedPath(trainerProfilePath(profile));
-  if (profile.city) revalidateLocalizedPath(`/trainers/${profile.city.slug}`);
+  if (profile.city) revalidateLocalizedPath(`/directory/${profile.city.slug}`);
   revalidateLocalizedPath("/");
   revalidateLocalizedPath("/admin");
   return { ok: true };

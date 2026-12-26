@@ -30,15 +30,22 @@ export default async function DashboardProfilePage({ params }: Props) {
   ]);
   const ownContact = contact.data?.[0];
 
+  const kind: ProfileFormInput["kind"] =
+    profile.category?.slug === "gym" ? "gym" : "personal-trainer";
   const defaultValues: ProfileFormInput = {
+    kind,
+    categoryId: profile.category_id,
     displayName: profile.display_name,
     cityId: profile.city_id ?? 0,
     customLocation: profile.custom_location ?? "",
     headline: profile.headline ?? "",
     bio: profile.bio ?? "",
-    categoryIds: profile.profile_categories.map((item) => String(item.category_id)),
     modalityIds: profile.profile_modalities.map((item) => String(item.modality_id)),
     specialtyIds: profile.profile_specialties.map((item) => String(item.specialty_id)),
+    sessionTypeIds: profile.profile_session_types.map((item) => String(item.session_type_id)),
+    amenityIds: profile.profile_amenities.map((item) => String(item.amenity_id)),
+    equipmentIds: profile.profile_equipment.map((item) => String(item.equipment_id)),
+    openingHours: profile.opening_hours ?? "",
     rateMin: profile.rate_min?.toString() ?? "",
     rateMax: profile.rate_max?.toString() ?? "",
     currency: profile.currency as ProfileFormInput["currency"],
@@ -82,7 +89,9 @@ export default async function DashboardProfilePage({ params }: Props) {
         defaultValues={defaultValues}
         initialCity={profile.city}
       />
-      <DetailsForm taxonomy={taxonomy} defaultValues={detailsDefaults} />
+      {kind === "personal-trainer" ? (
+        <DetailsForm taxonomy={taxonomy} defaultValues={detailsDefaults} />
+      ) : null}
       <GalleryUpload
         photos={profile.profile_photos.map((photo) => ({
           id: photo.id,

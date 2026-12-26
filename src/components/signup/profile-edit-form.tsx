@@ -14,7 +14,9 @@ import { saveProfile } from "@/app/[locale]/(dashboard)/dashboard/profile/action
 import type { CitySuggestion } from "@/components/search/city-autocomplete";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { BasicsFields, LinksFields, ServicesFields } from "./profile-fields";
+import { useMessages } from "next-intl";
+import { termName } from "@/i18n/terms";
+import { BasicsFields, GymServicesFields, LinksFields, ServicesFields } from "./profile-fields";
 
 export function ProfileEditForm({
   taxonomy,
@@ -27,6 +29,9 @@ export function ProfileEditForm({
 }) {
   const t = useTranslations("profileForm");
   const tv = useTranslations("validation");
+  const messages = useMessages();
+  const kind = defaultValues.kind ?? "personal-trainer";
+  const category = taxonomy.categories.find((item) => item.id === defaultValues.categoryId);
   const schema = useMemo(() => buildProfileSchema(tv), [tv]);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, startTransition] = useTransition();
@@ -48,11 +53,23 @@ export function ProfileEditForm({
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
       <Card>
         <h2 className="mb-5 text-lg font-semibold">{t("aboutYou")}</h2>
-        <BasicsFields form={form} initialCity={initialCity} />
+        {category ? (
+          <p className="text-text-muted mb-5 text-sm">
+            {t("yourKind")}{" "}
+            <span className="text-text font-medium">
+              {termName(messages, "categories", category)}
+            </span>
+          </p>
+        ) : null}
+        <BasicsFields form={form} initialCity={initialCity} kind={kind} />
       </Card>
       <Card>
         <h2 className="mb-5 text-lg font-semibold">{t("yourServices")}</h2>
-        <ServicesFields form={form} taxonomy={taxonomy} />
+        {kind === "gym" ? (
+          <GymServicesFields form={form} taxonomy={taxonomy} />
+        ) : (
+          <ServicesFields form={form} taxonomy={taxonomy} />
+        )}
       </Card>
       <Card>
         <h2 className="mb-5 text-lg font-semibold">{t("yourLinks")}</h2>

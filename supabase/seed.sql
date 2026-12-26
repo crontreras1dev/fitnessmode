@@ -2,8 +2,7 @@
 
 insert into public.categories (slug, name, description, sort_order) values
   ('personal-trainer', 'Personal Trainer', 'One-on-one or small group training sessions.', 1),
-  ('athletic-coach', 'Athletic Coach', 'Sport-specific performance and conditioning coaching.', 2),
-  ('online-coach', 'Online Coach', 'Remote programming, check-ins and accountability.', 3)
+  ('gym', 'Gym', 'Fitness facilities and training centers.', 2)
 on conflict (slug) do nothing;
 
 insert into public.modalities (slug, name, sort_order) values

@@ -3,9 +3,10 @@
 import { useMessages, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Controller, type UseFormReturn } from "react-hook-form";
-import { termName } from "@/i18n/terms";
+import { termName, type TaxonomyKind } from "@/i18n/terms";
+import type { Term } from "@/lib/db/queries";
 import type { Taxonomy } from "@/lib/db/queries";
-import type { ProfileFormInput, ProfileFormValues } from "@/lib/validation/profile";
+import type { ProfileFormInput, ProfileFormValues, ProfileKind } from "@/lib/validation/profile";
 import { CityAutocomplete, type CitySuggestion } from "@/components/search/city-autocomplete";
 import { ChoiceChip, Field, FieldError, Input, Textarea } from "@/components/ui/form";
 import { termIcon } from "@/components/ui/term-icon";
@@ -23,19 +24,21 @@ function errorProps(form: ProfileForm, name: keyof ProfileFormInput) {
 export function BasicsFields({
   form,
   initialCity,
+  kind = "personal-trainer",
 }: {
   form: ProfileForm;
   initialCity?: CitySuggestion | null;
+  kind?: ProfileKind;
 }) {
   const t = useTranslations("profileForm");
+  const isGym = kind === "gym";
   const [city, setCity] = useState<CitySuggestion | null>(initialCity ?? null);
   const [customMode, setCustomMode] = useState(
-    () => !initialCity && Boolean(form.getValues("customLocation")),
+    () => !initialCity && !isGym && Boolean(form.getValues("customLocation")),
   );
   const name = errorProps(form, "displayName");
   const cityError = errorProps(form, "cityId");
   const customLocation = errorProps(form, "customLocation");
-  const locationError = cityError.error ?? customLocation.error;
   const headline = errorProps(form, "headline");
   const bio = errorProps(form, "bio");
   return (
@@ -51,15 +54,15 @@ export function BasicsFields({
       <Field
         label={t("city")}
         htmlFor={customMode ? "customLocation" : "cityId"}
-        error={locationError}
-        hint={t("cityHint")}
+        error={customMode ? customLocation.error : cityError.error}
+        hint={isGym ? undefined : t("cityHint")}
       >
         {customMode ? (
           <Input
             id="customLocation"
             placeholder={t("customLocationPlaceholder")}
             maxLength={120}
-            aria-invalid={cityError.invalid || customLocation.invalid || undefined}
+            aria-invalid={customLocation.invalid || undefined}
             {...form.register("customLocation")}
           />
         ) : (
@@ -80,22 +83,40 @@ export function BasicsFields({
             )}
           />
         )}
-        <button
-          type="button"
-          className="text-brand mt-1.5 self-start text-sm font-medium hover:underline"
-          onClick={() => {
-            if (customMode) {
-              form.setValue("customLocation", "", { shouldValidate: true });
-            } else {
-              setCity(null);
-              form.setValue("cityId", 0, { shouldValidate: true });
-            }
-            setCustomMode(!customMode);
-          }}
-        >
-          {customMode ? t("chooseListedCity") : t("cityNotListed")}
-        </button>
+        {isGym ? null : (
+          <button
+            type="button"
+            className="text-brand mt-1.5 self-start text-sm font-medium hover:underline"
+            onClick={() => {
+              if (customMode) {
+                form.setValue("customLocation", "", { shouldValidate: true });
+              } else {
+                setCity(null);
+                form.setValue("cityId", 0, { shouldValidate: true });
+              }
+              setCustomMode(!customMode);
+            }}
+          >
+            {customMode ? t("chooseListedCity") : t("cityNotListed")}
+          </button>
+        )}
       </Field>
+      {isGym ? (
+        <Field
+          label={t("address")}
+          htmlFor="customLocation"
+          error={customLocation.error}
+          hint={t("addressHint")}
+        >
+          <Input
+            id="customLocation"
+            placeholder={t("addressPlaceholder")}
+            maxLength={120}
+            aria-invalid={customLocation.invalid || undefined}
+            {...form.register("customLocation")}
+          />
+        </Field>
+      ) : null}
       <Field
         label={t("headline")}
         htmlFor="headline"
@@ -124,10 +145,10 @@ function ChoiceGroup({
   kind,
 }: {
   form: ProfileForm;
-  name: "categoryIds" | "modalityIds" | "specialtyIds";
+  name: "modalityIds" | "specialtyIds" | "sessionTypeIds" | "amenityIds" | "equipmentIds";
   legend: string;
-  options: Taxonomy["categories"];
-  kind: "categories" | "modalities" | "specialties";
+  options: Term[];
+  kind: TaxonomyKind;
 }) {
   const messages = useMessages();
   const message = form.formState.errors[name]?.message;
@@ -156,13 +177,6 @@ export function ServicesFields({ form, taxonomy }: { form: ProfileForm; taxonomy
   const rateMax = errorProps(form, "rateMax");
   return (
     <div className="flex flex-col gap-6">
-      <ChoiceGroup
-        form={form}
-        name="categoryIds"
-        legend={t("categoryLegend")}
-        options={taxonomy.categories}
-        kind="categories"
-      />
       <ChoiceGroup
         form={form}
         name="modalityIds"
@@ -208,6 +222,79 @@ export function ServicesFields({ form, taxonomy }: { form: ProfileForm; taxonomy
           <span className="text-text-muted block text-xs font-normal">{t("trialSessionHint")}</span>
         </span>
       </label>
+    </div>
+  );
+}
+
+export function GymServicesFields({ form, taxonomy }: { form: ProfileForm; taxonomy: Taxonomy }) {
+  const t = useTranslations("profileForm");
+  const rateMin = errorProps(form, "rateMin");
+  const rateMax = errorProps(form, "rateMax");
+  const openingHours = errorProps(form, "openingHours");
+  return (
+    <div className="flex flex-col gap-6">
+      <ChoiceGroup
+        form={form}
+        name="specialtyIds"
+        legend={t("specialtyLegend")}
+        options={taxonomy.specialties}
+        kind="specialties"
+      />
+      <ChoiceGroup
+        form={form}
+        name="sessionTypeIds"
+        legend={t("sessionTypeLegend")}
+        options={taxonomy.sessionTypes}
+        kind="sessionTypes"
+      />
+      <ChoiceGroup
+        form={form}
+        name="amenityIds"
+        legend={t("amenitiesLegend")}
+        options={taxonomy.amenities}
+        kind="amenities"
+      />
+      <ChoiceGroup
+        form={form}
+        name="equipmentIds"
+        legend={t("equipmentLegend")}
+        options={taxonomy.equipment}
+        kind="equipment"
+      />
+      <fieldset className="flex flex-col gap-2">
+        <legend className="text-sm font-medium">{t("rateLegendMonthly")}</legend>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <Input
+            aria-label={t("minRate")}
+            placeholder={t("min")}
+            inputMode="numeric"
+            aria-invalid={rateMin.invalid || undefined}
+            {...form.register("rateMin")}
+          />
+          <Input
+            aria-label={t("maxRate")}
+            placeholder={t("max")}
+            inputMode="numeric"
+            aria-invalid={rateMax.invalid || undefined}
+            {...form.register("rateMax")}
+          />
+        </div>
+        <FieldError message={rateMin.error ?? rateMax.error} />
+      </fieldset>
+      <Field
+        label={t("openingHours")}
+        htmlFor="openingHours"
+        error={openingHours.error}
+        hint={t("openingHoursHint")}
+      >
+        <Input
+          id="openingHours"
+          maxLength={300}
+          placeholder={t("openingHoursPlaceholder")}
+          aria-invalid={openingHours.invalid || undefined}
+          {...form.register("openingHours")}
+        />
+      </Field>
     </div>
   );
 }
@@ -305,7 +392,16 @@ export function LinksFields({ form }: { form: ProfileForm }) {
 
 export const STEP_FIELDS = {
   basics: ["displayName", "cityId", "customLocation", "headline", "bio"],
-  services: ["categoryIds", "modalityIds", "specialtyIds", "rateMin", "rateMax", "trialSession"],
+  services: ["modalityIds", "specialtyIds", "rateMin", "rateMax", "trialSession"],
+  gymServices: [
+    "specialtyIds",
+    "sessionTypeIds",
+    "amenityIds",
+    "equipmentIds",
+    "rateMin",
+    "rateMax",
+    "openingHours",
+  ],
   links: [
     "instagramUrl",
     "tiktokUrl",

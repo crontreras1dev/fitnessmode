@@ -5,13 +5,6 @@ export type ValidationT = (key: string, values?: Record<string, string | number>
 
 export const CURRENCIES = ["USD"] as const;
 
-const idList = (t: ValidationT, message: string, max: number) =>
-  z
-    .array(z.string())
-    .min(1, message)
-    .max(max, t("chooseUpTo", { max }))
-    .transform((ids) => ids.map(Number).filter((id) => Number.isInteger(id) && id > 0));
-
 const optionalRate = (t: ValidationT) =>
   z
     .string()
@@ -103,17 +96,46 @@ const basicsShape = (t: ValidationT) => ({
   bio: z.string().trim().min(40, t("bioTooShort")).max(1500, t("bioTooLong")),
 });
 
+export const PROFILE_KINDS = ["personal-trainer", "gym"] as const;
+export type ProfileKind = (typeof PROFILE_KINDS)[number];
+
 const servicesShape = (t: ValidationT) => ({
-  categoryIds: idList(t, t("chooseCategory"), 3),
-  modalityIds: idList(t, t("chooseModality"), 4),
+  kind: z.enum(PROFILE_KINDS, { error: t("chooseCategory") }),
+  categoryId: z
+    .number({ error: t("chooseCategory") })
+    .int()
+    .positive(t("chooseCategory")),
+  modalityIds: z
+    .array(z.string())
+    .max(4, t("chooseUpTo", { max: 4 }))
+    .transform((ids) => ids.map(Number).filter((id) => Number.isInteger(id) && id > 0)),
   specialtyIds: z
     .array(z.string())
-    .max(5, t("chooseUpTo", { max: 5 }))
+    .max(8, t("chooseUpTo", { max: 8 }))
     .transform((ids) => ids.map(Number).filter((id) => Number.isInteger(id) && id > 0)),
+  sessionTypeIds: z
+    .array(z.string())
+    .max(4, t("chooseUpTo", { max: 4 }))
+    .transform((ids) => ids.map(Number).filter((id) => Number.isInteger(id) && id > 0))
+    .optional()
+    .default([]),
+  amenityIds: z
+    .array(z.string())
+    .max(12, t("chooseUpTo", { max: 12 }))
+    .transform((ids) => ids.map(Number).filter((id) => Number.isInteger(id) && id > 0))
+    .optional()
+    .default([]),
+  equipmentIds: z
+    .array(z.string())
+    .max(20, t("chooseUpTo", { max: 20 }))
+    .transform((ids) => ids.map(Number).filter((id) => Number.isInteger(id) && id > 0))
+    .optional()
+    .default([]),
   rateMin: optionalRate(t),
   rateMax: optionalRate(t),
   currency: z.enum(CURRENCIES),
   trialSession: z.boolean().optional().default(false),
+  openingHours: z.string().trim().max(300).optional().default(""),
 });
 
 const linksShape = (t: ValidationT) => ({
@@ -128,8 +150,10 @@ const linksShape = (t: ValidationT) => ({
 });
 
 type RefineInput = {
+  kind: ProfileKind;
   cityId: number;
   customLocation: string;
+  modalityIds: number[];
   rateMin: number | null;
   rateMax: number | null;
   instagramUrl: string | null;
@@ -143,12 +167,25 @@ type RefineInput = {
 };
 
 function refineProfile(t: ValidationT, data: RefineInput, ctx: z.RefinementCtx) {
-  if (data.cityId <= 0 && data.customLocation.length < 2) {
-    ctx.addIssue({
-      code: "custom",
-      path: ["cityId"],
-      message: t("chooseCityOrCustom"),
-    });
+  if (data.kind === "gym") {
+    // Gyms need a listed city AND a street address — that's how people find them.
+    if (data.cityId <= 0) {
+      ctx.addIssue({ code: "custom", path: ["cityId"], message: t("chooseCity") });
+    }
+    if (data.customLocation.length < 2) {
+      ctx.addIssue({ code: "custom", path: ["customLocation"], message: t("enterAddress") });
+    }
+  } else {
+    if (data.cityId <= 0 && data.customLocation.length < 2) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["cityId"],
+        message: t("chooseCityOrCustom"),
+      });
+    }
+    if (data.modalityIds.length === 0) {
+      ctx.addIssue({ code: "custom", path: ["modalityIds"], message: t("chooseModality") });
+    }
   }
   if (data.rateMin !== null && data.rateMax !== null && data.rateMin > data.rateMax) {
     ctx.addIssue({ code: "custom", path: ["rateMax"], message: t("rateOrder") });
@@ -249,46 +286,76 @@ export const emptyDetailsInput: DetailsFormInput = {
 export type ProfileFormInput = z.input<ReturnType<typeof buildProfileSchema>>;
 export type ProfileFormValues = z.output<ReturnType<typeof buildProfileSchema>>;
 
-export const SIGNUP_STEPS = [
-  {
-    titleKey: "step1",
-    fields: ["displayName", "cityId", "customLocation", "headline", "bio"],
-  },
-  {
-    titleKey: "step2",
-    fields: ["categoryIds", "modalityIds", "specialtyIds", "rateMin", "rateMax", "trialSession"],
-  },
-  {
-    titleKey: "step3",
-    fields: [
-      "instagramUrl",
-      "tiktokUrl",
-      "facebookUrl",
-      "youtubeUrl",
-      "linkedinUrl",
-      "websiteUrl",
-      "whatsapp",
-      "phone",
-    ],
-  },
-] as const satisfies readonly {
-  titleKey: string;
-  fields: readonly (keyof ProfileFormInput)[];
-}[];
+// Step 0 (the kind chooser) lives in the wizard itself — these are the steps
+// that follow, which differ between trainers and gyms.
+const LINKS_STEP = {
+  titleKey: "step3",
+  fields: [
+    "instagramUrl",
+    "tiktokUrl",
+    "facebookUrl",
+    "youtubeUrl",
+    "linkedinUrl",
+    "websiteUrl",
+    "whatsapp",
+    "phone",
+  ],
+} as const;
+
+export const SIGNUP_STEPS: Record<
+  ProfileKind,
+  readonly { titleKey: string; fields: readonly (keyof ProfileFormInput)[] }[]
+> = {
+  "personal-trainer": [
+    {
+      titleKey: "step1",
+      fields: ["displayName", "cityId", "customLocation", "headline", "bio"],
+    },
+    {
+      titleKey: "step2",
+      fields: ["modalityIds", "specialtyIds", "rateMin", "rateMax", "trialSession"],
+    },
+    LINKS_STEP,
+  ],
+  gym: [
+    {
+      titleKey: "step1",
+      fields: ["displayName", "cityId", "customLocation", "headline", "bio"],
+    },
+    {
+      titleKey: "step2",
+      fields: [
+        "specialtyIds",
+        "sessionTypeIds",
+        "amenityIds",
+        "equipmentIds",
+        "rateMin",
+        "rateMax",
+        "openingHours",
+      ],
+    },
+    LINKS_STEP,
+  ],
+};
 
 export const emptyProfileInput: ProfileFormInput = {
+  kind: "personal-trainer",
+  categoryId: 0,
   displayName: "",
   cityId: 0,
   customLocation: "",
   headline: "",
   bio: "",
-  categoryIds: [],
   modalityIds: [],
   specialtyIds: [],
+  sessionTypeIds: [],
+  amenityIds: [],
+  equipmentIds: [],
   rateMin: "",
   rateMax: "",
   currency: "USD",
   trialSession: false,
+  openingHours: "",
   instagramUrl: "",
   tiktokUrl: "",
   facebookUrl: "",
@@ -315,7 +382,7 @@ export function buildInviteSchema(t: ValidationT) {
       customLocation: z.string().trim().max(120).optional().default(""),
       headline: z.string().trim().max(120).optional().default(""),
       bio: z.string().trim().max(1500).optional().default(""),
-      categoryIds: optionalIdList(t, 3).optional().default([]),
+      categoryId: z.number().int().positive().optional(),
       modalityIds: optionalIdList(t, 4).optional().default([]),
       specialtyIds: optionalIdList(t, 5).optional().default([]),
       sessionTypeIds: optionalIdList(t, 4).optional().default([]),
@@ -325,6 +392,7 @@ export function buildInviteSchema(t: ValidationT) {
       rateMax: optionalRate(t),
       currency: z.enum(CURRENCIES).optional().default("USD"),
       trialSession: z.boolean().optional().default(false),
+      openingHours: z.string().trim().max(300).optional().default(""),
       ...linksShape(t),
       languages: z
         .array(z.string().trim().min(1).max(40, t("languageTooLong")))
@@ -353,7 +421,7 @@ export const emptyInviteInput: InviteFormInput = {
   customLocation: "",
   headline: "",
   bio: "",
-  categoryIds: [],
+  categoryId: undefined,
   modalityIds: [],
   specialtyIds: [],
   sessionTypeIds: [],
@@ -363,6 +431,7 @@ export const emptyInviteInput: InviteFormInput = {
   rateMax: "",
   currency: "USD",
   trialSession: false,
+  openingHours: "",
   instagramUrl: "",
   tiktokUrl: "",
   facebookUrl: "",

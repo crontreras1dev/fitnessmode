@@ -1,10 +1,11 @@
 "use client";
 
 import { Ban, CircleCheck, Clock, Crown, User } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useMessages, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { setProfileStatus } from "@/app/[locale]/(dashboard)/admin/actions";
 import { Link } from "@/i18n/navigation";
+import { termName } from "@/i18n/terms";
 import type { Database } from "@/lib/db/types";
 import { trainerProfilePath } from "@/lib/seo/site";
 import { filterModerationProfiles, type StatusFilter, type DateOrder } from "@/lib/moderation";
@@ -26,6 +27,7 @@ export type AdminProfile = {
   moderation_note: string | null;
   created_at: string;
   city: { slug: string; name: string } | null;
+  category: { id: number; slug: string; name: string } | null;
 };
 
 const statusTone: Record<ProfileStatus, "brand" | "amber" | "danger"> = {
@@ -45,6 +47,7 @@ function ModerationCard({ profile }: { profile: AdminProfile }) {
   const td = useTranslations("dashboard");
   const ta = useTranslations("adminAnalytics");
   const locale = useLocale();
+  const messages = useMessages();
   const [noteOpen, setNoteOpen] = useState(false);
   const [note, setNote] = useState(profile.moderation_note ?? "");
   const [error, setError] = useState<string | null>(null);
@@ -82,6 +85,9 @@ function ModerationCard({ profile }: { profile: AdminProfile }) {
           >
             {td(`status.${profile.status}`)}
           </Badge>
+          {profile.category ? (
+            <Badge tone="neutral">{termName(messages, "categories", profile.category)}</Badge>
+          ) : null}
           <Badge
             tone={profile.tier === "pro" ? "pro" : "neutral"}
             icon={profile.tier === "pro" ? Crown : User}

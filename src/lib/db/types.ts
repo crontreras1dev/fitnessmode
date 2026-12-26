@@ -214,37 +214,6 @@ export type Database = {
           },
         ];
       };
-      profile_categories: {
-        Row: {
-          category_id: number;
-          profile_id: string;
-        };
-        ComputedFields: never;
-        Insert: {
-          category_id: number;
-          profile_id: string;
-        };
-        Update: {
-          category_id?: number;
-          profile_id?: string;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "profile_categories_category_id_fkey";
-            columns: ["category_id"];
-            isOneToOne: false;
-            referencedRelation: "categories";
-            referencedColumns: ["id"];
-          },
-          {
-            foreignKeyName: "profile_categories_profile_id_fkey";
-            columns: ["profile_id"];
-            isOneToOne: false;
-            referencedRelation: "profiles";
-            referencedColumns: ["id"];
-          },
-        ];
-      };
       profile_equipment: {
         Row: {
           equipment_id: number;
@@ -503,6 +472,7 @@ export type Database = {
         Row: {
           avatar_url: string | null;
           bio: string | null;
+          category_id: number;
           city_id: number | null;
           created_at: string;
           currency: string;
@@ -517,6 +487,7 @@ export type Database = {
           languages: string[];
           linkedin_url: string | null;
           moderation_note: string | null;
+          opening_hours: string | null;
           phone: string | null;
           rate_max: number | null;
           rate_min: number | null;
@@ -535,6 +506,7 @@ export type Database = {
         Insert: {
           avatar_url?: string | null;
           bio?: string | null;
+          category_id: number;
           city_id?: number | null;
           created_at?: string;
           currency?: string;
@@ -549,6 +521,7 @@ export type Database = {
           languages?: string[];
           linkedin_url?: string | null;
           moderation_note?: string | null;
+          opening_hours?: string | null;
           phone?: string | null;
           rate_max?: number | null;
           rate_min?: number | null;
@@ -566,6 +539,7 @@ export type Database = {
         Update: {
           avatar_url?: string | null;
           bio?: string | null;
+          category_id?: number;
           city_id?: number | null;
           created_at?: string;
           currency?: string;
@@ -580,6 +554,7 @@ export type Database = {
           languages?: string[];
           linkedin_url?: string | null;
           moderation_note?: string | null;
+          opening_hours?: string | null;
           phone?: string | null;
           rate_max?: number | null;
           rate_min?: number | null;
@@ -595,6 +570,13 @@ export type Database = {
           youtube_url?: string | null;
         };
         Relationships: [
+          {
+            foreignKeyName: "profiles_category_id_fkey";
+            columns: ["category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "profiles_city_id_fkey";
             columns: ["city_id"];

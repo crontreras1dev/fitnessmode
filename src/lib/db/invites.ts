@@ -1,10 +1,6 @@
 import "server-only";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import type {
-  ClaimFormValues,
-  EducationEntry,
-  InviteFormValues,
-} from "@/lib/validation/profile";
+import type { ClaimFormValues, EducationEntry, InviteFormValues } from "@/lib/validation/profile";
 import { slugify } from "@/lib/seo/slug";
 import type { Database, Json } from "./types";
 
@@ -71,7 +67,8 @@ export function parseInviteDraft(value: Json): InviteFormValues {
     customLocation: str(raw.customLocation),
     headline: str(raw.headline),
     bio: str(raw.bio),
-    categoryIds: idList(raw.categoryIds),
+    categoryId:
+      typeof raw.categoryId === "number" && raw.categoryId > 0 ? raw.categoryId : undefined,
     modalityIds: idList(raw.modalityIds),
     specialtyIds: idList(raw.specialtyIds),
     sessionTypeIds: idList(raw.sessionTypeIds),
@@ -81,6 +78,7 @@ export function parseInviteDraft(value: Json): InviteFormValues {
     rateMax: numOrNull(raw.rateMax),
     currency: "USD",
     trialSession: raw.trialSession === true,
+    openingHours: str(raw.openingHours),
     instagramUrl: strOrNull(raw.instagramUrl),
     tiktokUrl: strOrNull(raw.tiktokUrl),
     facebookUrl: strOrNull(raw.facebookUrl),
@@ -169,16 +167,27 @@ export async function claimInvite(
   const customLocation = basics.cityId > 0 ? "" : basics.customLocation || draft.customLocation;
   const displayName = basics.displayName || draft.displayName;
 
+  // Invites default to personal trainers; the draft may pick 'gym'.
+  const { data: category } = await admin
+    .from("categories")
+    .select("id, slug")
+    .eq(draft.categoryId ? "id" : "slug", draft.categoryId ?? "personal-trainer")
+    .maybeSingle();
+  if (!category) throw new Error("invite category missing");
+  const isGym = category.slug === "gym";
+
   const { avatarUrl, photoPaths } = await moveInviteStorage(admin, invite, user.id);
 
   const { error: profileError } = await admin.from("profiles").insert({
     id: user.id,
     slug: slugify(displayName) || "trainer",
     display_name: displayName,
+    category_id: category.id,
+    opening_hours: isGym ? draft.openingHours || null : null,
     headline: draft.headline || null,
     bio: draft.bio || null,
     city_id: cityId > 0 ? cityId : null,
-    custom_location: cityId > 0 ? null : customLocation || null,
+    custom_location: isGym ? customLocation || null : cityId > 0 ? null : customLocation || null,
     instagram_url: draft.instagramUrl,
     tiktok_url: draft.tiktokUrl,
     facebook_url: draft.facebookUrl,
@@ -190,7 +199,7 @@ export async function claimInvite(
     rate_min: draft.rateMin,
     rate_max: draft.rateMax,
     currency: draft.currency,
-    trial_session: draft.trialSession,
+    trial_session: isGym ? false : draft.trialSession,
     languages: draft.languages,
     education: draft.education,
     avatar_url: avatarUrl,
@@ -200,11 +209,6 @@ export async function claimInvite(
   if (profileError) throw profileError;
 
   const taxonomyInserts = await Promise.all([
-    draft.categoryIds.length
-      ? admin
-          .from("profile_categories")
-          .insert(draft.categoryIds.map((category_id) => ({ profile_id: user.id, category_id })))
-      : Promise.resolve({ error: null }),
     draft.modalityIds.length
       ? admin
           .from("profile_modalities")

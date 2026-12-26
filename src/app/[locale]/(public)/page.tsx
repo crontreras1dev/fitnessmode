@@ -73,7 +73,9 @@ export default async function HomePage({ params }: Props) {
 
       {featuredTrainers.length ? (
         <section className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("featuredTitle")}</h2>
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            {t("featuredTitle")}
+          </h2>
           <p className="text-text-muted mt-3">{t("featuredSubtitle")}</p>
           <div className="mt-6">
             <TrainerCarousel pool={featuredTrainers} count={5} />
@@ -139,7 +141,7 @@ export default async function HomePage({ params }: Props) {
                 {tc("createFreeProfile")}
               </ButtonLink>
               <Link
-                href="/for-trainers"
+                href="/for-pros"
                 className="text-bg/80 hover:text-bg shrink-0 rounded-full px-4 py-2 underline underline-offset-4"
               >
                 {t("seeHowItWorks")}

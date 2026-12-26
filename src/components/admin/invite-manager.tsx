@@ -45,7 +45,7 @@ function ChipGroup({
 }: {
   legend: string;
   options: Taxonomy["categories"];
-  kind: "categories" | "modalities" | "specialties";
+  kind: "modalities" | "specialties";
   values: string[];
   onToggle: (id: string) => void;
 }) {
@@ -82,6 +82,7 @@ export function InviteManager({
   const t = useTranslations("adminInvites");
   const tp = useTranslations("profileForm");
   const te = useTranslations("errors");
+  const messages = useMessages();
   const [draft, setDraft] = useState<InviteFormInput>(emptyInviteInput);
   const [email, setEmail] = useState("");
   const [tier, setTier] = useState<ProfileTier>("pro");
@@ -101,7 +102,7 @@ export function InviteManager({
     setDraft((current) => ({ ...current, [key]: value }));
   }
 
-  function toggle(key: "categoryIds" | "modalityIds" | "specialtyIds") {
+  function toggle(key: "modalityIds" | "specialtyIds") {
     return (id: string) =>
       setDraft((current) => {
         const list = (current[key] ?? []) as string[];
@@ -278,13 +279,21 @@ export function InviteManager({
               onChange={(e) => set("bio", e.target.value)}
             />
           </Field>
-          <ChipGroup
-            legend={tp("categoryLegend")}
-            options={taxonomy.categories}
-            kind="categories"
-            values={(draft.categoryIds ?? []) as string[]}
-            onToggle={toggle("categoryIds")}
-          />
+          <fieldset className="flex flex-col gap-2">
+            <legend className="text-sm font-medium">{tp("categoryLegend")}</legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {taxonomy.categories.map((option) => (
+                <ChoiceChip
+                  key={option.id}
+                  label={termName(messages, "categories", option)}
+                  icon={termIcon("categories", option.slug)}
+                  value={String(option.id)}
+                  checked={draft.categoryId === option.id}
+                  onChange={() => set("categoryId", option.id)}
+                />
+              ))}
+            </div>
+          </fieldset>
           <ChipGroup
             legend={tp("modalityLegend")}
             options={taxonomy.modalities}

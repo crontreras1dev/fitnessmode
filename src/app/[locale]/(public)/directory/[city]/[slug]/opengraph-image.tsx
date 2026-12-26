@@ -30,9 +30,7 @@ export default async function Image({
   }
 
   const location = trainerLocationName(trainer, tc("online"));
-  const categories = trainer.categories
-    .map((category) => termName(messages, "categories", category))
-    .join(" · ");
+  const categories = trainer.category ? termName(messages, "categories", trainer.category) : "";
   const subtitle = categories ? t("categoriesIn", { categories, location }) : location;
 
   const avatar = trainer.avatarUrl ? (

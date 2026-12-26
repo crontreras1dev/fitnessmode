@@ -21,7 +21,7 @@ export type ProfileTier = Database["public"]["Enums"]["profile_tier"];
 const CITY_COLUMNS = "id, slug, name, region, country_code, latitude, longitude, is_published";
 
 const TRAINER_SELECT =
-  "id, slug, display_name, headline, bio, avatar_url, rate_min, rate_max, currency, tier, trial_session, instagram_url, tiktok_url, facebook_url, youtube_url, linkedin_url, website_url, updated_at, created_at, custom_location, languages, education, city:cities(id, slug, name), profile_categories(categories(id, slug, name)), profile_modalities(modalities(id, slug, name)), profile_specialties(specialties(id, slug, name)), profile_session_types(session_types(id, slug, name)), profile_amenities(amenities(id, slug, name)), profile_equipment(equipment(id, slug, name)), profile_photos(id, path, sort_order)";
+  "id, slug, display_name, headline, bio, avatar_url, rate_min, rate_max, currency, tier, trial_session, instagram_url, tiktok_url, facebook_url, youtube_url, linkedin_url, website_url, updated_at, created_at, custom_location, opening_hours, languages, education, city:cities(id, slug, name), category:categories(id, slug, name), profile_modalities(modalities(id, slug, name)), profile_specialties(specialties(id, slug, name)), profile_session_types(session_types(id, slug, name)), profile_amenities(amenities(id, slug, name)), profile_equipment(equipment(id, slug, name)), profile_photos(id, path, sort_order)";
 
 function parseEducation(value: Json): EducationEntry[] {
   if (!Array.isArray(value)) return [];
@@ -70,9 +70,10 @@ function mapTrainer(row: TrainerRow) {
     ratingCount: 0,
     city: row.city,
     customLocation: row.custom_location,
+    openingHours: row.opening_hours,
     languages: row.languages,
     education: parseEducation(row.education),
-    categories: row.profile_categories.map((item) => item.categories).filter(notNull),
+    category: row.category,
     modalities: row.profile_modalities.map((item) => item.modalities).filter(notNull),
     specialties: row.profile_specialties.map((item) => item.specialties).filter(notNull),
     sessionTypes: row.profile_session_types.map((item) => item.session_types).filter(notNull),
@@ -137,7 +138,13 @@ const fetchTaxonomy = unstable_cache(
     if (!client) return EMPTY_TAXONOMY;
     const [categories, modalities, specialties, sessionTypes, amenities, equipment] =
       await Promise.all([
-        client.from("categories").select("id, slug, name").order("sort_order"),
+        // Categories are the profile kinds now — a stale DB must not leak
+        // anything beyond the two valid ones.
+        client
+          .from("categories")
+          .select("id, slug, name")
+          .in("slug", ["personal-trainer", "gym"])
+          .order("sort_order"),
         client.from("modalities").select("id, slug, name").order("sort_order"),
         client.from("specialties").select("id, slug, name").order("sort_order"),
         client.from("session_types").select("id, slug, name").order("sort_order"),

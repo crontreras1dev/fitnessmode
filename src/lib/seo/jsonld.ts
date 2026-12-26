@@ -11,7 +11,7 @@ type TrainerRef = {
   city: { slug: string; name: string } | null;
   customLocation?: string | null;
   sameAs?: (string | null | undefined)[];
-  categories?: { name: string }[];
+  category?: { slug?: string; name: string } | null;
   rating?: { value: number; count: number } | null;
 };
 
@@ -45,7 +45,7 @@ export function trainerPersonJsonLd(
     "@context": "https://schema.org",
     "@type": "Person",
     name: trainer.displayName,
-    jobTitle: trainer.categories?.[0]?.name ?? "Personal Trainer",
+    jobTitle: trainer.category?.name ?? "Personal Trainer",
     description: trainer.headline ?? trainer.bio ?? undefined,
     image: trainer.avatarUrl ?? undefined,
     url: absoluteUrl(localize(trainerProfilePath(trainer))),

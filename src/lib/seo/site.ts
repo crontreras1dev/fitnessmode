@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "FitnessMode",
   description:
-    "Find local personal trainers, athletic coaches and online coaches by city, modality and rate. No account needed.",
+    "Find local personal trainers and gyms by city, specialty and rate. No account needed.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
 };
 
@@ -10,11 +10,11 @@ export function absoluteUrl(path = "/") {
 }
 
 export function cityPath(citySlug: string) {
-  return `/trainers/${citySlug}`;
+  return `/directory/${citySlug}`;
 }
 
 export function profilePath(citySlug: string, profileSlug: string) {
-  return `/trainers/${citySlug}/${profileSlug}`;
+  return `/directory/${citySlug}/${profileSlug}`;
 }
 
 /** Placeholder city segment for trainers with a free-text location. */

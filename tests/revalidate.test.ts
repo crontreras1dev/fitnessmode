@@ -11,11 +11,11 @@ describe("revalidateLocalizedPath", () => {
   });
 
   it("revalidates the unprefixed path and every internal /[locale] prefix", () => {
-    revalidateLocalizedPath("/trainers/bogota/cristian");
+    revalidateLocalizedPath("/directory/bogota/cristian");
     expect(revalidatePathMock.mock.calls).toEqual([
-      ["/trainers/bogota/cristian"],
-      ["/en/trainers/bogota/cristian"],
-      ["/es/trainers/bogota/cristian"],
+      ["/directory/bogota/cristian"],
+      ["/en/directory/bogota/cristian"],
+      ["/es/directory/bogota/cristian"],
     ]);
   });
 

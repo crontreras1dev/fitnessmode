@@ -44,7 +44,7 @@ export default async function AdminPage({ params, searchParams }: Props) {
     const { data, error } = await ctx.admin
       .from("profiles")
       .select(
-        "id, slug, display_name, headline, avatar_url, status, tier, moderation_note, created_at, city:cities(slug, name)",
+        "id, slug, display_name, headline, avatar_url, status, tier, moderation_note, created_at, city:cities(slug, name), category:categories(id, slug, name)",
       )
       .order("created_at", { ascending: false })
       .order("id")

@@ -55,8 +55,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const trainer = await getTrainerBySlug(slug);
   if (!trainer) return {};
   const role =
-    trainer.categories[0] != null
-      ? termName(messages, "categories", trainer.categories[0])
+    trainer.category != null
+      ? termName(messages, "categories", trainer.category)
       : t("defaultRole");
   const location = trainerLocationName(trainer, tc("online"));
   const title = t("metaTitle", { name: trainer.displayName, role, location });
@@ -156,6 +156,7 @@ export default async function TrainerProfilePage({ params }: Props) {
   if (expectedCity !== citySlug)
     permanentRedirect({ href: trainerProfilePath(trainer), locale: locale as Locale });
 
+  const isGym = trainer.category?.slug === "gym";
   const [ctas, suggestions, reviewData] = await Promise.all([
     buildCtas(trainer, t),
     getSuggestedTrainers(trainer, 3),
@@ -166,8 +167,7 @@ export default async function TrainerProfilePage({ params }: Props) {
   const contactCtas = ctas.filter((cta) => !SOCIAL_TARGETS.has(cta.target));
   const location = trainerLocationName(trainer, tc("online"));
   const rate = formatRate(trainer.rateMin, trainer.rateMax, locale);
-  const isNew =
-    Date.now() - new Date(trainer.createdAt).getTime() < NEW_PROFILE_DAYS * 86_400_000;
+  const isNew = Date.now() - new Date(trainer.createdAt).getTime() < NEW_PROFILE_DAYS * 86_400_000;
   const hasReviews = trainer.ratingAvg !== null && trainer.ratingCount > 0;
   const name = (kind: Parameters<typeof termName>[1], term: { slug: string; name: string }) =>
     termName(messages, kind, term);
@@ -251,23 +251,32 @@ export default async function TrainerProfilePage({ params }: Props) {
                 ) : null}
               </div>
               <p className="text-text-muted mt-1">
-                {trainer.categories.length
+                {trainer.category
                   ? t("categoriesIn", {
-                      categories: trainer.categories
-                        .map((category) => name("categories", category))
-                        .join(" · "),
+                      categories: name("categories", trainer.category),
                       location,
                     })
                   : location}
               </p>
+              {isGym && trainer.customLocation ? (
+                <p className="text-text-muted mt-1 text-sm">{trainer.customLocation}</p>
+              ) : null}
             </div>
             <div className="flex items-center gap-1">
               <TrainerSocialLinks profileId={trainer.id} links={socialLinks} />
             </div>
             {rate ? (
               <div>
-                <h2 className="text-text-muted text-sm">{t("ratePerSession")}</h2>
+                <h2 className="text-text-muted text-sm">
+                  {isGym ? t("ratePerMonth") : t("ratePerSession")}
+                </h2>
                 <p className="mt-1 text-xl font-semibold">{rate}</p>
+              </div>
+            ) : null}
+            {isGym && trainer.openingHours ? (
+              <div>
+                <h2 className="text-text-muted text-sm">{t("openingHours")}</h2>
+                <p className="mt-1 text-sm whitespace-pre-line">{trainer.openingHours}</p>
               </div>
             ) : null}
             <TrainerCtaButtons profileId={trainer.id} ctas={contactCtas} />
@@ -276,13 +285,11 @@ export default async function TrainerProfilePage({ params }: Props) {
 
         <div className="flex min-w-0 flex-col gap-10 md:order-1">
           {trainer.headline ? (
-            <p className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              {trainer.headline}
-            </p>
+            <p className="text-2xl font-semibold tracking-tight sm:text-3xl">{trainer.headline}</p>
           ) : null}
           {trainer.trialSession || isNew || hasReviews ? (
             <div className="flex items-center gap-3">
-              {trainer.trialSession ? (
+              {!isGym && trainer.trialSession ? (
                 <Badge tone="brand" size="lg" icon={Gift}>
                   {t("trialSession")}
                 </Badge>
@@ -331,15 +338,17 @@ export default async function TrainerProfilePage({ params }: Props) {
             }))}
             kind="specialties"
           />
-          <BadgeSection
-            title={t("trains")}
-            terms={trainer.modalities.map((term) => ({
-              slug: term.slug,
-              name: name("modalities", term),
-            }))}
-            tone="brand"
-            kind="modalities"
-          />
+          {!isGym ? (
+            <BadgeSection
+              title={t("trains")}
+              terms={trainer.modalities.map((term) => ({
+                slug: term.slug,
+                name: name("modalities", term),
+              }))}
+              tone="brand"
+              kind="modalities"
+            />
+          ) : null}
           <BadgeSection
             title={t("sessionFormat")}
             terms={trainer.sessionTypes.map((term) => ({
@@ -358,7 +367,7 @@ export default async function TrainerProfilePage({ params }: Props) {
             kind="equipment"
           />
 
-          {trainer.education.length ? (
+          {!isGym && trainer.education.length ? (
             <section>
               <h2 className="text-lg font-semibold">{t("academicBackground")}</h2>
               <ul className="mt-3 flex flex-col gap-1.5">
@@ -374,7 +383,7 @@ export default async function TrainerProfilePage({ params }: Props) {
           ) : null}
 
           <BadgeSection
-            title={t("extras")}
+            title={isGym ? t("amenities") : t("extras")}
             terms={trainer.amenities.map((term) => ({
               slug: term.slug,
               name: name("amenities", term),

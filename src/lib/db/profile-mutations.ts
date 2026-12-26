@@ -18,14 +18,21 @@ function profileColumns(values: ProfileFormValues) {
     headline: values.headline || null,
     bio: values.bio,
     city_id: values.cityId > 0 ? values.cityId : null,
-    custom_location: values.cityId > 0 ? null : values.customLocation || null,
+    // Gyms always carry a street address in custom_location, even with a city.
+    custom_location:
+      values.kind === "gym"
+        ? values.customLocation || null
+        : values.cityId > 0
+          ? null
+          : values.customLocation || null,
+    opening_hours: values.kind === "gym" ? values.openingHours || null : null,
     instagram_url: values.instagramUrl,
     tiktok_url: values.tiktokUrl,
     facebook_url: values.facebookUrl,
     youtube_url: values.youtubeUrl,
     linkedin_url: values.linkedinUrl,
     website_url: values.websiteUrl,
-    trial_session: values.trialSession,
+    trial_session: values.kind === "gym" ? false : values.trialSession,
     whatsapp: values.whatsapp,
     phone: values.phone,
     rate_min: values.rateMin,
@@ -36,20 +43,22 @@ function profileColumns(values: ProfileFormValues) {
 
 async function replaceTaxonomy(client: Client, profileId: string, values: ProfileFormValues) {
   const results = await Promise.all([
-    client.from("profile_categories").delete().eq("profile_id", profileId),
     client.from("profile_modalities").delete().eq("profile_id", profileId),
     client.from("profile_specialties").delete().eq("profile_id", profileId),
+    client.from("profile_session_types").delete().eq("profile_id", profileId),
+    client.from("profile_amenities").delete().eq("profile_id", profileId),
+    client.from("profile_equipment").delete().eq("profile_id", profileId),
   ]);
   const deleteError = results.find((result) => result.error)?.error;
   if (deleteError) throw deleteError;
 
+  const isGym = values.kind === "gym";
   const inserts = await Promise.all([
-    client
-      .from("profile_categories")
-      .insert(values.categoryIds.map((category_id) => ({ profile_id: profileId, category_id }))),
-    client
-      .from("profile_modalities")
-      .insert(values.modalityIds.map((modality_id) => ({ profile_id: profileId, modality_id }))),
+    values.modalityIds.length
+      ? client
+          .from("profile_modalities")
+          .insert(values.modalityIds.map((modality_id) => ({ profile_id: profileId, modality_id })))
+      : Promise.resolve({ error: null }),
     values.specialtyIds.length
       ? client
           .from("profile_specialties")
@@ -57,16 +66,39 @@ async function replaceTaxonomy(client: Client, profileId: string, values: Profil
             values.specialtyIds.map((specialty_id) => ({ profile_id: profileId, specialty_id })),
           )
       : Promise.resolve({ error: null }),
+    isGym && values.sessionTypeIds.length
+      ? client.from("profile_session_types").insert(
+          values.sessionTypeIds.map((session_type_id) => ({
+            profile_id: profileId,
+            session_type_id,
+          })),
+        )
+      : Promise.resolve({ error: null }),
+    isGym && values.amenityIds.length
+      ? client
+          .from("profile_amenities")
+          .insert(values.amenityIds.map((amenity_id) => ({ profile_id: profileId, amenity_id })))
+      : Promise.resolve({ error: null }),
+    isGym && values.equipmentIds.length
+      ? client
+          .from("profile_equipment")
+          .insert(
+            values.equipmentIds.map((equipment_id) => ({ profile_id: profileId, equipment_id })),
+          )
+      : Promise.resolve({ error: null }),
   ]);
   const insertError = inserts.find((result) => result.error)?.error;
   if (insertError) throw insertError;
 }
 
-/** Creates the trainer profile as status='pending'; the DB trigger makes the slug unique. */
+/** Creates the profile as status='pending'; the DB trigger makes the slug unique. */
 export async function createProfile(client: Client, userId: string, values: ProfileFormValues) {
   const { error } = await client.from("profiles").insert({
     id: userId,
     slug: slugify(values.displayName) || "trainer",
+    // category_id only lives in the insert: the kind is locked after signup
+    // and the column isn't in the UPDATE grant.
+    category_id: values.categoryId,
     ...profileColumns(values),
   });
   if (error) throw error;
@@ -198,7 +230,7 @@ export async function getOwnProfile(client: Client, userId: string) {
   const { data, error } = await client
     .from("profiles")
     .select(
-      "id, slug, display_name, headline, bio, city_id, custom_location, avatar_url, instagram_url, tiktok_url, facebook_url, youtube_url, linkedin_url, website_url, rate_min, rate_max, currency, tier, status, trial_session, languages, education, email_opt_out_at, city:cities(id, slug, name, region, country_code, is_published), profile_categories(category_id), profile_modalities(modality_id), profile_specialties(specialty_id), profile_session_types(session_type_id), profile_amenities(amenity_id), profile_equipment(equipment_id), profile_photos(id, path, sort_order)",
+      "id, slug, display_name, headline, bio, category_id, city_id, custom_location, opening_hours, avatar_url, instagram_url, tiktok_url, facebook_url, youtube_url, linkedin_url, website_url, rate_min, rate_max, currency, tier, status, trial_session, languages, education, email_opt_out_at, city:cities(id, slug, name, region, country_code, is_published), category:categories(id, slug, name), profile_modalities(modality_id), profile_specialties(specialty_id), profile_session_types(session_type_id), profile_amenities(amenity_id), profile_equipment(equipment_id), profile_photos(id, path, sort_order)",
     )
     .eq("id", userId)
     .maybeSingle();

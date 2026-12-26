@@ -68,8 +68,7 @@ import type { TaxonomyKind } from "@/i18n/terms";
 const maps: Record<TaxonomyKind, Record<string, LucideIcon>> = {
   categories: {
     "personal-trainer": SquareUser,
-    "athletic-coach": Trophy,
-    "online-coach": Laptop,
+    gym: Dumbbell,
   },
   modalities: {
     home: Home,

@@ -57,7 +57,7 @@ export function SiteHeader() {
   }, []);
 
   const signOutAction = locale === "en" ? "/auth/signout" : `/${locale}/auth/signout`;
-  const isForTrainers = pathname === "/for-trainers";
+  const isForPros = pathname === "/for-pros";
 
   return (
     <header className="border-border bg-bg/90 sticky top-0 z-50 border-b backdrop-blur">
@@ -95,13 +95,13 @@ export function SiteHeader() {
               >
                 {t("header.logIn")}
               </Link>
-              {isForTrainers ? (
+              {isForPros ? (
                 <ButtonLink href="/signup" size="sm" className="rounded-full">
                   {t("common.createFreeAccount")}
                 </ButtonLink>
               ) : (
-                <ButtonLink href="/for-trainers" size="sm" className="rounded-full">
-                  {t("common.areYouTrainer")}
+                <ButtonLink href="/for-pros" size="sm" className="rounded-full">
+                  {t("common.areYouPro")}
                 </ButtonLink>
               )}
             </>
@@ -161,13 +161,13 @@ export function SiteHeader() {
               <Link href="/login" className={mobileLinkClass}>
                 {t("header.logIn")}
               </Link>
-              {isForTrainers ? (
+              {isForPros ? (
                 <ButtonLink href="/signup" className="mt-1 w-full rounded-full">
                   {t("common.createFreeAccount")}
                 </ButtonLink>
               ) : (
-                <ButtonLink href="/for-trainers" className="mt-1 w-full rounded-full">
-                  {t("common.areYouTrainer")}
+                <ButtonLink href="/for-pros" className="mt-1 w-full rounded-full">
+                  {t("common.areYouPro")}
                 </ButtonLink>
               )}
             </>

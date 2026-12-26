@@ -64,12 +64,13 @@ describe.skipIf(!RUN)("signup → magic-link → profile creation (live Supabase
     expect(categories.data?.length, "no categories seeded").toBeGreaterThan(0);
     expect(modalities.data?.length, "no modalities seeded").toBeGreaterThan(0);
     profileInput = {
+      kind: "personal-trainer",
+      categoryId: categories.data![0].id,
       displayName: "Smoke Test Trainer",
       cityId,
       customLocation: cityId ? "" : "Testville",
       headline: "E2E smoke test",
       bio: "Temporary profile created by the pre-launch signup smoke test.",
-      categoryIds: [String(categories.data![0].id)],
       modalityIds: [String(modalities.data![0].id)],
       specialtyIds: [],
       rateMin: "30",
@@ -127,11 +128,12 @@ describe.skipIf(!RUN)("signup → magic-link → profile creation (live Supabase
     expect(profile?.tier).toBe("free");
     expect(profile?.instagram_url).toBe("https://www.instagram.com/smoke.test.e2e");
 
-    const { data: cats } = await admin
-      .from("profile_categories")
+    const { data: category } = await admin
+      .from("profiles")
       .select("category_id")
-      .eq("profile_id", userId);
-    expect(cats?.length).toBe(1);
+      .eq("id", userId)
+      .single();
+    expect(category?.category_id).toBe(profileInput.categoryId);
 
     // user_metadata handoff is consumed after use.
     const { data: refreshed } = await admin.auth.admin.getUserById(userId);

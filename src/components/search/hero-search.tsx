@@ -19,7 +19,7 @@ export function HeroSearch({ modalities }: { modalities: Term[] }) {
   function onSubmit(event: FormEvent) {
     event.preventDefault();
     if (city?.is_published && !modality) {
-      router.push(`/trainers/${city.slug}`);
+      router.push(`/directory/${city.slug}`);
       return;
     }
     const params = new URLSearchParams();
@@ -32,7 +32,7 @@ export function HeroSearch({ modalities }: { modalities: Term[] }) {
     <form
       onSubmit={onSubmit}
       role="search"
-      className="border-border bg-surface focus-within:shadow-lg hover:shadow-lg flex w-full flex-col gap-1 rounded-3xl border p-1.5 shadow-md transition-shadow md:flex-row md:items-center md:rounded-full md:gap-0"
+      className="border-border bg-surface flex w-full flex-col gap-1 rounded-3xl border p-1.5 shadow-md transition-shadow focus-within:shadow-lg hover:shadow-lg md:flex-row md:items-center md:gap-0 md:rounded-full"
     >
       <label htmlFor="hero-city" className="sr-only">
         {t("cityLabel")}

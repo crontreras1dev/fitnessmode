@@ -14,9 +14,9 @@ export const termsDoc: LegalDocument = {
       title: "The service",
       body: (
         <p>
-          FitnessMode is a free directory where fitness trainers publish a public profile and
-          visitors can browse and contact trainers directly. FitnessMode is not a party to any
-          arrangement, booking or agreement between trainers and their clients.
+          FitnessMode is a free directory where fitness professionals publish a public profile and
+          visitors can browse and contact professionals directly. FitnessMode is not a party to any
+          arrangement, booking or agreement between professionals and their clients.
         </p>
       ),
     },
@@ -26,8 +26,8 @@ export const termsDoc: LegalDocument = {
       body: (
         <p>
           You must be at least 18 years old and legally capable of entering into these Terms.
-          Trainers must have the right — and any qualifications, licenses or permits required in
-          their jurisdiction — to offer the services described in their profile.
+          Professionals must have the right — and any qualifications, licenses or permits required
+          in their jurisdiction — to offer the services described in their profile.
         </p>
       ),
     },
@@ -36,11 +36,11 @@ export const termsDoc: LegalDocument = {
       title: "Accounts",
       body: (
         <p>
-          Trainers sign in with an email magic link or their Google account. You are responsible for
-          everything that happens under your account and for keeping your profile accurate and up to
-          date. By creating an account you agree to receive service-related emails from us, such as
-          welcome messages, profile status updates, account deletion notices and occasional
-          announcements.
+          Professionals sign in with an email magic link or their Google account. You are
+          responsible for everything that happens under your account and for keeping your profile
+          accurate and up to date. By creating an account you agree to receive service-related
+          emails from us, such as welcome messages, profile status updates, account deletion notices
+          and occasional announcements.
         </p>
       ),
     },
@@ -83,9 +83,10 @@ export const termsDoc: LegalDocument = {
       title: "No vetting or endorsement",
       body: (
         <p>
-          Profiles are self-reported by trainers. We do not verify credentials, certifications,
-          insurance or background, and a listing is not an endorsement. Visitors deal with trainers
-          at their own risk and should check qualifications independently before booking.
+          Profiles are self-reported by professionals. We do not verify credentials, certifications,
+          insurance or background, and a listing is not an endorsement. Visitors deal with
+          professionals at their own risk and should check qualifications independently before
+          booking.
         </p>
       ),
     },
@@ -94,9 +95,9 @@ export const termsDoc: LegalDocument = {
       title: "Dealings between users",
       body: (
         <p>
-          Sessions, payments and communications are strictly between the client and the trainer. We
-          take no commission and are not responsible for the quality, safety, legality or outcome of
-          any service arranged through the directory.
+          Sessions, payments and communications are strictly between the client and the
+          professional. We take no commission and are not responsible for the quality, safety,
+          legality or outcome of any service arranged through the directory.
         </p>
       ),
     },
@@ -150,7 +151,7 @@ export const termsDoc: LegalDocument = {
       title: "Termination",
       body: (
         <p>
-          Trainers can delete their profile from the dashboard at any time. We may suspend or
+          Professionals can delete their profile from the dashboard at any time. We may suspend or
           terminate accounts and remove listings that breach these Terms, with or without notice
           where appropriate.
         </p>
